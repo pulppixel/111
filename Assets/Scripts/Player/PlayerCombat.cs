@@ -56,6 +56,7 @@ namespace Steam111
             if (!controller.TrySetAction(ActionState.Attacking)) yield break;
 
             anim.Play(clip, restart: true);
+            swingHits.Clear();
             int prevFrame = -1;
 
             while (!anim.IsFinished)
@@ -67,7 +68,7 @@ namespace Steam111
                 if (frame != prevFrame && IsHitFrame(clip, frame))
                 {
                     int hits = Hitbox.Strike(transform, controller.Facing, clip.hitBoxOffset, clip.hitBoxSize,
-                        clip.damage, clip.knockback, enemyMask);
+                        clip.damage, clip.knockback, enemyMask, swingHits);
                     if (hits > 0)
                     {
                         HitStop.Freeze(hitStopDuration);
