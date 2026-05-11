@@ -28,6 +28,9 @@ namespace Steam111
         {
             sr.flipX = (controller.Facing == -1);
 
+            // 액션 중에는 locomotion 클립으로 덮지 않음 (액션 클립은 호출 측에서 재생)
+            if (controller.CurrentAction != ActionState.None) return;
+
             // 공중에서 상승은 jump, 그 외(정점/하강)는 fall
             if (!controller.Grounded)
             {
@@ -35,7 +38,7 @@ namespace Steam111
                 return;
             }
 
-            // 지상은 입력 유무로 갈림
+            // 지상은 입력 유무에 따라 나뉜다.
             anim.Play(Mathf.Abs(controller.MoveInputX) > 0.1f ? run : idle);
         }
     }

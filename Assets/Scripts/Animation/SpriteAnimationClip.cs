@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Steam111
@@ -8,8 +9,11 @@ namespace Steam111
     {
         public Sprite[] frames;
         public bool loop = true;
-
-        [Min(1f)]
-        public float fps = 12f;
+        [Min(1f)] public float fps = 12f;
+        [Header("Combat (attack clips only)")] public int damage = 10;
+        // 히트박스가 발사되는 프레임 인덱스 목록. 비어있으면 비전투 클립
+        public int[] hitFrames = Array.Empty<int>();
+        public Vector2 hitBoxOffset = new(1f, 0f);
+        public Vector2 hitBoxSize = new(1f, 1f);
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace Steam111
 {
-    // 플레이어의 이동, 점프, 대시, 한방향 플랫폼 드롭을 담당
+    // 플레이어의 이동, 점프, 대시 등을 담당
     [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerController : MonoBehaviour
     {
@@ -18,28 +18,45 @@ namespace Steam111
         [SerializeField] private LayerMask groundLayer;
 
         [Header("One-Way Platform Drop")]
-        // 한방향 발판 전용 레이어 (Platform). groundLayer에도 포함되어 있어야 점프 가능
-        [SerializeField] private LayerMask platformLayer;
+        [SerializeField] private LayerMask platformLayer; // One-way Platform 체크용
         [SerializeField] private float dropThroughDuration = 0.3f;
 
+        [Header("Dash")]
+        [SerializeField] private float dashSpeed = 18f;
+        [SerializeField] private float dashDuration = 0.18f;
+        [SerializeField] private float dashCooldown = 0.5f;
+        [SerializeField] private SpriteAnimationClip dashClip;
+
         private Rigidbody2D rb;
+        private SpriteAnimator anim;
         private Vector2 moveInput;
         private int facing = 1;
         private bool grounded;
         private bool dashing;
+        private float lastDashTime = -999f;
+        private readonly PlayerStateMachine sm = new PlayerStateMachine();
 
-        // 외부 (PlayerAnimator, PlayerCombat, CameraLook 등)가 읽는 상태
+        // 외부 (PlayerAnimator, PlayerCombat, CameraLook 등)가 읽는 PlayerState
         public Vector2 Velocity => rb.linearVelocity;
         public bool Grounded => grounded;
         public int Facing => facing;
         public float MoveInputX => moveInput.x;
-        // 카메라 룩(W=위, S=아래)과 드롭스루 판정에서 같이 쓰는 채널
+
+        // 카메라 룩(W=위, S=아래), Platform 발판 내려갈 때 사용
         public float MoveInputY => moveInput.y;
         public bool IsDashing => dashing;
+        public ActionState CurrentAction => sm.Current;
+
+        // 대시 중에는 피격 무시 (i-frame)
+        public bool IsInvulnerable => CurrentAction == ActionState.Dashing;
+
+        // 전투/대시/피격 시스템이 상태 진입을 시도하는 단일 진입점
+        public bool TrySetAction(ActionState next) => sm.TrySet(next);
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
+            anim = GetComponent<SpriteAnimator>();
         }
 
         private void FixedUpdate()
@@ -49,7 +66,7 @@ namespace Steam111
             // 대시 중엔 코루틴이 속도를 직접 잡고 있으므로 입력 이동 무시
             if (dashing) return;
 
-            // X는 입력 기반으로 즉응, Y는 점프와 중력에 위임
+            // X는 입력 기반으로 바로 처리, Y는 점프 및 중력으로 처리
             Vector2 v = rb.linearVelocity;
             v.x = moveInput.x * moveSpeed;
             rb.linearVelocity = v;
@@ -69,7 +86,7 @@ namespace Steam111
             if (!value.isPressed) return;
             if (!grounded) return;
 
-            // 아래 입력 + 점프 = 한방향 발판 통과 (Hollow Knight / Skul 패턴)
+            // 아래 입력 + 점프 = 한방향 발판 통과
             if (moveInput.y < -0.5f)
             {
                 Collider2D platform = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, platformLayer);
@@ -88,11 +105,31 @@ namespace Steam111
         private void OnDash(InputValue value)
         {
             if (!value.isPressed) return;
-            // TODO: 대시 본구현 (방향 잠금, 무적 프레임, 쿨다운). 우선 입력만 받아둠
-            Debug.Log("[Player] Dash");
+            if (Time.time < lastDashTime + dashCooldown) return;
+            if (!TrySetAction(ActionState.Dashing)) return;
+            StartCoroutine(DashRoutine());
         }
 
-        // 플랫폼 콜라이더만 짧게 꺼서 그 한 장만 뚫고 떨어지게 함.
+        private IEnumerator DashRoutine()
+        {
+            lastDashTime = Time.time;
+            dashing = true;
+            int dashDir = facing;
+            if (dashClip != null) anim.Play(dashClip, restart: true);
+
+            // 대시 중엔 중력 무시 + 직선 수평 burst
+            float originalGravity = rb.gravityScale;
+            rb.gravityScale = 0f;
+            rb.linearVelocity = new Vector2(dashDir * dashSpeed, 0f);
+
+            yield return new WaitForSeconds(dashDuration);
+
+            rb.gravityScale = originalGravity;
+            dashing = false;
+            TrySetAction(ActionState.None);
+        }
+
+        // 플랫폼 콜라이더만 짧게 비활성하여 그 한 장만 뚫고 떨어지게 한다. (테스트 완료)
         // 글로벌 IgnoreLayerCollision은 다른 플랫폼까지 영향 가서 회피
         private IEnumerator DropThrough(Collider2D platform)
         {

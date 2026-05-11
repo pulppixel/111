@@ -5,11 +5,11 @@ namespace Steam111
     // 카메라 이동에 비례해 배경을 이동시켜 원근감 효과를 나타낸다.
     public class ParallaxLayer : MonoBehaviour
     {
-        // 0 = 카메라 무시 (전경처럼 빠르게 스쳐감), 1 = 카메라와 동일 이동 (하늘처럼 정지로 보임)
-        [SerializeField] private Vector2 parallaxFactor = new Vector2(0.5f, 0f);
+        // 0 = 카메라 무시 (앞 배경처럼 빠르게), 1 = 카메라와 동일 이동 (스크린 고정)
+        [SerializeField] private Vector2 parallaxFactor = new(0.5f, 0f);
 
         // 가로로 무한 반복 (SpriteRenderer Draw Mode = Tiled와 함께 사용)
-        [SerializeField] private bool wrapHorizontally = false;
+        [SerializeField] private bool wrapHorizontally;
 
         private Transform cam;
         private Vector3 startCamPos;
