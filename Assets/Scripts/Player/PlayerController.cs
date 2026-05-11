@@ -23,10 +23,13 @@ namespace Steam111
         [SerializeField] private float dropThroughDuration = 0.3f;
 
         [Header("Dash")]
-        [SerializeField] private float dashSpeed = 18f;
-        [SerializeField] private float dashDuration = 0.18f;
-        [SerializeField] private float dashCooldown = 0.5f;
+        [SerializeField] private float dashSpeed = 12f;
+        [SerializeField] private float dashDuration = 0.4f;
+        [SerializeField] private float dashRecovery = 0.15f;
+        [SerializeField] private float dashCooldown = 0.85f;
+        [SerializeField] private AnimationCurve dashCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0.15f);
         [SerializeField] private SpriteAnimationClip dashClip;
+        [SerializeField] private SpriteAnimationClip dashRecoveryClip;
 
         private Rigidbody2D rb;
         private SpriteAnimator anim;
@@ -34,6 +37,7 @@ namespace Steam111
         private int facing = 1;
         private bool grounded;
         private bool dashing;
+        private bool iFrameActive;
         private bool walking;
         private InputAction walkAction;
         private float lastDashTime = -999f;
@@ -51,8 +55,8 @@ namespace Steam111
         public bool IsWalking => walking;
         public ActionState CurrentAction => sm.Current;
 
-        // 대시 중에는 피격 무시 (i-frame)
-        public bool IsInvulnerable => CurrentAction == ActionState.Dashing;
+        // 대시 active 구간만 무적, recovery는 피격 가능
+        public bool IsInvulnerable => iFrameActive;
 
         // 전투/대시/피격 시스템이 상태 진입을 시도하는 단일 진입점
         public bool TrySetAction(ActionState next) => sm.TrySet(next);
@@ -127,15 +131,35 @@ namespace Steam111
         {
             lastDashTime = Time.time;
             dashing = true;
+            iFrameActive = true;
             int dashDir = facing;
             if (dashClip != null) anim.Play(dashClip, restart: true);
 
-            // 대시 중엔 중력 무시 + 직선 수평 burst
+            // 대시 중엔 중력 무시, 속도는 커브로 감속
             float originalGravity = rb.gravityScale;
             rb.gravityScale = 0f;
-            rb.linearVelocity = new Vector2(dashDir * dashSpeed, 0f);
 
-            yield return new WaitForSeconds(dashDuration);
+            float t = 0f;
+            while (t < dashDuration)
+            {
+                float k = dashCurve.Evaluate(t / dashDuration);
+                rb.linearVelocity = new Vector2(dashDir * dashSpeed * k, 0f);
+                t += Time.fixedDeltaTime;
+                yield return new WaitForFixedUpdate();
+            }
+
+            // 일어나는 구간: 행동 잠금 유지, i-frame OFF, 잔속 빠르게 감쇠
+            iFrameActive = false;
+            if (dashRecoveryClip != null) anim.Play(dashRecoveryClip, restart: true);
+            float r = 0f;
+            while (r < dashRecovery)
+            {
+                Vector2 v = rb.linearVelocity;
+                v.x *= 0.6f;
+                rb.linearVelocity = v;
+                r += Time.fixedDeltaTime;
+                yield return new WaitForFixedUpdate();
+            }
 
             rb.gravityScale = originalGravity;
             dashing = false;

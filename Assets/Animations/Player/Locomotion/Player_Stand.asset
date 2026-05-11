@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: Player_Stand
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: 21300000, guid: 1932953526eda89ac96f741d88c8e6b1, type: 3}
-    - {fileID: 21300000, guid: fd161b18546c73e798a2c20988ef94ff, type: 3}
-    - {fileID: 21300000, guid: 727ccf5f33239353fbc22b4cf973fb47, type: 3}
-  fps: 8
-  loop: 1
+  - {fileID: 21300000, guid: 1932953526eda89ac96f741d88c8e6b1, type: 3}
+  - {fileID: 21300000, guid: fd161b18546c73e798a2c20988ef94ff, type: 3}
+  - {fileID: 21300000, guid: 727ccf5f33239353fbc22b4cf973fb47, type: 3}
+  loop: 0
+  fps: 12
+  damage: 10
+  hitFrames: 
+  hitBoxOffset: {x: 1, y: 0}
+  hitBoxSize: {x: 1, y: 1}
