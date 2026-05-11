@@ -59,7 +59,7 @@ namespace Steam111
                 targetY = inputY > 0f ? lookUpOffset : -lookDownOffset;
             }
 
-            // `CameraOffset`에는 댐핑이 안 적용돼서, 인게이지/릴리즈 모두 여기서 SmoothDamp로 보간
+            // `CameraOffset`에는 댐핑이 안 적용돼서, 인게이지/릴리스 모두 여기서 SmoothDamp로 보간
             currentYOffset = Mathf.SmoothDamp(currentYOffset, targetY, ref yVelocity, smoothTime);
 
             Vector3 offset = cameraOffset.Offset;
