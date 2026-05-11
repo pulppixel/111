@@ -124,6 +124,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3758705327743177326, guid: 5b0a077966440b0479d37f79856f3792, type: 3}
   m_PrefabInstance: {fileID: 6750565404530944175}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &42726558 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3827261433921439538, guid: 5b0a077966440b0479d37f79856f3792, type: 3}
+  m_PrefabInstance: {fileID: 6750565404530944175}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd44e5b7292748bebfc35bf263b8978, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerController
 --- !u!1 &568245259
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,6 +358,8 @@ GameObject:
   - component: {fileID: 1354124531}
   - component: {fileID: 1354124530}
   - component: {fileID: 1354124529}
+  - component: {fileID: 1354124533}
+  - component: {fileID: 1354124532}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -371,20 +384,20 @@ MonoBehaviour:
   Composition:
     ScreenPosition: {x: 0, y: 0}
     DeadZone:
-      Enabled: 0
-      Size: {x: 0.2, y: 0.2}
+      Enabled: 1
+      Size: {x: 0.15, y: 0.4}
     HardLimits:
-      Enabled: 0
-      Size: {x: 0.8, y: 0.8}
+      Enabled: 1
+      Size: {x: 0.6, y: 0.7}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
   TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 1, y: 1, z: 1}
+  Damping: {x: 0.8, y: 1.5, z: 0}
   Lookahead:
-    Enabled: 0
-    Time: 0
-    Smoothing: 0
-    IgnoreY: 0
+    Enabled: 1
+    Time: 0.3
+    Smoothing: 5
+    IgnoreY: 1
 --- !u!114 &1354124530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -399,7 +412,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 0
-    m_Value: 0
+    m_Value: 10
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -437,12 +450,46 @@ Transform:
   m_GameObject: {fileID: 1354124528}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -0.00000059604645, y: -1.2499998, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1354124532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354124528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bfe32f474372baf1b2adbc296201d05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.CameraLook
+  player: {fileID: 42726558}
+  cameraOffset: {fileID: 0}
+  holdDelay: 0.8
+  lookUpOffset: 2
+  lookDownOffset: 1.5
+  smoothTime: 0.2
+  groundedOnly: 1
+--- !u!114 &1354124533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354124528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44d70cc20219cd84593f67d248eafe36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCameraOffset
+  Offset: {x: 0, y: 0, z: 0}
+  ApplyAfter: 1
+  PreserveComposition: 0
 --- !u!1 &1452936625
 GameObject:
   m_ObjectHideFlags: 0
@@ -560,6 +607,7 @@ GameObject:
   - component: {fileID: 1545531994}
   - component: {fileID: 1545531993}
   - component: {fileID: 1545531995}
+  - component: {fileID: 1545531996}
   m_Layer: 8
   m_Name: Square
   m_TagString: Untagged
@@ -617,7 +665,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.6226415, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -635,7 +683,7 @@ Transform:
   m_GameObject: {fileID: 1545531992}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.3179, y: 0.4961, z: 0}
+  m_LocalPosition: {x: 2.3179, y: -0.016, z: 0}
   m_LocalScale: {x: 1.7158, y: 0.6122, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -672,7 +720,7 @@ BoxCollider2D:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 0
-  m_UsedByEffector: 0
+  m_UsedByEffector: 1
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
@@ -687,6 +735,25 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!251 &1545531996
+PlatformEffector2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545531992}
+  m_Enabled: 1
+  m_UseColliderMask: 0
+  m_ColliderMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RotationalOffset: 0
+  m_UseOneWay: 1
+  m_UseOneWayGrouping: 0
+  m_SurfaceArc: 180
+  m_UseSideFriction: 0
+  m_UseSideBounce: 0
+  m_SideArc: 1
 --- !u!1 &1812748741
 GameObject:
   m_ObjectHideFlags: 0
@@ -988,7 +1055,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.18867922, g: 0.18867922, b: 0.18867922, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1038,7 +1105,7 @@ Transform:
   m_GameObject: {fileID: 2085464408}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -0.00000059604645, y: -1.2499998, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1094,7 +1161,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3758705327743177326, guid: 5b0a077966440b0479d37f79856f3792, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.25
       objectReference: {fileID: 0}
     - target: {fileID: 3758705327743177326, guid: 5b0a077966440b0479d37f79856f3792, type: 3}
       propertyPath: m_LocalPosition.z

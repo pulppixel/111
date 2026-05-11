@@ -265,7 +265,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 1cc11a4352b1fff01b0514fc2b7c5dd5, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
