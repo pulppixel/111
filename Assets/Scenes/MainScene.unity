@@ -239,7 +239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0855cb582293de89d8318d08ebb547e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.ParallaxLayer
-  parallaxFactor: {x: 0.95, y: 0}
+  parallaxFactor: {x: 0.95, y: 0.9}
   wrapHorizontally: 0
 --- !u!1 &1130117197
 GameObject:
