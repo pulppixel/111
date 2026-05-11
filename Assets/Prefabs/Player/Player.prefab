@@ -73,6 +73,7 @@ GameObject:
   - component: {fileID: 3758705327743177326}
   - component: {fileID: 3827261433921439538}
   - component: {fileID: 8067427367785938560}
+  - component: {fileID: 6188487447102254919}
   - component: {fileID: 8082738856265377802}
   - component: {fileID: 2797527928098139056}
   - component: {fileID: 6644138462833767984}
@@ -119,6 +120,7 @@ MonoBehaviour:
   moveSpeed: 6
   jumpForce: 14
   walkMultiplier: 0.45
+  attackMoveMultiplier: 0.6
   groundCheck: {fileID: 322307814143068176}
   groundCheckRadius: 0.12
   groundLayer:
@@ -158,6 +160,9 @@ MonoBehaviour:
     m_RotationOrder: 4
   dashClip: {fileID: 11400000, guid: 5ef7c6eaed30732efb2700879c9714f8, type: 2}
   dashRecoveryClip: {fileID: 11400000, guid: 6a3593c54e7353cd9835464c535df34a, type: 2}
+  hurtVelocityDecay: 0.85
+  fallYThreshold: -10
+  respawnPoint: {fileID: 0}
 --- !u!114 &8067427367785938560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,6 +183,24 @@ MonoBehaviour:
     m_Bits: 128
   impulseSource: {fileID: 6644138462833767984}
   hitStopDuration: 0.08
+--- !u!114 &6188487447102254919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2515964255945604889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c2ea281dc48fc55fa86870f726231ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerHealth
+  maxHp: 100
+  fallDamage: 20
+  hurtIFrameDuration: 0.4
+  hurtClip: {fileID: 11400000, guid: 939acab1757f1b9dea8b7c587c007278, type: 2}
+  deathReloadDelay: 1
+  deathClip: {fileID: 11400000, guid: 9c6ad697a80908bf0af99c848547224c, type: 2}
 --- !u!114 &8082738856265377802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192,7 +215,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerAnimator
   controller: {fileID: 3827261433921439538}
   idle: {fileID: 11400000, guid: 004709aaaecacf9e9934d08728180247, type: 2}
-  walk: {fileID: 0}
   run: {fileID: 11400000, guid: 9f5b3b34559d3cb31bad4b9c3b24b2f2, type: 2}
   jump: {fileID: 11400000, guid: b4debe311e13e976797f02cec1098596, type: 2}
   fall: {fileID: 11400000, guid: bc2ea228aaa20b9c882121853ea524b5, type: 2}

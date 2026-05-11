@@ -347,6 +347,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.ParallaxLayer
   parallaxFactor: {x: 0.7, y: 0.8}
   wrapHorizontally: 0
+--- !u!1 &1160253602
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1160253603}
+  m_Layer: 0
+  m_Name: PlayerSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1160253603
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160253602}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 0.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1325653043
 GameObject:
   m_ObjectHideFlags: 0
@@ -2374,7 +2405,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 30, y: 10}
+  m_Size: {x: 45, y: 10}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2527,7 +2558,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 40, y: 10}
+  m_Size: {x: 45, y: 10}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -3183,6 +3214,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3827261433921439538, guid: 5b0a077966440b0479d37f79856f3792, type: 3}
+      propertyPath: respawnPoint
+      value: 
+      objectReference: {fileID: 1160253603}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3198,11 +3233,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2635768643805633227, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.02
+      value: 8.46
       objectReference: {fileID: 0}
     - target: {fileID: 2635768643805633227, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.42
+      value: -1.08
       objectReference: {fileID: 0}
     - target: {fileID: 2635768643805633227, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3255,3 +3290,4 @@ SceneRoots:
   - {fileID: 1505190487}
   - {fileID: 6750565404530944175}
   - {fileID: 7787717312814921442}
+  - {fileID: 1160253603}

@@ -32,8 +32,16 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip dashClip;
         [SerializeField] private SpriteAnimationClip dashRecoveryClip;
 
+        [Header("Hurt")]
+        [SerializeField, Range(0f, 1f)] private float hurtVelocityDecay = 0.85f;
+
+        [Header("Respawn")]
+        [SerializeField] private float fallYThreshold = -20f;
+        [SerializeField] private Transform respawnPoint;
+
         private Rigidbody2D rb;
         private SpriteAnimator anim;
+        private PlayerHealth health;
         private Vector2 moveInput;
         private int facing = 1;
         private bool grounded;
@@ -42,6 +50,7 @@ namespace Steam111
         private bool walking;
         private InputAction walkAction;
         private float lastDashTime = -999f;
+        private float iFrameUntilTime = -999f;
         private readonly PlayerStateMachine sm = new PlayerStateMachine();
 
         // 외부 (PlayerAnimator, PlayerCombat, CameraLook 등)가 읽는 PlayerState
@@ -56,16 +65,23 @@ namespace Steam111
         public bool IsWalking => walking;
         public ActionState CurrentAction => sm.Current;
 
-        // 대시 active 구간만 무적, recovery는 피격 가능
-        public bool IsInvulnerable => iFrameActive;
+        // 대시 active(플래그) 또는 타임드 i-frame(시각 기준) 둘 중 하나라도 켜져 있으면 무적
+        public bool IsInvulnerable => iFrameActive || Time.time < iFrameUntilTime;
 
         // 전투/대시/피격 시스템이 상태 진입을 시도하는 단일 진입점
         public bool TrySetAction(ActionState next) => sm.TrySet(next);
+
+        // 피격 후 일정 시간 무적, 기존 만료시간보다 짧으면 무시
+        public void BeginIFrame(float duration)
+        {
+            iFrameUntilTime = Mathf.Max(iFrameUntilTime, Time.time + duration);
+        }
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponent<SpriteAnimator>();
+            health = GetComponent<PlayerHealth>();
 
             // Walk는 이벤트(OnWalk)가 release를 가끔 흘리는 케이스가 있어 폴링으로 직접 읽음
             var pi = GetComponent<PlayerInput>();
@@ -76,13 +92,21 @@ namespace Steam111
         {
             grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
+            // 낙사 라인 아래로 떨어지면 낙사 데미지 후 리스폰
+            if (health != null && health.IsAlive && transform.position.y < fallYThreshold)
+            {
+                Vector3 spawn = respawnPoint != null ? respawnPoint.position : Vector3.zero;
+                health.TakeFallDamage(spawn);
+                return;
+            }
+
             // 대시 중엔 코루틴이 속도를 직접 잡고 있으므로 입력 이동 무시
             if (dashing) return;
 
             // 매 프레임 폴링: Alt 홀드 여부를 현재 입력 상태에서 직접 조회
             walking = walkAction != null && walkAction.IsPressed();
 
-            // 휘두르는 동안 방향이 뒤집히면 칼이 양쪽에 있는 것처럼 보임 ( Attacking/Hurt 중엔 facing 고정
+            // Attacking/Hurt 중엔 facing 고정, 휘두르거나 맞는 동안 스프라이트 반전 방지
             bool facingLocked = sm.Current == ActionState.Attacking || sm.Current == ActionState.Hurt;
             if (!facingLocked)
             {
@@ -90,12 +114,12 @@ namespace Steam111
                 else if (moveInput.x < -0.1f) facing = -1;
             }
 
-            // 이동: Attacking은 감쇠해서 살리고(실크송류), Hurt는 완전 정지(스태거)
-            // 걷기: 키보드는 Alt 홀드, 패드는 스틱 기울임이 moveInput.x로 이미 0~1 아날로그라 자동 반영
+            // Attacking은 입력 감쇠, Hurt는 넉백 속도 점진 감쇠, 그 외는 입력 그대로
             float speed = moveSpeed * (walking ? walkMultiplier : 1f);
             if (sm.Current == ActionState.Attacking) speed *= attackMoveMultiplier;
             Vector2 v = rb.linearVelocity;
-            v.x = (sm.Current == ActionState.Hurt) ? 0f : moveInput.x * speed;
+            if (sm.Current == ActionState.Hurt) v.x *= hurtVelocityDecay;
+            else v.x = moveInput.x * speed;
             rb.linearVelocity = v;
         }
 

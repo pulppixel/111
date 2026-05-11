@@ -10,7 +10,7 @@ namespace Steam111
 
         [Header("Locomotion Clips")]
         [SerializeField] private SpriteAnimationClip idle;
-        [SerializeField] private SpriteAnimationClip walk;
+        // [SerializeField] private SpriteAnimationClip walk;
         [SerializeField] private SpriteAnimationClip run;
         [SerializeField] private SpriteAnimationClip jump;
         [SerializeField] private SpriteAnimationClip fall;
@@ -45,7 +45,8 @@ namespace Steam111
                 anim.Play(idle);
                 return;
             }
-            anim.Play(controller.IsWalking && walk != null ? walk : run);
+
+            anim.Play( /*controller.IsWalking && walk != null ? walk :*/ run);
         }
     }
 }
