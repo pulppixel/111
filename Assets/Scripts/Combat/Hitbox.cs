@@ -15,7 +15,9 @@ namespace Steam111
         {
             Vector2 center = (Vector2)attacker.position + new Vector2(localOffset.x * facing, localOffset.y);
             Vector2 kb = new Vector2(knockback.x * facing, knockback.y);
-            int found = Physics2D.OverlapBoxNonAlloc(center, size, 0f, buffer, hitMask);
+            ContactFilter2D filter = new ContactFilter2D { useTriggers = true };
+            filter.SetLayerMask(hitMask);
+            int found = Physics2D.OverlapBox(center, size, 0f, filter, buffer);
             int applied = 0;
             for (int i = 0; i < found; i++)
             {

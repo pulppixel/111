@@ -15,6 +15,10 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip jump;
         [SerializeField] private SpriteAnimationClip fall;
 
+        [Header("I-Frame Blink")]
+        [SerializeField] private float blinkRate = 12f;
+        [SerializeField, Range(0f, 1f)] private float blinkAlpha = 0.3f;
+
         private SpriteAnimator anim;
         private SpriteRenderer sr;
 
@@ -28,6 +32,20 @@ namespace Steam111
         private void Update()
         {
             sr.flipX = (controller.Facing == -1);
+
+            // i-frame 알파 토글, hitStop 중에도 멈추도록 Time.time 사용
+            float targetAlpha = 1f;
+            if (controller.IsInvulnerable)
+            {
+                bool on = (Mathf.FloorToInt(Time.time * blinkRate) % 2) == 0;
+                targetAlpha = on ? 1f : blinkAlpha;
+            }
+            if (!Mathf.Approximately(sr.color.a, targetAlpha))
+            {
+                Color c = sr.color;
+                c.a = targetAlpha;
+                sr.color = c;
+            }
 
             // 액션 중에는 locomotion 클립으로 덮지 않음 (액션 클립은 호출 측에서 재생)
             if (controller.CurrentAction != ActionState.None) return;
