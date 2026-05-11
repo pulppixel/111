@@ -215,9 +215,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerAnimator
   controller: {fileID: 3827261433921439538}
   idle: {fileID: 11400000, guid: 004709aaaecacf9e9934d08728180247, type: 2}
+  crouch: {fileID: 11400000, guid: 7fc275190ee2321418158b26fe131249, type: 2}
   run: {fileID: 11400000, guid: 9f5b3b34559d3cb31bad4b9c3b24b2f2, type: 2}
   jump: {fileID: 11400000, guid: b4debe311e13e976797f02cec1098596, type: 2}
   fall: {fileID: 11400000, guid: bc2ea228aaa20b9c882121853ea524b5, type: 2}
+  blinkRate: 12
+  blinkAlpha: 0.3
 --- !u!114 &2797527928098139056
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -17,5 +17,19 @@ namespace Steam111
         public Vector2 hitBoxSize = new(1f, 1f);
         // x는 facing으로 부호 결정, y는 그대로 (위로 띄우는 공격용)
         public Vector2 knockback = new(6f, 0f);
+
+        public bool IsHitFrame(int frame)
+        {
+            if (hitFrames == null) return false;
+            for (int i = 0; i < hitFrames.Length; i++)
+            {
+                if (hitFrames[i] == frame)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 }

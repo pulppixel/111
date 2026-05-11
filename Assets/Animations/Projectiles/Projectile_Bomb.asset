@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Projectile_Bomb
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+  - {fileID: -123434785, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: 1979411557, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -801254450, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: 628097745, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: 556184556, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: 1393336345, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -1111903769, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -328382918, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -1016226892, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -778963853, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -1320051127, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: 960170584, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -2023585054, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -990473848, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: 103545457, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: 57378273, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -1896534157, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -1060196686, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  - {fileID: -694909244, guid: a0c5292291f2a1e76a094fd03c5ccf4f, type: 3}
+  loop: 0
+  fps: 24
+  damage: 10
+  hitFrames: 0c000000
+  hitBoxOffset: {x: 0.8, y: 0}
+  hitBoxSize: {x: 1.5, y: 1}
+  knockback: {x: 4, y: 11}

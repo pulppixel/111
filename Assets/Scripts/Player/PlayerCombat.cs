@@ -65,7 +65,7 @@ namespace Steam111
                 if (controller.CurrentAction != ActionState.Attacking) yield break;
 
                 int frame = anim.FrameIndex;
-                if (frame != prevFrame && IsHitFrame(clip, frame))
+                if (frame != prevFrame && clip.IsHitFrame(frame))
                 {
                     int hits = Hitbox.Strike(transform, controller.Facing, clip.hitBoxOffset, clip.hitBoxSize,
                         clip.damage, clip.knockback, enemyMask, swingHits);
@@ -85,20 +85,6 @@ namespace Steam111
             {
                 controller.TrySetAction(ActionState.None);
             }
-        }
-
-        private static bool IsHitFrame(SpriteAnimationClip clip, int frame)
-        {
-            if (clip.hitFrames == null) return false;
-            foreach (var f in clip.hitFrames)
-            {
-                if (f == frame)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
 #if UNITY_EDITOR

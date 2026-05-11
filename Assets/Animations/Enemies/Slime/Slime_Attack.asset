@@ -13,24 +13,29 @@ MonoBehaviour:
   m_Name: Slime_Attack
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: 88624861, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 1567091570, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: -257604613, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: -304808814, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: -1451506332, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 1641257563, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: -1160252624, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 931621803, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 631145940, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 180086460, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 1031714284, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: -1825868709, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 1111756546, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: -1097349392, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 767905870, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: -415019272, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 807345229, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: 1482936137, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-    - {fileID: -404664618, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
-  fps: 14
+  - {fileID: 88624861, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 1567091570, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: -257604613, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: -304808814, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: -1451506332, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 1641257563, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: -1160252624, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 931621803, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 631145940, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 180086460, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 1031714284, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: -1825868709, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 1111756546, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: -1097349392, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 767905870, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: -415019272, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 807345229, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: 1482936137, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
+  - {fileID: -404664618, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
   loop: 0
+  fps: 14
+  damage: 10
+  hitFrames: 0a000000
+  hitBoxOffset: {x: 1, y: 0}
+  hitBoxSize: {x: 1.5, y: 1}
+  knockback: {x: 5, y: 3}

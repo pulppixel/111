@@ -1,9 +1,10 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 namespace Steam111
 {
-    // 공격 테스트용 정지 허수아비 (AI 없음, HP 0 시 제거)
+    // 슬라임 체력 / 피격 / 사망. AI가 OnHurtTaken / OnDied로 상태 전이 구동
     [RequireComponent(typeof(SpriteAnimator), typeof(SpriteRenderer), typeof(Rigidbody2D))]
     public class SlimeDummy : MonoBehaviour, IDamageable
     {
@@ -11,10 +12,16 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip idleClip;
         [SerializeField] private SpriteAnimationClip hurtClip;
         [SerializeField] private SpriteAnimationClip deathClip;
+        // AI 없는 테스트 모드일 때만 hurt 후 idle로 자동 복귀
+        [SerializeField] private bool autoReturnToIdle = true;
 
         [Header("Hit Flash")]
         [SerializeField] private Color flashColor = new Color(0.5f, 0f, 0f, 1f);
         [SerializeField] private float flashDuration = 0.05f;
+
+        public event Action OnHurtTaken;
+        public event Action OnDied;
+        public bool IsDead => hp <= 0;
 
         private int hp;
         private SpriteAnimator anim;
@@ -53,7 +60,16 @@ namespace Steam111
             flashRoutine = StartCoroutine(Flash());
 
             if (reaction != null) StopCoroutine(reaction);
-            reaction = StartCoroutine(hp <= 0 ? DieRoutine() : HurtRoutine());
+            if (hp <= 0)
+            {
+                OnDied?.Invoke();
+                reaction = StartCoroutine(DieRoutine());
+            }
+            else
+            {
+                OnHurtTaken?.Invoke();
+                reaction = StartCoroutine(HurtRoutine());
+            }
             return true;
         }
 
@@ -71,7 +87,8 @@ namespace Steam111
             anim.Play(hurtClip, restart: true);
             yield return null;
             while (!anim.IsFinished) yield return null;
-            if (idleClip != null) anim.Play(idleClip);
+            // AI 구동 모드면 다음 클립을 AI가 선택, 테스트 모드만 idle로 자동 복귀
+            if (autoReturnToIdle && idleClip != null) anim.Play(idleClip);
         }
 
         private IEnumerator DieRoutine()
