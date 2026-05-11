@@ -122,9 +122,23 @@ namespace Steam111
         private void OnDash(InputValue value)
         {
             if (!value.isPressed) return;
+            if (!grounded) return;
             if (Time.time < lastDashTime + dashCooldown) return;
             if (!TrySetAction(ActionState.Dashing)) return;
             StartCoroutine(DashRoutine());
+        }
+
+        // 발 밑 노멀로 슬로프 접선 방향. 공중이면 false → 호출 측이 Y를 중력에 맡김
+        private bool TryGetSlopeDir(int dir, out Vector2 tangent)
+        {
+            RaycastHit2D hit = Physics2D.Raycast(groundCheck.position, Vector2.down, 0.5f, groundLayer | platformLayer);
+            if (hit.collider != null && hit.normal.y > 0.1f)
+            {
+                tangent = new Vector2(hit.normal.y, -hit.normal.x) * dir;
+                return true;
+            }
+            tangent = default;
+            return false;
         }
 
         private IEnumerator DashRoutine()
@@ -135,20 +149,26 @@ namespace Steam111
             int dashDir = facing;
             if (dashClip != null) anim.Play(dashClip, restart: true);
 
-            // 대시 중엔 중력 무시, 속도는 커브로 감속
-            float originalGravity = rb.gravityScale;
-            rb.gravityScale = 0f;
-
+            // 중력은 켜둔 채로 진행: 지면 위면 슬로프 접선으로 Y까지 강제, 공중이면 X만 갱신 → 자연 포물선
             float t = 0f;
             while (t < dashDuration)
             {
                 float k = dashCurve.Evaluate(t / dashDuration);
-                rb.linearVelocity = new Vector2(dashDir * dashSpeed * k, 0f);
+                if (TryGetSlopeDir(dashDir, out Vector2 tangent))
+                {
+                    rb.linearVelocity = tangent * dashSpeed * k;
+                }
+                else
+                {
+                    Vector2 v = rb.linearVelocity;
+                    v.x = dashDir * dashSpeed * k;
+                    rb.linearVelocity = v;
+                }
                 t += Time.fixedDeltaTime;
                 yield return new WaitForFixedUpdate();
             }
 
-            // 일어나는 구간: 행동 잠금 유지, i-frame OFF, 잔속 빠르게 감쇠
+            // 일어나는 구간: 행동 잠금 유지, i-frame OFF, X만 감쇠. Y는 중력/지면 콜리전에 맡김.
             iFrameActive = false;
             if (dashRecoveryClip != null) anim.Play(dashRecoveryClip, restart: true);
             float r = 0f;
@@ -161,7 +181,6 @@ namespace Steam111
                 yield return new WaitForFixedUpdate();
             }
 
-            rb.gravityScale = originalGravity;
             dashing = false;
             TrySetAction(ActionState.None);
         }
