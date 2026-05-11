@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Mimic_Transform
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: -401664356, guid: 0111ddc649454b5d9a9db674da1f441f, type: 3}
+    - {fileID: 1814798099, guid: 0111ddc649454b5d9a9db674da1f441f, type: 3}
+    - {fileID: -1053392837, guid: 0111ddc649454b5d9a9db674da1f441f, type: 3}
+    - {fileID: -1752361160, guid: 0111ddc649454b5d9a9db674da1f441f, type: 3}
+    - {fileID: 503514315, guid: 0111ddc649454b5d9a9db674da1f441f, type: 3}
+    - {fileID: 686407957, guid: 0111ddc649454b5d9a9db674da1f441f, type: 3}
+    - {fileID: -2133446756, guid: 0111ddc649454b5d9a9db674da1f441f, type: 3}
+  fps: 12
+  loop: 0

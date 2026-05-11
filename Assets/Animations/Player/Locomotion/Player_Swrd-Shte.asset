@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Player_Swrd-Shte
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: 21300000, guid: 561e17ec7cbb90b40801c9ad5dc96868, type: 3}
+    - {fileID: 21300000, guid: 9af3db7ca137c61c7a5684bffee2a994, type: 3}
+    - {fileID: 21300000, guid: 20014f7654b42a5cb8d697d7dd9dc05e, type: 3}
+    - {fileID: 21300000, guid: e71bfb22f0e2095f382113349c9e070c, type: 3}
+  fps: 12
+  loop: 0

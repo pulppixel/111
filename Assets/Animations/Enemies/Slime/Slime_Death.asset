@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Slime_Death
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: 2072926559, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: 1447994996, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: -317187777, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: 846440678, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: -573817725, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: 219672494, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: 354902848, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: 857322985, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: -962141132, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: -642665722, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+    - {fileID: -2084066538, guid: 9aedaf2f7db18216b8625bd9296324a5, type: 3}
+  fps: 10
+  loop: 0

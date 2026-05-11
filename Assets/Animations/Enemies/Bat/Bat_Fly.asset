@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Bat_Fly
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: -981710082, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: -803917866, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: 195549245, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: 1632503540, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: 1939031148, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: -395069744, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: 1287464053, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: -1419914946, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: -388824464, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: -1071659391, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+    - {fileID: -1140941252, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+  fps: 12
+  loop: 1

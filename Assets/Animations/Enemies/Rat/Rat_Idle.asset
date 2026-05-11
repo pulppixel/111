@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Rat_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: -851625177, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: 572968128, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: 1055234848, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: -1861388209, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: 2085167854, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: -138975862, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: -58676330, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: -21883083, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: 2140924803, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+    - {fileID: -2141403975, guid: ae942923fa80798c088f5fbe1bc70ef4, type: 3}
+  fps: 8
+  loop: 1

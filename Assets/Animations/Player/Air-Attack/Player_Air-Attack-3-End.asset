@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Player_Air-Attack-3-End
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: 21300000, guid: eee7fd1d2ab433ff9aec751ba865cdc6, type: 3}
+    - {fileID: 21300000, guid: 1fd7ed643d045d32684ecfc251f8a12a, type: 3}
+    - {fileID: 21300000, guid: 25f5e971aa654ce90ad43d5582207c32, type: 3}
+  fps: 14
+  loop: 0

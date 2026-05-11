@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Player_Attack2
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: 21300000, guid: 64da6d5f313c45e5ebb6c54ae5a1c772, type: 3}
+    - {fileID: 21300000, guid: a6f308762d4243f919ba478db64fd1f1, type: 3}
+    - {fileID: 21300000, guid: d83e0097bca4c274c9b4b7a345e553ac, type: 3}
+    - {fileID: 21300000, guid: 410d754b74ea80191923dc172850a611, type: 3}
+    - {fileID: 21300000, guid: bc0a7bb1c6f491fc4a1bc57d858fb569, type: 3}
+    - {fileID: 21300000, guid: 0a3ac403ae8eb253abaacc7036b0c1e4, type: 3}
+  fps: 14
+  loop: 0

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Mimic_Attack1
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: -1595892012, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: -606981344, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: -767618019, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: 216650771, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: 382310444, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: 1035385256, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: -665061823, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: -45683483, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: -2050302336, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: 1057320703, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: 252102269, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: -1120579167, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: 969860173, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+    - {fileID: 1343584137, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  fps: 14
+  loop: 0

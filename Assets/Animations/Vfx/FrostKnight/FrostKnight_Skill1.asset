@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: FrostKnight_Skill1
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: 21300000, guid: 1a91387dc2920f3a9a5c354dce9b49dd, type: 3}
+    - {fileID: 21300000, guid: eedf51219cf0e803cb8f8ba7ed57b920, type: 3}
+    - {fileID: 21300000, guid: ee20cdfbb92ac6ff298dca24cd0604b9, type: 3}
+    - {fileID: 21300000, guid: 82ac4d4c350d63e5f89f87a7c1036a2e, type: 3}
+    - {fileID: 21300000, guid: ae3214089ffcd1864b3f015da1f15e60, type: 3}
+    - {fileID: 21300000, guid: f52323f874646d90a9f9f0b5ee64c357, type: 3}
+    - {fileID: 21300000, guid: cd2228b6595bdd0db951f07f2a633906, type: 3}
+    - {fileID: 21300000, guid: eac6d7a1963013729996d18ae5c72c15, type: 3}
+    - {fileID: 21300000, guid: 4d27b20a3f70eaf0eb4febc4b315cde0, type: 3}
+    - {fileID: 21300000, guid: 6ef3a95f93f247a8d8722d1358dfb6dd, type: 3}
+    - {fileID: 21300000, guid: 1cc8a29fa397c02d9b6c642712a9340f, type: 3}
+    - {fileID: 21300000, guid: c6c42ad5b4b26dce6af45e8a94a5b944, type: 3}
+    - {fileID: 21300000, guid: a9fb51b00c144c6518eacd4d14feb0a4, type: 3}
+    - {fileID: 21300000, guid: 5f0644cecf6faf8948be369ae48670cb, type: 3}
+  fps: 14
+  loop: 0

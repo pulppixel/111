@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Player_Run
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+    - {fileID: 21300000, guid: 2cd95b2be810fbb2480fa9f750bee4d1, type: 3}
+    - {fileID: 21300000, guid: 3ee3b030d7cfb60d4aa2fd879b0f3a21, type: 3}
+    - {fileID: 21300000, guid: 8282508414db207cf832f064f85342b4, type: 3}
+    - {fileID: 21300000, guid: ba0110a2f184b38fc8d1517cca0c7fda, type: 3}
+    - {fileID: 21300000, guid: 1f9115f84b3c80da4a25e92cbb81f71d, type: 3}
+    - {fileID: 21300000, guid: 4fd06e6dff1681d3a8d112d051662b42, type: 3}
+  fps: 12
+  loop: 1
