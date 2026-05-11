@@ -12,6 +12,7 @@ namespace Steam111
         [SerializeField] private float moveSpeed = 6f;
         [SerializeField] private float jumpForce = 14f;
         [SerializeField, Range(0.1f, 1f)] private float walkMultiplier = 0.45f;
+        [SerializeField, Range(0f, 1f)] private float attackMoveMultiplier = 0.6f;
 
         [Header("Ground Check")]
         [SerializeField] private Transform groundCheck;
@@ -81,21 +82,26 @@ namespace Steam111
             // 매 프레임 폴링: Alt 홀드 여부를 현재 입력 상태에서 직접 조회
             walking = walkAction != null && walkAction.IsPressed();
 
-            // X는 입력 기반으로 바로 처리, Y는 점프 및 중력으로 처리
+            // 휘두르는 동안 방향이 뒤집히면 칼이 양쪽에 있는 것처럼 보임 ( Attacking/Hurt 중엔 facing 고정
+            bool facingLocked = sm.Current == ActionState.Attacking || sm.Current == ActionState.Hurt;
+            if (!facingLocked)
+            {
+                if (moveInput.x > 0.1f) facing = 1;
+                else if (moveInput.x < -0.1f) facing = -1;
+            }
+
+            // 이동: Attacking은 감쇠해서 살리고(실크송류), Hurt는 완전 정지(스태거)
             // 걷기: 키보드는 Alt 홀드, 패드는 스틱 기울임이 moveInput.x로 이미 0~1 아날로그라 자동 반영
             float speed = moveSpeed * (walking ? walkMultiplier : 1f);
+            if (sm.Current == ActionState.Attacking) speed *= attackMoveMultiplier;
             Vector2 v = rb.linearVelocity;
-            v.x = moveInput.x * speed;
+            v.x = (sm.Current == ActionState.Hurt) ? 0f : moveInput.x * speed;
             rb.linearVelocity = v;
         }
 
         private void OnMove(InputValue value)
         {
             moveInput = value.Get<Vector2>();
-
-            // facing은 입력 들어온 순간만 갱신 (중립 상태에선 마지막 방향 유지)
-            if (moveInput.x > 0.1f) facing = 1;
-            else if (moveInput.x < -0.1f) facing = -1;
         }
 
         private void OnJump(InputValue value)
@@ -128,7 +134,7 @@ namespace Steam111
             StartCoroutine(DashRoutine());
         }
 
-        // 발 밑 노멀로 슬로프 접선 방향. 공중이면 false → 호출 측이 Y를 중력에 맡김
+        // 발 밑 노멀로 슬로프 접선 방향. 공중이면 false (호출 측이 Y를 중력에 맡김)
         private bool TryGetSlopeDir(int dir, out Vector2 tangent)
         {
             RaycastHit2D hit = Physics2D.Raycast(groundCheck.position, Vector2.down, 0.5f, groundLayer | platformLayer);
@@ -149,7 +155,7 @@ namespace Steam111
             int dashDir = facing;
             if (dashClip != null) anim.Play(dashClip, restart: true);
 
-            // 중력은 켜둔 채로 진행: 지면 위면 슬로프 접선으로 Y까지 강제, 공중이면 X만 갱신 → 자연 포물선
+            // 중력은 켜둔 채로 진행: 지면 위면 슬로프 접선으로 Y까지 강제, 공중이면 X만 갱신 (자연 포물선)
             float t = 0f;
             while (t < dashDuration)
             {

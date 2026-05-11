@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Steam111
 {
     // 공격 테스트용 정지 허수아비 (AI 없음, HP 0 시 제거)
-    [RequireComponent(typeof(SpriteAnimator), typeof(SpriteRenderer))]
+    [RequireComponent(typeof(SpriteAnimator), typeof(SpriteRenderer), typeof(Rigidbody2D))]
     public class SlimeDummy : MonoBehaviour, IDamageable
     {
         [SerializeField] private int maxHp = 30;
@@ -19,6 +19,7 @@ namespace Steam111
         private int hp;
         private SpriteAnimator anim;
         private SpriteRenderer sr;
+        private Rigidbody2D rb;
         private Color baseColor;
         private Coroutine reaction;
         private Coroutine flashRoutine;
@@ -27,6 +28,7 @@ namespace Steam111
         {
             anim = GetComponent<SpriteAnimator>();
             sr = GetComponent<SpriteRenderer>();
+            rb = GetComponent<Rigidbody2D>();
             baseColor = sr.color;
             hp = maxHp;
         }
@@ -36,10 +38,16 @@ namespace Steam111
             if (idleClip != null) anim.Play(idleClip);
         }
 
-        public bool TakeDamage(int damage)
+        public bool TakeDamage(int damage, Vector2 knockback)
         {
             if (hp <= 0) return false;
             hp -= damage;
+
+            // y=0이면 기존 수직 속도 유지 (공중 적이 바닥으로 빨려들지 않게)
+            Vector2 v = rb.linearVelocity;
+            v.x = knockback.x;
+            if (knockback.y != 0f) v.y = knockback.y;
+            rb.linearVelocity = v;
 
             if (flashRoutine != null) StopCoroutine(flashRoutine);
             flashRoutine = StartCoroutine(Flash());

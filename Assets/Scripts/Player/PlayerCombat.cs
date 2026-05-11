@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +20,9 @@ namespace Steam111
         [Header("Juice")]
         [SerializeField] private CinemachineImpulseSource impulseSource;
         [SerializeField] private float hitStopDuration = 0.08f;
+
+        // 한 스윙 동안 이미 맞은 대상 추적, 스윙 시작 시 Clear로 재사용
+        private readonly HashSet<IDamageable> swingHits = new();
 
         private void Awake()
         {
@@ -56,11 +60,14 @@ namespace Steam111
 
             while (!anim.IsFinished)
             {
+                // 외부 상태 전이 시 즉시 종료, 잔여 hit frame 차단
+                if (controller.CurrentAction != ActionState.Attacking) yield break;
+
                 int frame = anim.FrameIndex;
                 if (frame != prevFrame && IsHitFrame(clip, frame))
                 {
                     int hits = Hitbox.Strike(transform, controller.Facing, clip.hitBoxOffset, clip.hitBoxSize,
-                        clip.damage, enemyMask);
+                        clip.damage, clip.knockback, enemyMask);
                     if (hits > 0)
                     {
                         HitStop.Freeze(hitStopDuration);
@@ -72,7 +79,11 @@ namespace Steam111
                 yield return null;
             }
 
-            controller.TrySetAction(ActionState.None);
+            // Attacking일 때만 None 복귀, 외부 전이 결과 보존
+            if (controller.CurrentAction == ActionState.Attacking)
+            {
+                controller.TrySetAction(ActionState.None);
+            }
         }
 
         private static bool IsHitFrame(SpriteAnimationClip clip, int frame)

@@ -2299,7 +2299,7 @@ GameObject:
   - component: {fileID: 1452936628}
   - component: {fileID: 1452936627}
   m_Layer: 0
-  m_Name: BG_NearGrass
+  m_Name: BG_MidGrass
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2314,7 +2314,7 @@ Transform:
   m_GameObject: {fileID: 1452936625}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2370,11 +2370,11 @@ SpriteRenderer:
   m_SortingOrder: -10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a6dbaa245a872d5709bf40bcde691dbb, type: 3}
-  m_Color: {r: 0.31092027, g: 0.36623907, b: 0.4811321, a: 1}
+  m_Color: {r: 0.35408506, g: 0.46087047, b: 0.6886792, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 30, y: 13}
+  m_Size: {x: 30, y: 10}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2452,7 +2452,7 @@ GameObject:
   - component: {fileID: 1812748744}
   - component: {fileID: 1812748743}
   m_Layer: 0
-  m_Name: BG_MidGrass
+  m_Name: BG_NearGrass
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2467,7 +2467,7 @@ Transform:
   m_GameObject: {fileID: 1812748741}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -1.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2520,14 +2520,14 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -20
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 417706c58124f5dcaa5b5c39c01bd2d1, type: 3}
-  m_Color: {r: 0.29276434, g: 0.31534356, b: 0.4056604, a: 1}
+  m_Color: {r: 0.68516374, g: 0.71179456, b: 0.8396226, a: 0.9607843}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 40, y: 13}
+  m_Size: {x: 40, y: 10}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -2544,7 +2544,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0855cb582293de89d8318d08ebb547e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.ParallaxLayer
-  parallaxFactor: {x: 0.4, y: 0}
+  parallaxFactor: {x: 0, y: 0}
   wrapHorizontally: 1
 --- !u!1 &1955763739
 GameObject:
@@ -2957,8 +2957,8 @@ Transform:
   m_Children:
   - {fileID: 568245260}
   - {fileID: 1130117198}
-  - {fileID: 1812748742}
   - {fileID: 1452936626}
+  - {fileID: 1812748742}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2085464408
@@ -3198,11 +3198,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2635768643805633227, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.43
+      value: 3.02
       objectReference: {fileID: 0}
     - target: {fileID: 2635768643805633227, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.7
+      value: -1.42
       objectReference: {fileID: 0}
     - target: {fileID: 2635768643805633227, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_LocalPosition.z

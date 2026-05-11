@@ -1,24 +1,30 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Steam111
 {
-    // facing 방향 박스로 OverlapBox, 맞은 IDamageable 모두에 데미지 1회 적용
+    // facing 방향 박스로 OverlapBox, 맞은 IDamageable에 데미지/넉백 적용
     public static class Hitbox
     {
-        public static int Strike(Transform attacker, int facing, Vector2 localOffset, Vector2 size, int damage, LayerMask hitMask)
+        // 재사용 버퍼, GC 회피용. 한 번에 16타겟 이상 잡으려면 늘릴 것
+        private static readonly Collider2D[] buffer = new Collider2D[16];
+
+        // alreadyHit 넘기면 같은 스윙 내 중복 히트 차단 (null이면 매 호출 독립)
+        public static int Strike(Transform attacker, int facing, Vector2 localOffset, Vector2 size,
+            int damage, Vector2 knockback, LayerMask hitMask, HashSet<IDamageable> alreadyHit = null)
         {
             Vector2 center = (Vector2)attacker.position + new Vector2(localOffset.x * facing, localOffset.y);
-            Collider2D[] hits = Physics2D.OverlapBoxAll(center, size, 0f, hitMask);
-            int count = 0;
-            foreach (var c in hits)
+            Vector2 kb = new Vector2(knockback.x * facing, knockback.y);
+            int found = Physics2D.OverlapBoxNonAlloc(center, size, 0f, buffer, hitMask);
+            int applied = 0;
+            for (int i = 0; i < found; i++)
             {
-                if (c.TryGetComponent<IDamageable>(out var d) && d.TakeDamage(damage))
-                {
-                    count++;
-                }
+                if (!buffer[i].TryGetComponent<IDamageable>(out var d)) continue;
+                if (alreadyHit != null && !alreadyHit.Add(d)) continue;
+                if (d.TakeDamage(damage, kb)) applied++;
             }
 
-            return count;
+            return applied;
         }
     }
 }

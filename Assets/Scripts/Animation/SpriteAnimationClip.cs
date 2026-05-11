@@ -15,5 +15,7 @@ namespace Steam111
         public int[] hitFrames = Array.Empty<int>();
         public Vector2 hitBoxOffset = new(1f, 0f);
         public Vector2 hitBoxSize = new(1f, 1f);
+        // x는 facing으로 부호 결정, y는 그대로 (위로 띄우는 공격용)
+        public Vector2 knockback = new(6f, 0f);
     }
 }
