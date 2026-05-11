@@ -1701,7 +1701,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 11
-      m_TileSpriteIndex: 14
+      m_TileSpriteIndex: 16
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1711,7 +1711,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 10
-      m_TileSpriteIndex: 11
+      m_TileSpriteIndex: 15
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1721,7 +1721,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 9
-      m_TileSpriteIndex: 9
+      m_TileSpriteIndex: 14
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1731,7 +1731,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 6
-      m_TileSpriteIndex: 6
+      m_TileSpriteIndex: 11
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1741,7 +1741,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 8
-      m_TileSpriteIndex: 7
+      m_TileSpriteIndex: 9
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -1860,28 +1860,28 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
-  - m_RefCount: 1
-    m_Data: {fileID: 1034170658, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 437836743, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 1
     m_Data: {fileID: 302574062, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: 771708957, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
+    m_Data: {fileID: 437836743, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
   - m_RefCount: 9
     m_Data: {fileID: 1443941275, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -1290070645, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
+    m_Data: {fileID: 1034170658, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
   - m_RefCount: 11
     m_Data: {fileID: -1601931370, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
   - m_RefCount: 9
     m_Data: {fileID: -13024355, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
   - m_RefCount: 1
+    m_Data: {fileID: 771708957, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -1290070645, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
+  - m_RefCount: 1
     m_Data: {fileID: -1804046263, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
   - m_RefCount: 2
     m_Data: {fileID: -483767792, guid: 754a34f5ca8afe1a9b093c327e962c32, type: 3}
   - m_RefCount: 2
@@ -2155,17 +2155,17 @@ MonoBehaviour:
   CameraDistance: 5
   DeadZoneDepth: 0
   Composition:
-    ScreenPosition: {x: 0, y: 0.3}
+    ScreenPosition: {x: 0, y: 0.25}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.15, y: 0.1}
+      Size: {x: 0.12, y: 0}
     HardLimits:
       Enabled: 0
       Size: {x: 0.6, y: 0.7}
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
   TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 0.8, y: 2, z: 0}
+  Damping: {x: 1.2, y: 0.6, z: 0}
   Lookahead:
     Enabled: 1
     Time: 0.3
@@ -2223,7 +2223,7 @@ Transform:
   m_GameObject: {fileID: 1354124528}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00000029802322, y: 0.29600012, z: -5}
+  m_LocalPosition: {x: -0.00000029802322, y: -0.0039999485, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3093,7 +3093,7 @@ Transform:
   m_GameObject: {fileID: 2085464408}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00000029802322, y: 0.29600012, z: -5}
+  m_LocalPosition: {x: -0.00000029802322, y: -0.0039999485, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
