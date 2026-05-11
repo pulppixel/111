@@ -10,6 +10,7 @@ namespace Steam111
 
         [Header("Locomotion Clips")]
         [SerializeField] private SpriteAnimationClip idle;
+        [SerializeField] private SpriteAnimationClip walk;
         [SerializeField] private SpriteAnimationClip run;
         [SerializeField] private SpriteAnimationClip jump;
         [SerializeField] private SpriteAnimationClip fall;
@@ -38,8 +39,13 @@ namespace Steam111
                 return;
             }
 
-            // 지상은 입력 유무에 따라 나뉜다.
-            anim.Play(Mathf.Abs(controller.MoveInputX) > 0.1f ? run : idle);
+            // 지상: 입력 없으면 idle, 있으면 walk/run 분기 (walk 미지정 시 run으로 폴백)
+            if (Mathf.Abs(controller.MoveInputX) <= 0.1f)
+            {
+                anim.Play(idle);
+                return;
+            }
+            anim.Play(controller.IsWalking && walk != null ? walk : run);
         }
     }
 }

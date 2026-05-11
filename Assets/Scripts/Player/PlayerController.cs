@@ -11,6 +11,7 @@ namespace Steam111
         [Header("Movement")]
         [SerializeField] private float moveSpeed = 6f;
         [SerializeField] private float jumpForce = 14f;
+        [SerializeField, Range(0.1f, 1f)] private float walkMultiplier = 0.45f;
 
         [Header("Ground Check")]
         [SerializeField] private Transform groundCheck;
@@ -33,6 +34,8 @@ namespace Steam111
         private int facing = 1;
         private bool grounded;
         private bool dashing;
+        private bool walking;
+        private InputAction walkAction;
         private float lastDashTime = -999f;
         private readonly PlayerStateMachine sm = new PlayerStateMachine();
 
@@ -45,6 +48,7 @@ namespace Steam111
         // 카메라 룩(W=위, S=아래), Platform 발판 내려갈 때 사용
         public float MoveInputY => moveInput.y;
         public bool IsDashing => dashing;
+        public bool IsWalking => walking;
         public ActionState CurrentAction => sm.Current;
 
         // 대시 중에는 피격 무시 (i-frame)
@@ -57,6 +61,10 @@ namespace Steam111
         {
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponent<SpriteAnimator>();
+
+            // Walk는 이벤트(OnWalk)가 release를 가끔 흘리는 케이스가 있어 폴링으로 직접 읽음
+            var pi = GetComponent<PlayerInput>();
+            if (pi != null) walkAction = pi.actions.FindAction("Walk");
         }
 
         private void FixedUpdate()
@@ -66,9 +74,14 @@ namespace Steam111
             // 대시 중엔 코루틴이 속도를 직접 잡고 있으므로 입력 이동 무시
             if (dashing) return;
 
+            // 매 프레임 폴링: Alt 홀드 여부를 현재 입력 상태에서 직접 조회
+            walking = walkAction != null && walkAction.IsPressed();
+
             // X는 입력 기반으로 바로 처리, Y는 점프 및 중력으로 처리
+            // 걷기: 키보드는 Alt 홀드, 패드는 스틱 기울임이 moveInput.x로 이미 0~1 아날로그라 자동 반영
+            float speed = moveSpeed * (walking ? walkMultiplier : 1f);
             Vector2 v = rb.linearVelocity;
-            v.x = moveInput.x * moveSpeed;
+            v.x = moveInput.x * speed;
             rb.linearVelocity = v;
         }
 
