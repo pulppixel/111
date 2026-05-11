@@ -2,9 +2,7 @@ using UnityEngine;
 
 namespace Steam111
 {
-    // SpriteRenderer에 클립을 프레임 단위로 재생
-    // 같은 클립이면 Play 무시 (매 프레임 호출 안전)
-    // 일회성 클립은 최종 프레임에서 멈추고 IsFinished true
+    // SpriteAnimation을 SpriteRenderer로 재생하는 컴포넌트
     [RequireComponent(typeof(SpriteRenderer))]
     public class SpriteAnimator : MonoBehaviour
     {
