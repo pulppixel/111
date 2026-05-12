@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4608960082283450907}
   - component: {fileID: 3299176024460354309}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Platform_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 277832527713975683}
   - component: {fileID: 7389135070326564235}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Platform_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -192,7 +192,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1895546215082329454}
   - component: {fileID: 7530602518405456274}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Platform_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -285,7 +285,7 @@ GameObject:
   - component: {fileID: 5873716144427200755}
   - component: {fileID: 1215937202877480381}
   - component: {fileID: 6517606739222481817}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Platform (Short)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

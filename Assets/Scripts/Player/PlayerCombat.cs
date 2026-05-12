@@ -13,8 +13,9 @@ namespace Steam111
         [SerializeField] private PlayerController controller;
         [SerializeField] private SpriteAnimator anim;
 
-        [Header("Attack1")]
+        [Header("Attack")]
         [SerializeField] private SpriteAnimationClip attack1Clip;
+        [SerializeField] private SpriteAnimationClip attack2Clip;
         [SerializeField] private LayerMask enemyMask;
 
         [Header("Juice")]
@@ -23,6 +24,9 @@ namespace Steam111
 
         // 한 스윙 동안 이미 맞은 대상 추적, 스윙 시작 시 Clear로 재사용
         private readonly HashSet<IDamageable> swingHits = new();
+
+        // attack1 도중 Attack 입력이 들어오면 큐, attack1 종료 시 attack2 자동 발사
+        private bool chainQueued;
 
         private void Awake()
         {
@@ -34,7 +38,16 @@ namespace Steam111
         {
             if (!value.isPressed) return;
             if (attack1Clip == null) return;
-            StartCoroutine(AttackRoutine(attack1Clip));
+
+            // Attacking 중이면 체인 큐만 세팅, 아니면 첫 swing 시작
+            if (controller.CurrentAction == ActionState.Attacking)
+            {
+                chainQueued = true;
+                return;
+            }
+
+            chainQueued = false;
+            StartCoroutine(AttackRoutine(attack1Clip, isChainStep: false));
         }
 
         private void OnSkill1(InputValue value)
@@ -51,9 +64,14 @@ namespace Steam111
             Debug.Log($"[Combat] Skill2 (facing={controller.Facing})");
         }
 
-        private IEnumerator AttackRoutine(SpriteAnimationClip clip)
+        private IEnumerator AttackRoutine(SpriteAnimationClip clip, bool isChainStep)
         {
-            if (!controller.TrySetAction(ActionState.Attacking)) yield break;
+            // 첫 swing 만 state 진입과 facing 잠금, 체인 step 은 Attacking 유지하며 이어감
+            if (!isChainStep)
+            {
+                if (!controller.TrySetAction(ActionState.Attacking)) yield break;
+                controller.FaceInput();
+            }
 
             anim.Play(clip, restart: true);
             swingHits.Clear();
@@ -80,11 +98,21 @@ namespace Steam111
                 yield return null;
             }
 
+            // 첫 step 끝에서 큐 있으면 attack2 로 잇기, Attacking 유지한 채 chain step 진입
+            if (!isChainStep && chainQueued && attack2Clip != null
+                && controller.CurrentAction == ActionState.Attacking)
+            {
+                chainQueued = false;
+                StartCoroutine(AttackRoutine(attack2Clip, isChainStep: true));
+                yield break;
+            }
+
             // Attacking일 때만 None 복귀, 외부 전이 결과 보존
             if (controller.CurrentAction == ActionState.Attacking)
             {
                 controller.TrySetAction(ActionState.None);
             }
+            chainQueued = false;
         }
 
 #if UNITY_EDITOR

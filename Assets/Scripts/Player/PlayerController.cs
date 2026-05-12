@@ -12,7 +12,7 @@ namespace Steam111
         [SerializeField] private float moveSpeed = 6f;
         [SerializeField] private float jumpForce = 14f;
         [SerializeField, Range(0.1f, 1f)] private float walkMultiplier = 0.45f;
-        [SerializeField, Range(0f, 1f)] private float attackMoveMultiplier = 0.6f;
+        [SerializeField, Range(0f, 1f)] private float attackMoveMultiplier = 0.3f;
 
         [Header("Ground Check")]
         [SerializeField] private Transform groundCheck;
@@ -31,6 +31,11 @@ namespace Steam111
         [SerializeField] private AnimationCurve dashCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0.15f);
         [SerializeField] private SpriteAnimationClip dashClip;
         [SerializeField] private SpriteAnimationClip dashRecoveryClip;
+
+        [Header("Steering")]
+        [SerializeField] private float accelRate = 50f;
+        [SerializeField] private float decelRate = 40f;
+        [SerializeField] private float facingCommitSpeed = 1.0f;
 
         [Header("Hurt")]
         [SerializeField, Range(0f, 1f)] private float hurtVelocityDecay = 0.85f;
@@ -77,6 +82,22 @@ namespace Steam111
             iFrameUntilTime = Mathf.Max(iFrameUntilTime, Time.time + duration);
         }
 
+        // 액션 진입 시 호출, steering 으로 vx 가 lag 중에도 input 방향으로 facing 즉시 잠금
+        public void FaceInput()
+        {
+            if (moveInput.x > 0.1f) facing = 1;
+            else if (moveInput.x < -0.1f) facing = -1;
+        }
+
+        // 정지 출발 또는 같은 방향 가속은 accelRate, 그 외(반전/감속/정지) 는 decelRate
+        private float SteerRate(float currentVx, float targetVx)
+        {
+            if (Mathf.Approximately(targetVx, 0f)) return decelRate;
+            if (Mathf.Approximately(currentVx, 0f)) return accelRate;
+            if (Mathf.Sign(currentVx) != Mathf.Sign(targetVx)) return decelRate;
+            return Mathf.Abs(targetVx) > Mathf.Abs(currentVx) ? accelRate : decelRate;
+        }
+
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
@@ -106,21 +127,30 @@ namespace Steam111
             // 매 프레임 폴링: Alt 홀드 여부를 현재 입력 상태에서 직접 조회
             walking = walkAction != null && walkAction.IsPressed();
 
-            // Attacking/Hurt 중엔 facing 고정, 휘두르거나 맞는 동안 스프라이트 반전 방지
-            bool facingLocked = sm.Current == ActionState.Attacking || sm.Current == ActionState.Hurt;
-            if (!facingLocked)
-            {
-                if (moveInput.x > 0.1f) facing = 1;
-                else if (moveInput.x < -0.1f) facing = -1;
-            }
+            bool inAttack = sm.Current == ActionState.Attacking;
+            bool inHurt = sm.Current == ActionState.Hurt;
+            bool facingLocked = inAttack || inHurt;
 
-            // Attacking은 입력 감쇠, Hurt는 넉백 속도 점진 감쇠, 그 외는 입력 그대로
+            // 가속도 모델로 좌우 이동, hurt 는 별도 넉백 감쇠 유지 (MoveTowards 로 덮이지 않게)
             float speed = moveSpeed * (walking ? walkMultiplier : 1f);
-            if (sm.Current == ActionState.Attacking) speed *= attackMoveMultiplier;
+            if (inAttack) speed *= attackMoveMultiplier;
             Vector2 v = rb.linearVelocity;
-            if (sm.Current == ActionState.Hurt) v.x *= hurtVelocityDecay;
-            else v.x = moveInput.x * speed;
+            if (inHurt)
+            {
+                v.x *= hurtVelocityDecay;
+            }
+            else
+            {
+                float targetVx = moveInput.x * speed;
+                v.x = Mathf.MoveTowards(v.x, targetVx, SteerRate(v.x, targetVx) * Time.fixedDeltaTime);
+            }
             rb.linearVelocity = v;
+
+            // |vx| 가 commit 임계 이상일 때만 vx 부호로 flip, 그 전엔 기존 facing 유지로 slide-backward pivot
+            if (!facingLocked && Mathf.Abs(v.x) > facingCommitSpeed)
+            {
+                facing = v.x > 0f ? 1 : -1;
+            }
         }
 
         private void OnMove(InputValue value)
@@ -155,6 +185,7 @@ namespace Steam111
             if (!grounded) return;
             if (Time.time < lastDashTime + dashCooldown) return;
             if (!TrySetAction(ActionState.Dashing)) return;
+            FaceInput();
             StartCoroutine(DashRoutine());
         }
 

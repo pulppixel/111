@@ -122,7 +122,7 @@ MonoBehaviour:
   moveSpeed: 6
   jumpForce: 14
   walkMultiplier: 0.45
-  attackMoveMultiplier: 0.6
+  attackMoveMultiplier: 0.4
   groundCheck: {fileID: 322307814143068176}
   groundCheckRadius: 0.12
   groundLayer:
@@ -162,6 +162,9 @@ MonoBehaviour:
     m_RotationOrder: 4
   dashClip: {fileID: 11400000, guid: 5ef7c6eaed30732efb2700879c9714f8, type: 2}
   dashRecoveryClip: {fileID: 11400000, guid: 6a3593c54e7353cd9835464c535df34a, type: 2}
+  accelRate: 50
+  decelRate: 40
+  facingCommitSpeed: 1
   hurtVelocityDecay: 0.85
   fallYThreshold: -10
   respawnPoint: {fileID: 0}
@@ -180,6 +183,7 @@ MonoBehaviour:
   controller: {fileID: 3827261433921439538}
   anim: {fileID: 2797527928098139056}
   attack1Clip: {fileID: 11400000, guid: b490a423214beadbe9750e1e33c3fa17, type: 2}
+  attack2Clip: {fileID: 11400000, guid: 56b85cdf8cf709920b62b7fb530efa2e, type: 2}
   enemyMask:
     serializedVersion: 2
     m_Bits: 128
