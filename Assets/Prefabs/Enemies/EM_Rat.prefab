@@ -59,12 +59,15 @@ MonoBehaviour:
   deathClip: {fileID: 11400000, guid: 25fae23a6be731dc68258a244b1fddbe, type: 2}
   flashColor: {r: 0.8679245, g: 0, b: 0, a: 1}
   flashDuration: 0.05
+  useSpawnIntro: 1
+  spawnPhase1Duration: 0.15
+  spawnPhase2Duration: 0.08
+  spawnOvershoot: 1.1
+  disableDuringSpawn: []
   useFallSequence: 0
   flyToFallClip: {fileID: 0}
   fallClip: {fileID: 0}
   fallGravityScale: 2.5
-  fallGroundProbeRadius: 0.15
-  fallGroundProbeOffset: {x: 0, y: 0}
   fallGroundMask:
     serializedVersion: 2
     m_Bits: 0
@@ -266,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63decc7a1dc46e95ea8a52e0d063a34e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SortByY
-  multiplier: 100
+  multiplier2: 10
   offset: 0
 --- !u!114 &1710788855853458893
 MonoBehaviour:

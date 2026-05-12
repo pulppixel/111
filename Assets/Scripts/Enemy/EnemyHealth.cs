@@ -17,6 +17,14 @@ namespace Steam111
         [SerializeField] private Color flashColor = new(0.5f, 0f, 0f, 1f);
         [SerializeField] private float flashDuration = 0.05f;
 
+        [Header("Spawn Intro (optional)")]
+        [SerializeField] private bool useSpawnIntro = false;
+        [SerializeField] private float spawnPhase1Duration = 0.15f;
+        [SerializeField] private float spawnPhase2Duration = 0.08f;
+        [Min(1f)] [SerializeField] private float spawnOvershoot = 1.1f;
+        // spawn 중 비활성화할 컴포넌트, 보통 AI 와 BodyContactDamage
+        [SerializeField] private Behaviour[] disableDuringSpawn;
+
         [Header("Fall on Death (optional)")]
         // 사망 시 추락 시퀀스, 공중 적 (박쥐 등) 용
         [SerializeField] private bool useFallSequence = false;
@@ -32,6 +40,7 @@ namespace Steam111
         public event Action OnHurtTaken;
         public event Action OnDied;
         public bool IsDead => hp <= 0;
+        public bool IsSpawning { get; private set; }
 
         private int hp;
         private SpriteAnimator anim;
@@ -39,6 +48,7 @@ namespace Steam111
         private Rigidbody2D rb;
         private Collider2D bodyCollider;
         private Color baseColor;
+        private Vector3 originalScale;
         private Coroutine reaction;
         private Coroutine flashRoutine;
 
@@ -53,16 +63,19 @@ namespace Steam111
                 if (!c.isTrigger) { bodyCollider = c; break; }
             }
             baseColor = sr.color;
+            originalScale = transform.localScale;
             hp = maxHp;
         }
 
         private void Start()
         {
             if (idleClip != null) anim.Play(idleClip);
+            if (useSpawnIntro) StartCoroutine(SpawnIntroRoutine());
         }
 
         public bool TakeDamage(int damage, Vector2 knockback)
         {
+            if (IsSpawning) return false;
             if (hp <= 0) return false;
             hp -= damage;
 
@@ -123,6 +136,50 @@ namespace Steam111
                 while (!anim.IsFinished) yield return null;
             }
             Destroy(gameObject);
+        }
+
+        // scale 0 -> overshoot (EaseOut) -> 1 (EaseIn)
+        private IEnumerator SpawnIntroRoutine()
+        {
+            IsSpawning = true;
+            // AI.Awake 가 baseScale cached 한 후 (모든 Awake 종료 후) Start 에서 진입, 여기서 0 박아야 AI baseScale 보존
+            transform.localScale = new Vector3(0f, 0f, originalScale.z);
+            bool prevSimulated = rb.simulated;
+            rb.simulated = false;
+            if (disableDuringSpawn != null)
+            {
+                foreach (var b in disableDuringSpawn) if (b != null) b.enabled = false;
+            }
+
+            float t = 0f;
+            while (t < spawnPhase1Duration)
+            {
+                t += Time.deltaTime;
+                float n = Mathf.Clamp01(t / spawnPhase1Duration);
+                float eased = 1f - (1f - n) * (1f - n);
+                float s = eased * spawnOvershoot;
+                transform.localScale = new Vector3(originalScale.x * s, originalScale.y * s, originalScale.z);
+                yield return null;
+            }
+
+            t = 0f;
+            while (t < spawnPhase2Duration)
+            {
+                t += Time.deltaTime;
+                float n = Mathf.Clamp01(t / spawnPhase2Duration);
+                float eased = n * n;
+                float s = Mathf.Lerp(spawnOvershoot, 1f, eased);
+                transform.localScale = new Vector3(originalScale.x * s, originalScale.y * s, originalScale.z);
+                yield return null;
+            }
+
+            transform.localScale = originalScale;
+            rb.simulated = prevSimulated;
+            if (disableDuringSpawn != null)
+            {
+                foreach (var b in disableDuringSpawn) if (b != null) b.enabled = true;
+            }
+            IsSpawning = false;
         }
 
         // 공중 적 추락, fly-to-fall (단발) -> fall (루프, 중력 ON) -> 지면 도달
