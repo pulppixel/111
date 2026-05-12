@@ -41,6 +41,7 @@ namespace Steam111
                 manager.OnAliveCountChanged += HandleCountChanged;
                 manager.OnVictory += HandleVictory;
             }
+
             if (restartButton != null) restartButton.onClick.AddListener(Restart);
         }
 
@@ -52,6 +53,7 @@ namespace Steam111
                 manager.OnAliveCountChanged -= HandleCountChanged;
                 manager.OnVictory -= HandleVictory;
             }
+
             if (restartButton != null) restartButton.onClick.RemoveListener(Restart);
         }
 
@@ -89,6 +91,7 @@ namespace Steam111
                 t += Time.deltaTime;
                 yield return null;
             }
+
             SetAlpha(intermissionLabel, 1f);
 
             yield return new WaitForSeconds(hold);
@@ -100,6 +103,7 @@ namespace Steam111
                 t += Time.deltaTime;
                 yield return null;
             }
+
             SetAlpha(intermissionLabel, 0f);
             intermissionRoutine = null;
         }
