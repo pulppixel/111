@@ -24,9 +24,7 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip flyToFallClip;
         [SerializeField] private SpriteAnimationClip fallClip;
         [SerializeField] private float fallGravityScale = 2.5f;
-        [SerializeField] private float fallGroundProbeRadius = 0.15f;
-        // 프로브 위치 보정, sprite pivot이 bottom이 아닌 경우 발 아래로 내려 샘플링
-        [SerializeField] private Vector2 fallGroundProbeOffset = Vector2.zero;
+        // 접지 감지에 쓸 레이어, Ground/Platform 둘 다 권장
         [SerializeField] private LayerMask fallGroundMask;
         // 무한 낙하 방지 안전망
         [SerializeField] private float maxFallDuration = 3f;
@@ -39,6 +37,7 @@ namespace Steam111
         private SpriteAnimator anim;
         private SpriteRenderer sr;
         private Rigidbody2D rb;
+        private Collider2D bodyCollider;
         private Color baseColor;
         private Coroutine reaction;
         private Coroutine flashRoutine;
@@ -48,6 +47,11 @@ namespace Steam111
             anim = GetComponent<SpriteAnimator>();
             sr = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();
+            // 접지 감지에 쓸 첫 non-trigger collider, 자식 hurtbox 제외
+            foreach (var c in GetComponents<Collider2D>())
+            {
+                if (!c.isTrigger) { bodyCollider = c; break; }
+            }
             baseColor = sr.color;
             hp = maxHp;
         }
@@ -137,7 +141,7 @@ namespace Steam111
             float fallStart = Time.time;
             while (Time.time - fallStart < maxFallDuration)
             {
-                if (Physics2D.OverlapCircle((Vector2)transform.position + fallGroundProbeOffset, fallGroundProbeRadius, fallGroundMask)) break;
+                if (bodyCollider != null && bodyCollider.IsTouchingLayers(fallGroundMask)) break;
                 yield return null;
             }
 
