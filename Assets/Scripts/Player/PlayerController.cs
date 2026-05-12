@@ -37,6 +37,18 @@ namespace Steam111
         [SerializeField] private float decelRate = 40f;
         [SerializeField] private float facingCommitSpeed = 1.0f;
 
+        [Header("Wall Cling")]
+        [SerializeField] private float wallCheckDistance = 0.4f;
+        [SerializeField] private float wallCheckHeadHeight = 1.5f;
+        [SerializeField] private float wallCheckFootHeight = 0.2f;
+        [SerializeField] private float wallStaticDuration = 0.6f;
+        [SerializeField] private float wallSlideRampDuration = 1.0f;
+        [SerializeField] private float wallSlideMaxSpeed = 3f;
+        [SerializeField] private float wallStickSpeed = 1f;
+        [SerializeField] private float wallJumpForce = 12f;
+        [SerializeField] private float wallJumpUp = 12f;
+        [SerializeField] private float wallReGrabCooldown = 0.2f;
+
         [Header("Hurt")]
         [SerializeField, Range(0f, 1f)] private float hurtVelocityDecay = 0.85f;
 
@@ -47,15 +59,20 @@ namespace Steam111
         private Rigidbody2D rb;
         private SpriteAnimator anim;
         private PlayerHealth health;
+        private InputAction walkAction;
         private Vector2 moveInput;
         private int facing = 1;
         private bool grounded;
         private bool dashing;
         private bool iFrameActive;
         private bool walking;
-        private InputAction walkAction;
+        private int wallSide;
+        private float wallClingStartTime;
+        private int lastWallSide;
         private float lastDashTime = -999f;
         private float iFrameUntilTime = -999f;
+        private float lastWallReleaseTime = -999f;
+        private float defaultGravityScale;
         private readonly PlayerStateMachine sm = new PlayerStateMachine();
 
         // 외부 (PlayerAnimator, PlayerCombat, CameraLook 등)가 읽는 PlayerState
@@ -68,6 +85,8 @@ namespace Steam111
         public float MoveInputY => moveInput.y;
         public bool IsDashing => dashing;
         public bool IsWalking => walking;
+        public bool IsWallClinging => sm.Current == ActionState.WallClinging;
+        public int WallSide => wallSide;
         public ActionState CurrentAction => sm.Current;
 
         // 대시 active(플래그) 또는 타임드 i-frame(시각 기준) 둘 중 하나라도 켜져 있으면 무적
@@ -92,10 +111,23 @@ namespace Steam111
             else if (moveInput.x < -0.1f) facing = -1;
         }
 
+        // 외부 (벽-attack3 등) 가 input 무시하고 facing 강제, attack3 가 벽 등진 방향으로 칼질하도록
+        public void SetFacing(int dir)
+        {
+            if (dir == 1) facing = 1;
+            else if (dir == -1) facing = -1;
+        }
+
         // 외부 (Dive 등) 가 vx/vy 모두 강제, WaitForFixedUpdate 후 호출하여 다음 physics step 에 반영
         public void SetVelocity(Vector2 v)
         {
             rb.linearVelocity = v;
+        }
+
+        // 외부 (Dive 등) 가 active 무적 토글, IsHurtIFrameActive 와 분리되어 시각 블링크 안 켜짐
+        public void SetActiveIFrame(bool active)
+        {
+            iFrameActive = active;
         }
 
         // 정지 출발 또는 같은 방향 가속은 accelRate, 그 외(반전/감속/정지) 는 decelRate
@@ -112,6 +144,7 @@ namespace Steam111
             rb = GetComponent<Rigidbody2D>();
             anim = GetComponent<SpriteAnimator>();
             health = GetComponent<PlayerHealth>();
+            defaultGravityScale = rb.gravityScale;
 
             // Walk는 이벤트(OnWalk)가 release를 가끔 흘리는 케이스가 있어 폴링으로 직접 읽음
             var pi = GetComponent<PlayerInput>();
@@ -133,6 +166,68 @@ namespace Steam111
             // 대시 중엔 코루틴이 속도를 직접 잡고 있으므로 입력 이동 무시
             if (dashing) return;
 
+            // Dead 상태 입력 이동 차단, vx 만 0 으로 (vy 는 중력에 맡김)
+            if (sm.Current == ActionState.Dead)
+            {
+                Vector2 v0 = rb.linearVelocity;
+                v0.x = 0f;
+                rb.linearVelocity = v0;
+                return;
+            }
+
+            // 외부 state 전이 (Hurt/Dead/Attacking 진입) 로 cling 빠져나갔으면 cleanup
+            if (wallSide != 0 && sm.Current != ActionState.WallClinging)
+            {
+                CleanupWallCling();
+            }
+
+            // Wall cling tick: gravityScale 0 으로 진짜 정지, vc.y 직접 제어 (static -> ramp -> terminal)
+            if (sm.Current == ActionState.WallClinging)
+            {
+                if (!CheckWallSide(wallSide) || grounded)
+                {
+                    ReleaseWallCling();
+                    return;
+                }
+                // 입력이 벽 방향 아니면 (떼거나 반대 누르면) 자발적 release, 그대로 자연 fall
+                bool inputTowardsWall = (wallSide == 1 && moveInput.x > 0.1f) || (wallSide == -1 && moveInput.x < -0.1f);
+                if (!inputTowardsWall)
+                {
+                    ReleaseWallCling();
+                    return;
+                }
+                Vector2 vc = rb.linearVelocity;
+                vc.x = wallSide * wallStickSpeed;
+                float clingElapsed = Time.time - wallClingStartTime;
+                if (clingElapsed < wallStaticDuration)
+                {
+                    vc.y = 0f;
+                }
+                else
+                {
+                    float ramp = Mathf.Clamp01((clingElapsed - wallStaticDuration) / wallSlideRampDuration);
+                    vc.y = -wallSlideMaxSpeed * ramp;
+                }
+                rb.linearVelocity = vc;
+                return;
+            }
+
+            // Wall cling 진입: 공중 + None + 입력이 벽 방향 + vy < 0.5 (상승 중엔 X, 지상-벽 접합부 점프 직후 즉시 cling 방지) + 벽 닿음 + cooldown 만료
+            if (!grounded && sm.Current == ActionState.None && Mathf.Abs(moveInput.x) > 0.1f && rb.linearVelocity.y < 0.5f)
+            {
+                int desiredSide = moveInput.x > 0f ? 1 : -1;
+                bool cooldownDone = !(desiredSide == lastWallSide && Time.time < lastWallReleaseTime + wallReGrabCooldown);
+                if (cooldownDone && CheckWallSide(desiredSide) && sm.TrySet(ActionState.WallClinging))
+                {
+                    wallSide = desiredSide;
+                    wallClingStartTime = Time.time;
+                    facing = -desiredSide;
+                    rb.linearVelocity = Vector2.zero;
+                    rb.gravityScale = 0f;
+                    return;
+                }
+            }
+
             // 매 프레임 폴링: Alt 홀드 여부를 현재 입력 상태에서 직접 조회
             walking = walkAction != null && walkAction.IsPressed();
 
@@ -153,6 +248,7 @@ namespace Steam111
                 float targetVx = moveInput.x * speed;
                 v.x = Mathf.MoveTowards(v.x, targetVx, SteerRate(v.x, targetVx) * Time.fixedDeltaTime);
             }
+
             rb.linearVelocity = v;
 
             // |vx| 가 commit 임계 이상일 때만 vx 부호로 flip, 그 전엔 기존 facing 유지로 slide-backward pivot
@@ -170,6 +266,19 @@ namespace Steam111
         private void OnJump(InputValue value)
         {
             if (!value.isPressed) return;
+
+            // Wall cling 중 점프: 입력 무관 항상 반대 방향 wall jump (X+Y 임펄스)
+            if (sm.Current == ActionState.WallClinging)
+            {
+                Vector2 wv = rb.linearVelocity;
+                wv.x = -wallSide * wallJumpForce;
+                wv.y = wallJumpUp;
+                facing = -wallSide;
+                rb.linearVelocity = wv;
+                ReleaseWallCling();
+                return;
+            }
+
             if (!grounded) return;
 
             // 아래 입력 + 점프 = 한방향 발판 통과
@@ -207,8 +316,40 @@ namespace Steam111
                 tangent = new Vector2(hit.normal.y, -hit.normal.x) * dir;
                 return true;
             }
+
             tangent = default;
             return false;
+        }
+
+        // head/foot 둘 다 dir 방향으로 wallCheckDistance 안에 Ground 닿을 때만 true (모서리 false-positive 방지)
+        private bool CheckWallSide(int dir)
+        {
+            Vector2 origin = (Vector2)transform.position;
+            Vector2 head = origin + new Vector2(0f, wallCheckHeadHeight);
+            Vector2 foot = origin + new Vector2(0f, wallCheckFootHeight);
+            Vector2 dirVec = dir > 0 ? Vector2.right : Vector2.left;
+            bool hitHead = Physics2D.Raycast(head, dirVec, wallCheckDistance, groundLayer);
+            bool hitFoot = Physics2D.Raycast(foot, dirVec, wallCheckDistance, groundLayer);
+            return hitHead && hitFoot;
+        }
+
+        // 능동 release (slide off / wall jump): cleanup + None 복귀
+        private void ReleaseWallCling()
+        {
+            CleanupWallCling();
+            sm.TrySet(ActionState.None);
+        }
+
+        // wallSide 기록 + cooldown 시작 + gravity 복구, 능동 release 와 외부 state 전이 양쪽에서 호출
+        private void CleanupWallCling()
+        {
+            if (wallSide != 0)
+            {
+                lastWallSide = wallSide;
+                lastWallReleaseTime = Time.time;
+                wallSide = 0;
+            }
+            rb.gravityScale = defaultGravityScale;
         }
 
         private IEnumerator DashRoutine()
@@ -234,6 +375,7 @@ namespace Steam111
                     v.x = dashDir * dashSpeed * k;
                     rb.linearVelocity = v;
                 }
+
                 t += Time.fixedDeltaTime;
                 yield return new WaitForFixedUpdate();
             }
@@ -267,9 +409,21 @@ namespace Steam111
 #if UNITY_EDITOR
         private void OnDrawGizmosSelected()
         {
-            if (groundCheck == null) return;
-            Gizmos.color = grounded ? Color.green : Color.red;
-            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+            if (groundCheck != null)
+            {
+                Gizmos.color = grounded ? Color.green : Color.red;
+                Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+            }
+
+            // Wall raycast 시각화 (head/foot, 좌우 각각)
+            Vector2 origin = (Vector2)transform.position;
+            Vector2 head = origin + new Vector2(0f, wallCheckHeadHeight);
+            Vector2 foot = origin + new Vector2(0f, wallCheckFootHeight);
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawLine(head, head + Vector2.right * wallCheckDistance);
+            Gizmos.DrawLine(head, head + Vector2.left * wallCheckDistance);
+            Gizmos.DrawLine(foot, foot + Vector2.right * wallCheckDistance);
+            Gizmos.DrawLine(foot, foot + Vector2.left * wallCheckDistance);
         }
 #endif
     }

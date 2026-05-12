@@ -20,9 +20,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f3cea193a5a5011779f151b936ca606a, type: 3}
   - {fileID: 21300000, guid: 887d3984a4692abbe8dca78869d0c8b1, type: 3}
   loop: 0
-  fps: 14
-  damage: 10
+  fps: 12
+  damage: 12
   hitFrames: 02000000
-  hitBoxOffset: {x: 1, y: 0.5}
-  hitBoxSize: {x: 1, y: 1}
-  knockback: {x: 6, y: 0}
+  hitBoxOffset: {x: 0, y: 0.5}
+  hitBoxSize: {x: 1.5, y: 1}
+  knockback: {x: 0, y: 8}

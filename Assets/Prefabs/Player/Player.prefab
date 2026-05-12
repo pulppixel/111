@@ -162,9 +162,19 @@ MonoBehaviour:
     m_RotationOrder: 4
   dashClip: {fileID: 11400000, guid: 5ef7c6eaed30732efb2700879c9714f8, type: 2}
   dashRecoveryClip: {fileID: 11400000, guid: 6a3593c54e7353cd9835464c535df34a, type: 2}
-  accelRate: 50
-  decelRate: 40
-  facingCommitSpeed: 1
+  accelRate: 40
+  decelRate: 50
+  facingCommitSpeed: 0.7
+  wallCheckDistance: 0.4
+  wallCheckHeadHeight: 1.5
+  wallCheckFootHeight: 0.2
+  wallStaticDuration: 0.6
+  wallSlideRampDuration: 1
+  wallSlideMaxSpeed: 3
+  wallStickSpeed: 1
+  wallJumpForce: 12
+  wallJumpUp: 12
+  wallReGrabCooldown: 0.2
   hurtVelocityDecay: 0.85
   fallYThreshold: -10
   respawnPoint: {fileID: 0}
@@ -184,6 +194,7 @@ MonoBehaviour:
   anim: {fileID: 2797527928098139056}
   attack1Clip: {fileID: 11400000, guid: b490a423214beadbe9750e1e33c3fa17, type: 2}
   attack2Clip: {fileID: 11400000, guid: 56b85cdf8cf709920b62b7fb530efa2e, type: 2}
+  attack3Clip: {fileID: 11400000, guid: f28fe2cc1e2ce3a23bf1376793218d8f, type: 2}
   enemyMask:
     serializedVersion: 2
     m_Bits: 128
@@ -193,6 +204,7 @@ MonoBehaviour:
   diveLoopClip: {fileID: 11400000, guid: 4bbe63a4b24816a53b844f64d3ead861, type: 2}
   diveEndClip: {fileID: 11400000, guid: 78be96148408b5e069516e81ea0604b7, type: 2}
   diveSpeed: 25
+  wallAttackPushAway: 6
   impulseSource: {fileID: 6644138462833767984}
   hitStopDuration: 0.08
 --- !u!114 &6188487447102254919
@@ -209,7 +221,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerHealth
   maxHp: 100
   fallDamage: 20
-  hurtIFrameDuration: 0.4
+  hurtIFrameDuration: 0.8
   hurtClip: {fileID: 11400000, guid: 939acab1757f1b9dea8b7c587c007278, type: 2}
   deathReloadDelay: 1
   deathClip: {fileID: 11400000, guid: 9c6ad697a80908bf0af99c848547224c, type: 2}
@@ -230,6 +242,7 @@ MonoBehaviour:
   run: {fileID: 11400000, guid: 9f5b3b34559d3cb31bad4b9c3b24b2f2, type: 2}
   jump: {fileID: 11400000, guid: b4debe311e13e976797f02cec1098596, type: 2}
   fall: {fileID: 11400000, guid: bc2ea228aaa20b9c882121853ea524b5, type: 2}
+  wallSlide: {fileID: 11400000, guid: 954284f89bd941ac8afb1ab5e2fffbf5, type: 2}
   blinkRate: 12
   blinkAlpha: 0.3
 --- !u!114 &2797527928098139056

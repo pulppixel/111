@@ -113,6 +113,9 @@ namespace Steam111
             dying = true;
             OnDied?.Invoke();
 
+            // Dead state 진입 — PlayerAnimator 의 locomotion override 차단, deathClip 이 끝까지 재생
+            controller.TrySetAction(ActionState.Dead);
+
             // 입력 차단, 추가 액션 진입 방지
             if (playerInput != null) playerInput.enabled = false;
 

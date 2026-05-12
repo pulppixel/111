@@ -16,6 +16,7 @@ namespace Steam111
         [Header("Attack")]
         [SerializeField] private SpriteAnimationClip attack1Clip;
         [SerializeField] private SpriteAnimationClip attack2Clip;
+        [SerializeField] private SpriteAnimationClip attack3Clip;
         [SerializeField] private LayerMask enemyMask;
 
         [Header("Air Attack")]
@@ -25,6 +26,7 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip diveLoopClip;
         [SerializeField] private SpriteAnimationClip diveEndClip;
         [SerializeField] private float diveSpeed = 25f;
+        [SerializeField] private float wallAttackPushAway = 4f;
 
         [Header("Juice")]
         [SerializeField] private CinemachineImpulseSource impulseSource;
@@ -45,6 +47,18 @@ namespace Steam111
         private void OnAttack(InputValue value)
         {
             if (!value.isPressed) return;
+
+            // Wall cling 중: attack3 으로 cling 끊고 공중 공격, fall 자연 전환 (FSM 가 WallClinging->Attacking 허용)
+            // facing 은 -wallSide 로 강제 (입력은 보통 벽 쪽이라 FaceInput 쓰면 칼이 벽 쪽으로 휘둘러짐)
+            // 벽에서 살짝 밀어내는 X 임펄스로 수직 강하 방지, 다음 FixedUpdate 에서 gravity 복구되며 자연 아치
+            if (controller.IsWallClinging)
+            {
+                if (attack3Clip == null) return;
+                int side = controller.WallSide;
+                controller.SetVelocity(new Vector2(-side * wallAttackPushAway, 0f));
+                StartCoroutine(AttackRoutine(attack3Clip, isChainStep: false, facingOverride: -side));
+                return;
+            }
 
             // 공중: vy 입력 따라 정면/상단/다이브 분기, 체인 없음
             if (!controller.Grounded)
@@ -94,13 +108,15 @@ namespace Steam111
             Debug.Log($"[Combat] Skill2 (facing={controller.Facing})");
         }
 
-        private IEnumerator AttackRoutine(SpriteAnimationClip clip, bool isChainStep)
+        private IEnumerator AttackRoutine(SpriteAnimationClip clip, bool isChainStep, int facingOverride = 0)
         {
             // 첫 swing 만 state 진입과 facing 잠금, 체인 step 은 Attacking 유지하며 이어감
+            // facingOverride != 0 이면 입력 무시하고 강제 (attack3 같이 컨텍스트가 facing 결정해야 할 때)
             if (!isChainStep)
             {
                 if (!controller.TrySetAction(ActionState.Attacking)) yield break;
-                controller.FaceInput();
+                if (facingOverride == 1 || facingOverride == -1) controller.SetFacing(facingOverride);
+                else controller.FaceInput();
             }
 
             anim.Play(clip, restart: true);
@@ -151,60 +167,69 @@ namespace Steam111
             controller.FaceInput();
             chainQueued = false;
 
-            // Phase 1: rdy windup, vy 거의 정지로 hover
-            anim.Play(diveReadyClip, restart: true);
-            while (!anim.IsFinished)
+            // 다이브 전 구간 무적, finally 로 yield break / 외부 전이 시에도 cleanup 보장 (영구 무적 방지)
+            controller.SetActiveIFrame(true);
+            try
             {
-                if (controller.CurrentAction != ActionState.Attacking) yield break;
-                controller.SetVelocity(new Vector2(0f, -0.5f));
-                yield return new WaitForFixedUpdate();
-            }
-
-            // Phase 2: loop 강제 낙하, hitFrame 마다 hitbox, grounded 까지
-            anim.Play(diveLoopClip, restart: true);
-            swingHits.Clear();
-            int prevFrame = -1;
-            while (!controller.Grounded)
-            {
-                if (controller.CurrentAction != ActionState.Attacking) yield break;
-                controller.SetVelocity(new Vector2(0f, -diveSpeed));
-
-                int frame = anim.FrameIndex;
-                if (frame != prevFrame && diveLoopClip.IsHitFrame(frame))
-                {
-                    int hits = Hitbox.Strike(transform, controller.Facing, diveLoopClip.hitBoxOffset, diveLoopClip.hitBoxSize, diveLoopClip.damage, diveLoopClip.knockback, enemyMask, swingHits);
-                    if (hits > 0)
-                    {
-                        HitStop.Freeze(hitStopDuration);
-                        if (impulseSource != null) impulseSource.GenerateImpulse();
-                    }
-                }
-                prevFrame = frame;
-                yield return new WaitForFixedUpdate();
-            }
-
-            // Phase 3: End 착지 임팩트, 카메라 임펄스 + End hitFrame 으로 충격파
-            if (impulseSource != null) impulseSource.GenerateImpulse();
-            if (diveEndClip != null)
-            {
-                anim.Play(diveEndClip, restart: true);
-                swingHits.Clear();
-                prevFrame = -1;
+                // Phase 1: rdy windup, vy 거의 정지로 hover
+                anim.Play(diveReadyClip, restart: true);
                 while (!anim.IsFinished)
                 {
                     if (controller.CurrentAction != ActionState.Attacking) yield break;
+                    controller.SetVelocity(new Vector2(0f, -0.5f));
+                    yield return new WaitForFixedUpdate();
+                }
+
+                // Phase 2: loop 강제 낙하, hitFrame 마다 hitbox, grounded 까지
+                anim.Play(diveLoopClip, restart: true);
+                swingHits.Clear();
+                int prevFrame = -1;
+                while (!controller.Grounded)
+                {
+                    if (controller.CurrentAction != ActionState.Attacking) yield break;
+                    controller.SetVelocity(new Vector2(0f, -diveSpeed));
+
                     int frame = anim.FrameIndex;
-                    if (frame != prevFrame && diveEndClip.IsHitFrame(frame))
+                    if (frame != prevFrame && diveLoopClip.IsHitFrame(frame))
                     {
-                        int hits = Hitbox.Strike(transform, controller.Facing, diveEndClip.hitBoxOffset, diveEndClip.hitBoxSize, diveEndClip.damage, diveEndClip.knockback, enemyMask, swingHits);
+                        int hits = Hitbox.Strike(transform, controller.Facing, diveLoopClip.hitBoxOffset, diveLoopClip.hitBoxSize, diveLoopClip.damage, diveLoopClip.knockback, enemyMask, swingHits);
                         if (hits > 0)
                         {
                             HitStop.Freeze(hitStopDuration);
+                            if (impulseSource != null) impulseSource.GenerateImpulse();
                         }
                     }
                     prevFrame = frame;
-                    yield return null;
+                    yield return new WaitForFixedUpdate();
                 }
+
+                // Phase 3: End 착지 임팩트, 카메라 임펄스 + End hitFrame 으로 충격파
+                if (impulseSource != null) impulseSource.GenerateImpulse();
+                if (diveEndClip != null)
+                {
+                    anim.Play(diveEndClip, restart: true);
+                    swingHits.Clear();
+                    prevFrame = -1;
+                    while (!anim.IsFinished)
+                    {
+                        if (controller.CurrentAction != ActionState.Attacking) yield break;
+                        int frame = anim.FrameIndex;
+                        if (frame != prevFrame && diveEndClip.IsHitFrame(frame))
+                        {
+                            int hits = Hitbox.Strike(transform, controller.Facing, diveEndClip.hitBoxOffset, diveEndClip.hitBoxSize, diveEndClip.damage, diveEndClip.knockback, enemyMask, swingHits);
+                            if (hits > 0)
+                            {
+                                HitStop.Freeze(hitStopDuration);
+                            }
+                        }
+                        prevFrame = frame;
+                        yield return null;
+                    }
+                }
+            }
+            finally
+            {
+                controller.SetActiveIFrame(false);
             }
 
             if (controller.CurrentAction == ActionState.Attacking)

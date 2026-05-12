@@ -13,6 +13,7 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip run;
         [SerializeField] private SpriteAnimationClip jump;
         [SerializeField] private SpriteAnimationClip fall;
+        [SerializeField] private SpriteAnimationClip wallSlide;
         // [SerializeField] private SpriteAnimationClip walk;
 
         [Header("I-Frame Blink")]
@@ -45,6 +46,13 @@ namespace Steam111
                 Color c = sr.color;
                 c.a = targetAlpha;
                 sr.color = c;
+            }
+
+            // Wall cling 중엔 wall-slide 클립 재생, sprite 는 facing flip 으로 이미 벽 등진 상태
+            if (controller.CurrentAction == ActionState.WallClinging)
+            {
+                if (wallSlide != null) anim.Play(wallSlide);
+                return;
             }
 
             // 액션 중에는 locomotion 클립으로 덮지 않음 (액션 클립은 호출 측에서 재생)

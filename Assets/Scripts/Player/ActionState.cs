@@ -6,6 +6,8 @@ namespace Steam111
         None,
         Attacking,
         Hurt,
-        Dashing
+        Dashing,
+        Dead,
+        WallClinging
     }
 }

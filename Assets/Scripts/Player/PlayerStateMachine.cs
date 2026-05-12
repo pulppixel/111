@@ -8,13 +8,15 @@ namespace Steam111
         private ActionState current = ActionState.None;
         public ActionState Current => current;
 
-        // 각 상태에서 전이 허용된 다음 상태들
+        // 각 상태에서 전이 허용된 다음 상태들. Dead 는 어디서든 진입 가능, terminal
         private static readonly Dictionary<ActionState, HashSet<ActionState>> allowed = new()
         {
-            { ActionState.None, new HashSet<ActionState> { ActionState.Attacking, ActionState.Hurt, ActionState.Dashing } },
-            { ActionState.Attacking, new HashSet<ActionState> { ActionState.None, ActionState.Hurt } },
-            { ActionState.Hurt, new HashSet<ActionState> { ActionState.None } },
-            { ActionState.Dashing, new HashSet<ActionState> { ActionState.None, ActionState.Hurt } },
+            { ActionState.None, new HashSet<ActionState> { ActionState.Attacking, ActionState.Hurt, ActionState.Dashing, ActionState.Dead, ActionState.WallClinging } },
+            { ActionState.Attacking, new HashSet<ActionState> { ActionState.None, ActionState.Hurt, ActionState.Dead } },
+            { ActionState.Hurt, new HashSet<ActionState> { ActionState.None, ActionState.Dead } },
+            { ActionState.Dashing, new HashSet<ActionState> { ActionState.None, ActionState.Hurt, ActionState.Dead } },
+            { ActionState.Dead, new HashSet<ActionState>() },
+            { ActionState.WallClinging, new HashSet<ActionState> { ActionState.None, ActionState.Hurt, ActionState.Dead, ActionState.Attacking } },
         };
 
         // 같은 상태로의 재진입 불가
