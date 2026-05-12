@@ -17,7 +17,7 @@ MonoBehaviour:
   - {fileID: -502289211, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
   - {fileID: 1199043744, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
   - {fileID: 264348065, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
-  loop: 0
+  loop: 1
   fps: 24
   damage: 10
   hitFrames: 

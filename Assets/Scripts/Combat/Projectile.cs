@@ -80,7 +80,8 @@ namespace Steam111
                 if (body != null && body.TryGetComponent<IDamageable>(out var d))
                 {
                     Vector2 kb = new Vector2(knockback.x * dir, knockback.y);
-                    d.TakeDamage(damage, kb);
+                    // i-frame 일 때는 투사체 통과
+                    if (!d.TakeDamage(damage, kb)) return;
                 }
 
                 Explode();
