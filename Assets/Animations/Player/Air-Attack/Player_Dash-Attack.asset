@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Player_Dash-Attack
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+  - {fileID: 21300000, guid: e044ced509b565979b8c83d12e6aafe0, type: 3}
+  - {fileID: 21300000, guid: 70f59013d68084afd9e6ae124711cfaf, type: 3}
+  - {fileID: 21300000, guid: b4896718863e7cb3b88ff294b6732435, type: 3}
+  - {fileID: 21300000, guid: 88943c66b9a3b1263bd76c45f61ed761, type: 3}
+  loop: 0
+  fps: 12
+  damage: 10
+  hitFrames: 01000000
+  hitBoxOffset: {x: 0.8, y: 0.5}
+  hitBoxSize: {x: 1.5, y: 1}
+  knockback: {x: 4, y: 2}
+  slashVfx: {fileID: 11400000, guid: 6aa66aa7015f6be29a988f99c434c317, type: 2}
+  impactVfx: {fileID: 11400000, guid: a9717773fbb6dd18691bb6fedea89c1f, type: 2}
+  vfxScale: 0.7
+  slashOffset: {x: 0.75, y: 0}
+  impactOffset: {x: 0, y: 0}

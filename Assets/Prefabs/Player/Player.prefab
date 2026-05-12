@@ -178,7 +178,7 @@ MonoBehaviour:
   knifeProjectilePrefab: {fileID: 4524126804616676059, guid: 2a748b02c4864414688f5ba50ac7e6d7, type: 3}
   knifeMuzzleOffset: {x: 0.6, y: 0.5}
   skill1Cooldown: 2.5
-  dashAttackClip: {fileID: 11400000, guid: aaf434f7721505e5badf9c776d4d840b, type: 2}
+  dashAttackClip: {fileID: 11400000, guid: acacde05859c492497b275b1df6792cf, type: 2}
   dashAttackWindow: 0.4
   dashAttackLunge: 12
   dashAttackLungeDuration: 0.1
