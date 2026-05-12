@@ -10,10 +10,10 @@ namespace Steam111
 
         [Header("Locomotion Clips")]
         [SerializeField] private SpriteAnimationClip idle;
-        // [SerializeField] private SpriteAnimationClip walk;
         [SerializeField] private SpriteAnimationClip run;
         [SerializeField] private SpriteAnimationClip jump;
         [SerializeField] private SpriteAnimationClip fall;
+        // [SerializeField] private SpriteAnimationClip walk;
 
         [Header("I-Frame Blink")]
         [SerializeField] private float blinkRate = 12f;
@@ -50,11 +50,12 @@ namespace Steam111
             // 액션 중에는 locomotion 클립으로 덮지 않음 (액션 클립은 호출 측에서 재생)
             if (controller.CurrentAction != ActionState.None) return;
 
-            // 공중에서 상승은 jump, 그 외(정점/하강)는 fall
+            // 적과 부대껴 생기는 미세 Y 변동은 무시, 일정 속도 이상일 때만 jump/fall 전이
             if (!controller.Grounded)
             {
-                anim.Play(controller.Velocity.y > 0.1f ? jump : fall);
-                return;
+                if (controller.Velocity.y > 0.5f) { anim.Play(jump); return; }
+                if (controller.Velocity.y < -0.5f) { anim.Play(fall); return; }
+                // 그 외엔 ground 분기로 폴스루, idle/run 유지
             }
 
             // 지상: 입력 없으면 idle, 있으면 walk/run 분기 (walk 미지정 시 run으로 폴백)

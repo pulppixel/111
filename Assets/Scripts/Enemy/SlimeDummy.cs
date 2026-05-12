@@ -16,7 +16,7 @@ namespace Steam111
         [SerializeField] private bool autoReturnToIdle = true;
 
         [Header("Hit Flash")]
-        [SerializeField] private Color flashColor = new Color(0.5f, 0f, 0f, 1f);
+        [SerializeField] private Color flashColor = new(0.5f, 0f, 0f, 1f);
         [SerializeField] private float flashDuration = 0.05f;
 
         public event Action OnHurtTaken;
@@ -93,6 +93,12 @@ namespace Steam111
 
         private IEnumerator DieRoutine()
         {
+            // 사망 중 자식 trigger(BodyContactDamage 등) 비활성, 시체 데미지 차단
+            foreach (var c in GetComponentsInChildren<Collider2D>())
+            {
+                if (c.isTrigger) c.enabled = false;
+            }
+
             if (deathClip != null)
             {
                 anim.Play(deathClip, restart: true);

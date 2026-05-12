@@ -92,8 +92,7 @@ namespace Steam111
         {
             if (attack1Clip == null) return;
             int facing = (controller != null && Application.isPlaying) ? controller.Facing : 1;
-            Vector2 center = (Vector2)transform.position +
-                             new Vector2(attack1Clip.hitBoxOffset.x * facing, attack1Clip.hitBoxOffset.y);
+            Vector2 center = (Vector2)transform.position + new Vector2(attack1Clip.hitBoxOffset.x * facing, attack1Clip.hitBoxOffset.y);
             Gizmos.color = new Color(1f, 0.3f, 0.3f, 0.7f);
             Gizmos.DrawWireCube(center, attack1Clip.hitBoxSize);
         }

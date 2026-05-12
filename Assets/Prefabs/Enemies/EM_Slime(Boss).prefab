@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6415062754025677537}
   - component: {fileID: 1100986065300795232}
   - component: {fileID: 6972483631369705987}
+  - component: {fileID: -4110770557637327805}
   m_Layer: 7
   m_Name: EM_Slime(Boss)
   m_TagString: Untagged
@@ -164,8 +165,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -31860341
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -206070527, guid: 4f59fc31fc5cb2bba855148a2056dda1, type: 3}
@@ -242,6 +243,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.3}
   m_Size: {x: 0.6, y: 0.4}
   m_Direction: 0
+--- !u!114 &-4110770557637327805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3452284109664719393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63decc7a1dc46e95ea8a52e0d063a34e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SortByY
+  multiplier: 100
+  offset: 0
 --- !u!1 &4042698796159525940
 GameObject:
   m_ObjectHideFlags: 0
