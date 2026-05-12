@@ -25,6 +25,8 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip fallClip;
         [SerializeField] private float fallGravityScale = 2.5f;
         [SerializeField] private float fallGroundProbeRadius = 0.15f;
+        // 프로브 위치 보정, sprite pivot이 bottom이 아닌 경우 발 아래로 내려 샘플링
+        [SerializeField] private Vector2 fallGroundProbeOffset = Vector2.zero;
         [SerializeField] private LayerMask fallGroundMask;
         // 무한 낙하 방지 안전망
         [SerializeField] private float maxFallDuration = 3f;
@@ -135,7 +137,7 @@ namespace Steam111
             float fallStart = Time.time;
             while (Time.time - fallStart < maxFallDuration)
             {
-                if (Physics2D.OverlapCircle(transform.position, fallGroundProbeRadius, fallGroundMask)) break;
+                if (Physics2D.OverlapCircle((Vector2)transform.position + fallGroundProbeOffset, fallGroundProbeRadius, fallGroundMask)) break;
                 yield return null;
             }
 

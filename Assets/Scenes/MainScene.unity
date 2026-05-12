@@ -541,7 +541,7 @@ Transform:
   m_GameObject: {fileID: 568245259}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.19, z: 0}
+  m_LocalPosition: {x: 0, y: -5.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -618,7 +618,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0855cb582293de89d8318d08ebb547e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.ParallaxLayer
-  parallaxFactor: {x: 0.95, y: 0.9}
+  parallaxFactor: {x: 0.98, y: 0.9}
   wrapHorizontally: 0
 --- !u!1 &569355206
 GameObject:
@@ -1043,7 +1043,7 @@ Transform:
   m_GameObject: {fileID: 1130117197}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -4.49, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1099,7 +1099,7 @@ SpriteRenderer:
   m_SortingOrder: -30
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e09b5c4a4cb0f08219f5798a80fbba83, type: 3}
-  m_Color: {r: 0.69803923, g: 0.58238494, b: 0.5372549, a: 1}
+  m_Color: {r: 0.5188679, g: 0.4652022, b: 0.44299573, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1120,7 +1120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0855cb582293de89d8318d08ebb547e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.ParallaxLayer
-  parallaxFactor: {x: 0.7, y: 0.8}
+  parallaxFactor: {x: 0.95, y: 0.9}
   wrapHorizontally: 0
 --- !u!1 &1154295166
 GameObject:
@@ -3387,7 +3387,7 @@ Transform:
   m_GameObject: {fileID: 1452936625}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalPosition: {x: 0, y: -5.18, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3443,7 +3443,7 @@ SpriteRenderer:
   m_SortingOrder: -10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a6dbaa245a872d5709bf40bcde691dbb, type: 3}
-  m_Color: {r: 0.35408506, g: 0.46087047, b: 0.6886792, a: 1}
+  m_Color: {r: 0.34442863, g: 0.42151007, b: 0.5660378, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
@@ -3464,7 +3464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0855cb582293de89d8318d08ebb547e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.ParallaxLayer
-  parallaxFactor: {x: 0.15, y: 0}
+  parallaxFactor: {x: 0.1, y: 0}
   wrapHorizontally: 1
 --- !u!1 &1505190485
 GameObject:
@@ -4032,7 +4032,7 @@ Transform:
   m_GameObject: {fileID: 1812748741}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.5, z: 0}
+  m_LocalPosition: {x: 0, y: -6.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4088,7 +4088,7 @@ SpriteRenderer:
   m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 417706c58124f5dcaa5b5c39c01bd2d1, type: 3}
-  m_Color: {r: 0.68516374, g: 0.71179456, b: 0.8396226, a: 0.9607843}
+  m_Color: {r: 0.39916342, g: 0.40540937, b: 0.4339623, a: 0.9607843}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2

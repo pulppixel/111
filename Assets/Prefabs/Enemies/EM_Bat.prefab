@@ -62,7 +62,8 @@ MonoBehaviour:
   flyToFallClip: {fileID: 11400000, guid: b8de040581779080abb262c78c99a01f, type: 2}
   fallClip: {fileID: 11400000, guid: 7c380429035609a51ab419ee1da3b5a5, type: 2}
   fallGravityScale: 2.5
-  fallGroundProbeRadius: 0.15
+  fallGroundProbeRadius: 0.05
+  fallGroundProbeOffset: {x: 0, y: -0.2}
   fallGroundMask:
     serializedVersion: 2
     m_Bits: 264

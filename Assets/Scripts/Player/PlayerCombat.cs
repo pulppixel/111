@@ -111,7 +111,7 @@ namespace Steam111
         {
             if (!value.isPressed) return;
             if (Time.time < lastSkill1Time + skill1Cooldown) return;
-            // 공중/지상 양쪽 허용, 캐스팅 도중 캔슬 불가 (soulslike 커밋 결)
+            // 공중/지상 양쪽 허용, 캐스팅 도중 캔슬 불가
             if (controller.IsWallClinging) return;
             if (controller.CurrentAction != ActionState.None) return;
             if (knifeCastClip == null || knifeProjectilePrefab == null) return;
