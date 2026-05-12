@@ -63,12 +63,12 @@ MonoBehaviour:
   flyToFallClip: {fileID: 11400000, guid: b8de040581779080abb262c78c99a01f, type: 2}
   fallClip: {fileID: 11400000, guid: 7c380429035609a51ab419ee1da3b5a5, type: 2}
   fallGravityScale: 2.5
-  fallGroundProbeRadius: 0.05
+  fallGroundProbeRadius: 0.15
   fallGroundProbeOffset: {x: 0, y: -0.2}
   fallGroundMask:
     serializedVersion: 2
     m_Bits: 264
-  maxFallDuration: 3
+  maxFallDuration: 2
 --- !u!114 &8299413745759861301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,7 +183,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -981710082, guid: ea59ce8ec23b983d587d72b2f2d7f100, type: 3}
+  m_Sprite: {fileID: -1694283834, guid: c4dd0ac6d44f1c4d8befe007b77930f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -269,7 +269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63decc7a1dc46e95ea8a52e0d063a34e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SortByY
-  multiplier: 100
+  multiplier2: 10
   offset: 0
 --- !u!114 &2421947356667174330
 MonoBehaviour:
