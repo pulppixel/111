@@ -37,7 +37,7 @@ namespace Steam111
         // (alive, totalSpawnedThisWave)
         public event Action<int, int> OnAliveCountChanged;
 
-        private readonly List<SlimeDummy> alive = new();
+        private readonly List<EnemyHealth> alive = new();
         private int currentWaveIndex = -1;
         private int spawnedThisWave;
         // private bool spawningDone;
@@ -110,18 +110,18 @@ namespace Steam111
 
             Transform pt = spawnPoints[UnityEngine.Random.Range(0, spawnPoints.Length)];
             GameObject go = Instantiate(entry.enemyPrefab, pt.position, Quaternion.identity);
-            if (go.TryGetComponent<SlimeDummy>(out var s))
+            if (go.TryGetComponent<EnemyHealth>(out var s))
             {
                 alive.Add(s);
                 spawnedThisWave++;
                 // 캡처 충돌 방지를 위해 로컬 변수로 고정
-                SlimeDummy captured = s;
+                EnemyHealth captured = s;
                 captured.OnDied += () => HandleEnemyDied(captured);
                 OnAliveCountChanged?.Invoke(alive.Count, spawnedThisWave);
             }
         }
 
-        private void HandleEnemyDied(SlimeDummy enemy)
+        private void HandleEnemyDied(EnemyHealth enemy)
         {
             alive.Remove(enemy);
             OnAliveCountChanged?.Invoke(alive.Count, spawnedThisWave);

@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace Steam111
 {
-    // 근접 적 FSM. SlimeDummy가 발행하는 OnHurtTaken / OnDied에 반응
-    [RequireComponent(typeof(SlimeDummy))]
+    // 근접 적 FSM. EnemyHealth가 발행하는 OnHurtTaken / OnDied에 반응
+    [RequireComponent(typeof(EnemyHealth))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(SpriteAnimator))]
     [RequireComponent(typeof(SpriteRenderer))]
@@ -59,7 +59,7 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip attackClip;
         [SerializeField] private SpriteAnimationClip recoverClip;
 
-        private SlimeDummy health;
+        private EnemyHealth health;
         private SpriteAnimator anim;
         private SpriteRenderer sr;
         private Rigidbody2D rb;
@@ -76,7 +76,7 @@ namespace Steam111
 
         private void Awake()
         {
-            health = GetComponent<SlimeDummy>();
+            health = GetComponent<EnemyHealth>();
             anim = GetComponent<SpriteAnimator>();
             sr = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();

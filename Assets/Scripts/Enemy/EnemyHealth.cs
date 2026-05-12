@@ -4,20 +4,30 @@ using UnityEngine;
 
 namespace Steam111
 {
-    // 슬라임 체력 / 피격 / 사망. AI가 OnHurtTaken / OnDied로 상태 전이 구동
+    // 적 공용 체력 / 피격 / 사망. AI가 OnHurtTaken / OnDied로 상태 전이 구동
     [RequireComponent(typeof(SpriteAnimator), typeof(SpriteRenderer), typeof(Rigidbody2D))]
-    public class SlimeDummy : MonoBehaviour, IDamageable
+    public class EnemyHealth : MonoBehaviour, IDamageable
     {
         [SerializeField] private int maxHp = 30;
         [SerializeField] private SpriteAnimationClip idleClip;
         [SerializeField] private SpriteAnimationClip hurtClip;
         [SerializeField] private SpriteAnimationClip deathClip;
-        // AI 없는 테스트 모드일 때만 hurt 후 idle로 자동 복귀
-        [SerializeField] private bool autoReturnToIdle = true;
 
         [Header("Hit Flash")]
         [SerializeField] private Color flashColor = new(0.5f, 0f, 0f, 1f);
         [SerializeField] private float flashDuration = 0.05f;
+
+        [Header("Fall on Death (optional)")]
+        // 사망 시 추락 시퀀스, 공중 적 (박쥐 등) 용
+        [SerializeField] private bool useFallSequence = false;
+        // fly-to-fall (단발 전환) -> fall (낙하 루프) -> 지면 도달 시 deathClip 으로 폭사
+        [SerializeField] private SpriteAnimationClip flyToFallClip;
+        [SerializeField] private SpriteAnimationClip fallClip;
+        [SerializeField] private float fallGravityScale = 2.5f;
+        [SerializeField] private float fallGroundProbeRadius = 0.15f;
+        [SerializeField] private LayerMask fallGroundMask;
+        // 무한 낙하 방지 안전망
+        [SerializeField] private float maxFallDuration = 3f;
 
         public event Action OnHurtTaken;
         public event Action OnDied;
@@ -87,8 +97,7 @@ namespace Steam111
             anim.Play(hurtClip, restart: true);
             yield return null;
             while (!anim.IsFinished) yield return null;
-            // AI 구동 모드면 다음 클립을 AI가 선택, 테스트 모드만 idle로 자동 복귀
-            if (autoReturnToIdle && idleClip != null) anim.Play(idleClip);
+            // 다음 클립 디스패치는 AI (Stunned -> EnterIdle) 담당
         }
 
         private IEnumerator DieRoutine()
@@ -99,6 +108,8 @@ namespace Steam111
                 if (c.isTrigger) c.enabled = false;
             }
 
+            if (useFallSequence) yield return FallToGroundRoutine();
+
             if (deathClip != null)
             {
                 anim.Play(deathClip, restart: true);
@@ -106,6 +117,30 @@ namespace Steam111
                 while (!anim.IsFinished) yield return null;
             }
             Destroy(gameObject);
+        }
+
+        // 공중 적 추락, fly-to-fall (단발) -> fall (루프, 중력 ON) -> 지면 도달
+        private IEnumerator FallToGroundRoutine()
+        {
+            if (flyToFallClip != null)
+            {
+                anim.Play(flyToFallClip, restart: true);
+                yield return null;
+                while (!anim.IsFinished) yield return null;
+            }
+
+            if (fallClip != null) anim.Play(fallClip);
+            rb.gravityScale = fallGravityScale;
+
+            float fallStart = Time.time;
+            while (Time.time - fallStart < maxFallDuration)
+            {
+                if (Physics2D.OverlapCircle(transform.position, fallGroundProbeRadius, fallGroundMask)) break;
+                yield return null;
+            }
+
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = 0f;
         }
     }
 }

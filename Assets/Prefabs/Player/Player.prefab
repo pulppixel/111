@@ -177,7 +177,7 @@ MonoBehaviour:
   knifeRedrawClip: {fileID: 11400000, guid: 6a3593c54e7353cd9835464c535df34a, type: 2}
   knifeProjectilePrefab: {fileID: 4524126804616676059, guid: 2a748b02c4864414688f5ba50ac7e6d7, type: 3}
   knifeMuzzleOffset: {x: 0.6, y: 0.5}
-  skill1Cooldown: 4
+  skill1Cooldown: 2.5
   impulseSource: {fileID: 6644138462833767984}
   hitStopDuration: 0.08
 --- !u!114 &6188487447102254919

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Steam111
 {
     // 원거리 적 FSM. shootRange 도달 시 정지 사격, Active 진입 시 1회 투사체 발사
-    [RequireComponent(typeof(SlimeDummy))]
+    [RequireComponent(typeof(EnemyHealth))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(SpriteAnimator))]
     [RequireComponent(typeof(SpriteRenderer))]
@@ -54,7 +54,7 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip attackClip;
         [SerializeField] private SpriteAnimationClip recoverClip;
 
-        private SlimeDummy health;
+        private EnemyHealth health;
         private SpriteAnimator anim;
         private SpriteRenderer sr;
         private Rigidbody2D rb;
@@ -72,7 +72,7 @@ namespace Steam111
 
         private void Awake()
         {
-            health = GetComponent<SlimeDummy>();
+            health = GetComponent<EnemyHealth>();
             anim = GetComponent<SpriteAnimator>();
             sr = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();

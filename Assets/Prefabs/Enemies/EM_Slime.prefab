@@ -51,12 +51,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80ebfd377cc7534088549134431a8549, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SlimeDummy
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.EnemyHealth
   maxHp: 30
   idleClip: {fileID: 11400000, guid: c051c1db7a130ed7fac392b5450006d0, type: 2}
   hurtClip: {fileID: 11400000, guid: fafb5153b870f6379b4d1bd1885976fe, type: 2}
   deathClip: {fileID: 11400000, guid: 4376ab649a009d0c5937e601a3181ef9, type: 2}
-  autoReturnToIdle: 0
   flashColor: {r: 0.8679245, g: 0, b: 0, a: 1}
   flashDuration: 0.05
 --- !u!114 &3581429891179134205

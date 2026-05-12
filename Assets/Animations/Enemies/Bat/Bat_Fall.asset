@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: Bat_Fall
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: -1249982350, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
-    - {fileID: -1589490623, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
-    - {fileID: -1233428314, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
-    - {fileID: 1212881248, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
-    - {fileID: -1707002930, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
+  - {fileID: -1249982350, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
+  - {fileID: -1589490623, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
+  - {fileID: -1233428314, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
+  - {fileID: 1212881248, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
+  - {fileID: -1707002930, guid: a6d63250f129b9eda8e4569d212aeaaa, type: 3}
+  loop: 1
   fps: 12
-  loop: 0
+  damage: 10
+  hitFrames: 
+  hitBoxOffset: {x: 1, y: 0.5}
+  hitBoxSize: {x: 1, y: 1}
+  knockback: {x: 6, y: 0}
