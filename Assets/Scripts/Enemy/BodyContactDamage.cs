@@ -25,7 +25,7 @@ namespace Steam111
             if (other.attachedRigidbody == null) return;
             if (!other.attachedRigidbody.TryGetComponent<IDamageable>(out var d)) return;
 
-            int sign = (other.transform.position.x >= transform.position.x) ? 1 : -1;
+            int sign = other.transform.position.x >= transform.position.x ? 1 : -1;
             Vector2 kb = new Vector2(knockback.x * sign, knockback.y);
             if (d.TakeDamage(damage, kb))
             {

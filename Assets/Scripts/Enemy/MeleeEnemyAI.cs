@@ -9,7 +9,7 @@ namespace Steam111
     [RequireComponent(typeof(SpriteRenderer))]
     public class MeleeEnemyAI : MonoBehaviour
     {
-        public enum State { Idle, Wander, Chase, Telegraph, Active, Recover, Stunned, Dead }
+        private enum State { Idle, Wander, Chase, Telegraph, Active, Recover, Stunned, Dead }
 
         [Header("Detection")]
         [SerializeField] private float aggroRange = 6f;
@@ -151,8 +151,8 @@ namespace Steam111
 
         private void Face(int dir)
         {
-            facing = (dir >= 0) ? 1 : -1;
-            sr.flipX = (facing == -1);
+            facing = dir >= 0 ? 1 : -1;
+            sr.flipX = facing == -1;
         }
 
         private void ClearHorizontalVelocity()
@@ -187,7 +187,7 @@ namespace Steam111
         private void EnterWander()
         {
             state = State.Wander;
-            wanderDir = (Random.value > 0.5f) ? 1 : -1;
+            wanderDir = Random.value > 0.5f ? 1 : -1;
             stateEndTime = Time.time + Random.Range(wanderMinHold, wanderMaxHold);
             if (moveClip != null) anim.Play(moveClip);
         }
@@ -245,7 +245,7 @@ namespace Steam111
                 return;
             }
 
-            int dir = (dx > 0f) ? 1 : -1;
+            int dir = dx > 0f ? 1 : -1;
             Face(dir);
             if (grounded)
             {

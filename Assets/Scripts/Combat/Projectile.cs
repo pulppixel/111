@@ -40,8 +40,8 @@ namespace Steam111
         // 발사자가 facing을 넘겨서 진행 방향 결정
         public void Launch(int facingDir)
         {
-            dir = (facingDir >= 0) ? 1 : -1;
-            if (sr != null) sr.flipX = (dir == -1);
+            dir = facingDir >= 0 ? 1 : -1;
+            if (sr != null) sr.flipX = dir == -1;
             rb.linearVelocity = new Vector2(speed * dir, 0f);
             if (flightClip != null) anim.Play(flightClip, restart: true);
         }

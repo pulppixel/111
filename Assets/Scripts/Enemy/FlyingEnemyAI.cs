@@ -10,7 +10,7 @@ namespace Steam111
     [RequireComponent(typeof(SpriteRenderer))]
     public class FlyingEnemyAI : MonoBehaviour
     {
-        public enum State { Idle, Wander, Chase, Reposition, Telegraph, Active, Recover, Stunned, Dead }
+        private enum State { Idle, Wander, Chase, Reposition, Telegraph, Active, Recover, Stunned, Dead }
 
         [Header("Detection")]
         [SerializeField] private float aggroRange = 7f;
@@ -162,8 +162,8 @@ namespace Steam111
 
         private void Face(int dir)
         {
-            facing = (dir >= 0) ? 1 : -1;
-            sr.flipX = (facing == -1);
+            facing = dir >= 0 ? 1 : -1;
+            sr.flipX = facing == -1;
         }
 
         private float HoverY()
@@ -205,7 +205,7 @@ namespace Steam111
         private void EnterWander()
         {
             state = State.Wander;
-            wanderDir = (Random.value > 0.5f) ? 1 : -1;
+            wanderDir = Random.value > 0.5f ? 1 : -1;
             stateEndTime = Time.time + Random.Range(wanderMinHold, wanderMaxHold);
             if (moveClip != null) anim.Play(moveClip);
         }

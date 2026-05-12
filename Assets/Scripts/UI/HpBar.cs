@@ -28,7 +28,7 @@ namespace Steam111
 
         private void HandleHpChanged(int current, int max)
         {
-            fill.fillAmount = (max > 0) ? (float)current / max : 0f;
+            fill.fillAmount = max > 0 ? (float)current / max : 0f;
         }
     }
 }

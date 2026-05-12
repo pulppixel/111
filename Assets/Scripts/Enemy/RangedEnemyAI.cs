@@ -146,8 +146,8 @@ namespace Steam111
 
         private void Face(int dir)
         {
-            facing = (dir >= 0) ? 1 : -1;
-            sr.flipX = (facing == -1);
+            facing = dir >= 0 ? 1 : -1;
+            sr.flipX = facing == -1;
         }
 
         private void ClearHorizontalVelocity()
@@ -174,7 +174,7 @@ namespace Steam111
         private void EnterWander()
         {
             state = State.Wander;
-            wanderDir = (Random.value > 0.5f) ? 1 : -1;
+            wanderDir = Random.value > 0.5f ? 1 : -1;
             stateEndTime = Time.time + Random.Range(wanderMinHold, wanderMaxHold);
             if (moveClip != null) anim.Play(moveClip);
         }
@@ -220,7 +220,7 @@ namespace Steam111
             // 사격 사거리 안에 들어오면 멈추고 텔레그래프
             if (ax <= shootRange) { EnterTelegraph(); return; }
 
-            int dir = (dx > 0f) ? 1 : -1;
+            int dir = dx > 0f ? 1 : -1;
             Face(dir);
             if (grounded)
             {

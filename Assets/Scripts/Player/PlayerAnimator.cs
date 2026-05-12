@@ -32,13 +32,13 @@ namespace Steam111
 
         private void Update()
         {
-            sr.flipX = (controller.Facing == -1);
+            sr.flipX = controller.Facing == -1;
 
             // 피격 i-frame 알파 토글, hitStop 중에도 멈추도록 Time.time 사용
             float targetAlpha = 1f;
             if (controller.IsHurtIFrameActive)
             {
-                bool on = (Mathf.FloorToInt(Time.time * blinkRate) % 2) == 0;
+                bool on = Mathf.FloorToInt(Time.time * blinkRate) % 2 == 0;
                 targetAlpha = on ? 1f : blinkAlpha;
             }
             if (!Mathf.Approximately(sr.color.a, targetAlpha))
