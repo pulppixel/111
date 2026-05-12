@@ -103,8 +103,8 @@ MonoBehaviour:
   recoverDuration: 0.35
   attackDamage: 8
   attackKnockback: {x: 4, y: 2}
-  attackHitboxOffset: {x: 0.6, y: 0.3}
-  attackHitboxSize: {x: 1.3, y: 1.2}
+  attackHitboxOffset: {x: 0.6, y: 0}
+  attackHitboxSize: {x: 1.5, y: 1.2}
   playerHitMask:
     serializedVersion: 2
     m_Bits: 64
