@@ -66,6 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2556289945121807264, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+    - {fileID: 6464986962309755791, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -108,6 +109,7 @@ MonoBehaviour:
   wanderMaxHold: 2
   wanderRange: 2
   chaseSpeed: 2.5
+  verticalAttackTolerance: 0.8
   telegraphDuration: 0.7
   activeDuration: 0.2
   recoverDuration: 0.8

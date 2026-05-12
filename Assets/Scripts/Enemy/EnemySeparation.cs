@@ -33,6 +33,7 @@ namespace Steam111
             {
                 Rigidbody2D other = buffer[i].attachedRigidbody;
                 if (other == null || other.gameObject == gameObject) continue;
+                if (!other.TryGetComponent<EnemySeparation>(out _)) continue;
 
                 Vector2 delta = (Vector2)transform.position - other.position;
                 float dist = delta.magnitude;
