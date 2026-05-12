@@ -21,6 +21,10 @@ namespace Steam111
         [SerializeField] private LayerMask targetMask;
         [SerializeField] private LayerMask wallMask;
 
+        [Header("Visual")]
+        // 비행 중 재생 클립, loop 이면 회전/번쩍, null 이면 정적 sprite 유지
+        [SerializeField] private SpriteAnimationClip flightClip;
+
         [Header("Impact")]
         [SerializeField] private SpriteAnimationClip explosionClip;
         [SerializeField] private CinemachineImpulseSource impulseSource;
@@ -39,6 +43,7 @@ namespace Steam111
             dir = (facingDir >= 0) ? 1 : -1;
             if (sr != null) sr.flipX = (dir == -1);
             rb.linearVelocity = new Vector2(speed * dir, 0f);
+            if (flightClip != null) anim.Play(flightClip, restart: true);
         }
 
         private void Awake()

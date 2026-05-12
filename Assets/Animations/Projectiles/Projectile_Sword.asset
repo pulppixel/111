@@ -16,15 +16,10 @@ MonoBehaviour:
   - {fileID: -1974991130, guid: cf4127638964998d5ba2cbb5cc6b96be, type: 3}
   - {fileID: 887289662, guid: cf4127638964998d5ba2cbb5cc6b96be, type: 3}
   - {fileID: 223071455, guid: cf4127638964998d5ba2cbb5cc6b96be, type: 3}
-  - {fileID: -1614151339, guid: cf4127638964998d5ba2cbb5cc6b96be, type: 3}
-  - {fileID: 2130429222, guid: cf4127638964998d5ba2cbb5cc6b96be, type: 3}
-  - {fileID: -413856410, guid: cf4127638964998d5ba2cbb5cc6b96be, type: 3}
-  - {fileID: -101609373, guid: cf4127638964998d5ba2cbb5cc6b96be, type: 3}
-  - {fileID: 2034688665, guid: cf4127638964998d5ba2cbb5cc6b96be, type: 3}
-  loop: 0
+  loop: 1
   fps: 24
   damage: 10
-  hitFrames: 03000000
+  hitFrames: 
   hitBoxOffset: {x: 0.8, y: 0}
   hitBoxSize: {x: 1.5, y: 1}
   knockback: {x: 4, y: 11}

@@ -28,6 +28,16 @@ namespace Steam111
         [SerializeField] private float diveSpeed = 25f;
         [SerializeField] private float wallAttackPushAway = 4f;
 
+        [Header("Skill1: Knife Throw")]
+        // startup, 던지는 모션 (Cast)
+        [SerializeField] private SpriteAnimationClip knifeCastClip;
+        // recovery, 등에서 새 칼 꺼내기
+        [SerializeField] private SpriteAnimationClip knifeRedrawClip;
+        [SerializeField] private GameObject knifeProjectilePrefab;
+        // bottom pivot 기준, 칼이 출발하는 손 위치
+        [SerializeField] private Vector2 knifeMuzzleOffset = new(0.6f, 1.0f);
+        [SerializeField] private float skill1Cooldown = 4f;
+
         [Header("Juice")]
         [SerializeField] private CinemachineImpulseSource impulseSource;
         [SerializeField] private float hitStopDuration = 0.08f;
@@ -37,6 +47,9 @@ namespace Steam111
 
         // attack1 도중 Attack 입력이 들어오면 큐, attack1 종료 시 attack2 자동 발사
         private bool chainQueued;
+
+        // 스킬1 마지막 사용 시각, skill1Cooldown 비교용
+        private float lastSkill1Time = -999f;
 
         private void Awake()
         {
@@ -97,8 +110,14 @@ namespace Steam111
         private void OnSkill1(InputValue value)
         {
             if (!value.isPressed) return;
-            // TODO: 스킬1 본구현 (현재 후보: 강공격 / 대시공격 / AoE 중 하나)
-            Debug.Log($"[Combat] Skill1 (facing={controller.Facing})");
+            if (Time.time < lastSkill1Time + skill1Cooldown) return;
+            // 지상 한정, 캐스팅 도중 캔슬 불가 (soulslike 커밋 결)
+            if (!controller.Grounded) return;
+            if (controller.IsWallClinging) return;
+            if (controller.CurrentAction != ActionState.None) return;
+            if (knifeCastClip == null || knifeProjectilePrefab == null) return;
+
+            StartCoroutine(KnifeThrowRoutine());
         }
 
         private void OnSkill2(InputValue value)
@@ -237,6 +256,47 @@ namespace Steam111
                 controller.TrySetAction(ActionState.None);
             }
             chainQueued = false;
+        }
+
+        private IEnumerator KnifeThrowRoutine()
+        {
+            if (!controller.TrySetAction(ActionState.Attacking)) yield break;
+            controller.FaceInput();
+            chainQueued = false;
+            lastSkill1Time = Time.time;
+
+            // Phase 1 startup, Cast 모션, 이동 lock 은 Attacking state 가 처리
+            anim.Play(knifeCastClip, restart: true);
+            while (!anim.IsFinished)
+            {
+                if (controller.CurrentAction != ActionState.Attacking) yield break;
+                yield return null;
+            }
+
+            // Phase 2 active, facing 방향 머즐에서 투사체 1발 발사
+            Vector3 spawnPos = transform.position +
+                               new Vector3(knifeMuzzleOffset.x * controller.Facing, knifeMuzzleOffset.y, 0f);
+            GameObject go = Instantiate(knifeProjectilePrefab, spawnPos, Quaternion.identity);
+            if (go.TryGetComponent<Projectile>(out var proj))
+            {
+                proj.Launch(controller.Facing);
+            }
+
+            // Phase 3 recovery, 등에서 새 칼 꺼내기, 여전히 lock 상태로 punish window 유지
+            if (knifeRedrawClip != null)
+            {
+                anim.Play(knifeRedrawClip, restart: true);
+                while (!anim.IsFinished)
+                {
+                    if (controller.CurrentAction != ActionState.Attacking) yield break;
+                    yield return null;
+                }
+            }
+
+            if (controller.CurrentAction == ActionState.Attacking)
+            {
+                controller.TrySetAction(ActionState.None);
+            }
         }
 
 #if UNITY_EDITOR

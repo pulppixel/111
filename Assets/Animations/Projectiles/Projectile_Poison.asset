@@ -17,14 +17,10 @@ MonoBehaviour:
   - {fileID: -502289211, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
   - {fileID: 1199043744, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
   - {fileID: 264348065, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
-  - {fileID: -1614539512, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
-  - {fileID: 1616895348, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
-  - {fileID: 1697376238, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
-  - {fileID: -1703806259, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
   loop: 0
   fps: 24
   damage: 10
-  hitFrames: 04000000
+  hitFrames: 
   hitBoxOffset: {x: 0.8, y: 0}
   hitBoxSize: {x: 1.5, y: 1}
   knockback: {x: 4, y: 11}

@@ -13,12 +13,17 @@ MonoBehaviour:
   m_Name: Player_Die
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: 21300000, guid: f9dca4dffc40740efbcc0641677b9552, type: 3}
-    - {fileID: 21300000, guid: 770a4de8e1cad6658979a7446aa707ca, type: 3}
-    - {fileID: 21300000, guid: 740ac8784f1eabcbca16aec2d1b80630, type: 3}
-    - {fileID: 21300000, guid: ead9c01ea3572da8d848c45fad1c372f, type: 3}
-    - {fileID: 21300000, guid: 7d3d7177aa3057e658e888fffbdf9939, type: 3}
-    - {fileID: 21300000, guid: 07d09da52dd377c9fb470372321081b7, type: 3}
-    - {fileID: 21300000, guid: db13839e5e8148cc68e13b86aab1913d, type: 3}
-  fps: 10
+  - {fileID: 21300000, guid: 2cdb492cca27ecc659b7610232a244fe, type: 3}
+  - {fileID: 21300000, guid: 4a0e9588118bd1794b7b0440da09b9ac, type: 3}
+  - {fileID: 21300000, guid: a95108d8b09e727fc891fd6f241e7d0e, type: 3}
+  - {fileID: 21300000, guid: 704167d6317c1d5ac9bbecba6d28c44f, type: 3}
+  - {fileID: 21300000, guid: 47667492015d58207889d4cda6be78c4, type: 3}
+  - {fileID: 21300000, guid: 84051ee51d320e27aa00dd2c0af7271b, type: 3}
+  - {fileID: 21300000, guid: 6da1545e40358c697adce3cbffa239e9, type: 3}
   loop: 0
+  fps: 10
+  damage: 10
+  hitFrames: 
+  hitBoxOffset: {x: 1, y: 0.5}
+  hitBoxSize: {x: 1, y: 1}
+  knockback: {x: 6, y: 0}

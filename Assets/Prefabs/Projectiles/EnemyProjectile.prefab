@@ -59,7 +59,8 @@ MonoBehaviour:
   wallMask:
     serializedVersion: 2
     m_Bits: 264
-  explosionClip: {fileID: 11400000, guid: 7a2f7a39d9a41d22a8b7890d31ae0170, type: 2}
+  flightClip: {fileID: 11400000, guid: 7a2f7a39d9a41d22a8b7890d31ae0170, type: 2}
+  explosionClip: {fileID: 11400000, guid: 3df0ccc6c45e94acabc7f68ac30f8670, type: 2}
   impulseSource: {fileID: 5524808687938552259}
 --- !u!212 &4165959475477680828
 SpriteRenderer:
@@ -106,8 +107,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -31860341
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2027000961, guid: 8557fe208a8120b64bd85e80bad5ef90, type: 3}
@@ -182,7 +183,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.18
+  m_Radius: 0.2
 --- !u!114 &2522480253804861934
 MonoBehaviour:
   m_ObjectHideFlags: 0
