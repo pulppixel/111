@@ -18,6 +18,14 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip attack2Clip;
         [SerializeField] private LayerMask enemyMask;
 
+        [Header("Air Attack")]
+        [SerializeField] private SpriteAnimationClip airAttackForwardClip;
+        [SerializeField] private SpriteAnimationClip airAttackUpClip;
+        [SerializeField] private SpriteAnimationClip diveReadyClip;
+        [SerializeField] private SpriteAnimationClip diveLoopClip;
+        [SerializeField] private SpriteAnimationClip diveEndClip;
+        [SerializeField] private float diveSpeed = 25f;
+
         [Header("Juice")]
         [SerializeField] private CinemachineImpulseSource impulseSource;
         [SerializeField] private float hitStopDuration = 0.08f;
@@ -37,6 +45,28 @@ namespace Steam111
         private void OnAttack(InputValue value)
         {
             if (!value.isPressed) return;
+
+            // 공중: vy 입력 따라 정면/상단/다이브 분기, 체인 없음
+            if (!controller.Grounded)
+            {
+                if (controller.CurrentAction == ActionState.Attacking) return;
+
+                float y = controller.MoveInputY;
+                if (y < -0.5f && diveReadyClip != null && diveLoopClip != null)
+                {
+                    StartCoroutine(DiveAttackRoutine());
+                    return;
+                }
+
+                SpriteAnimationClip airClip = (y > 0.5f && airAttackUpClip != null)
+                    ? airAttackUpClip
+                    : airAttackForwardClip;
+                if (airClip == null) return;
+                StartCoroutine(AttackRoutine(airClip, isChainStep: false));
+                return;
+            }
+
+            // 지상: 1->2 체인
             if (attack1Clip == null) return;
 
             // Attacking 중이면 체인 큐만 세팅, 아니면 첫 swing 시작
@@ -85,8 +115,7 @@ namespace Steam111
                 int frame = anim.FrameIndex;
                 if (frame != prevFrame && clip.IsHitFrame(frame))
                 {
-                    int hits = Hitbox.Strike(transform, controller.Facing, clip.hitBoxOffset, clip.hitBoxSize,
-                        clip.damage, clip.knockback, enemyMask, swingHits);
+                    int hits = Hitbox.Strike(transform, controller.Facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage, clip.knockback, enemyMask, swingHits);
                     if (hits > 0)
                     {
                         HitStop.Freeze(hitStopDuration);
@@ -98,8 +127,8 @@ namespace Steam111
                 yield return null;
             }
 
-            // 첫 step 끝에서 큐 있으면 attack2 로 잇기, Attacking 유지한 채 chain step 진입
-            if (!isChainStep && chainQueued && attack2Clip != null
+            // attack1 종료 시 큐 있으면 attack2 로 잇기, air swing 은 체인 X (clip == attack1Clip 가드)
+            if (!isChainStep && clip == attack1Clip && chainQueued && attack2Clip != null
                 && controller.CurrentAction == ActionState.Attacking)
             {
                 chainQueued = false;
@@ -108,6 +137,76 @@ namespace Steam111
             }
 
             // Attacking일 때만 None 복귀, 외부 전이 결과 보존
+            if (controller.CurrentAction == ActionState.Attacking)
+            {
+                controller.TrySetAction(ActionState.None);
+            }
+
+            chainQueued = false;
+        }
+
+        private IEnumerator DiveAttackRoutine()
+        {
+            if (!controller.TrySetAction(ActionState.Attacking)) yield break;
+            controller.FaceInput();
+            chainQueued = false;
+
+            // Phase 1: rdy windup, vy 거의 정지로 hover
+            anim.Play(diveReadyClip, restart: true);
+            while (!anim.IsFinished)
+            {
+                if (controller.CurrentAction != ActionState.Attacking) yield break;
+                controller.SetVelocity(new Vector2(0f, -0.5f));
+                yield return new WaitForFixedUpdate();
+            }
+
+            // Phase 2: loop 강제 낙하, hitFrame 마다 hitbox, grounded 까지
+            anim.Play(diveLoopClip, restart: true);
+            swingHits.Clear();
+            int prevFrame = -1;
+            while (!controller.Grounded)
+            {
+                if (controller.CurrentAction != ActionState.Attacking) yield break;
+                controller.SetVelocity(new Vector2(0f, -diveSpeed));
+
+                int frame = anim.FrameIndex;
+                if (frame != prevFrame && diveLoopClip.IsHitFrame(frame))
+                {
+                    int hits = Hitbox.Strike(transform, controller.Facing, diveLoopClip.hitBoxOffset, diveLoopClip.hitBoxSize, diveLoopClip.damage, diveLoopClip.knockback, enemyMask, swingHits);
+                    if (hits > 0)
+                    {
+                        HitStop.Freeze(hitStopDuration);
+                        if (impulseSource != null) impulseSource.GenerateImpulse();
+                    }
+                }
+                prevFrame = frame;
+                yield return new WaitForFixedUpdate();
+            }
+
+            // Phase 3: End 착지 임팩트, 카메라 임펄스 + End hitFrame 으로 충격파
+            if (impulseSource != null) impulseSource.GenerateImpulse();
+            if (diveEndClip != null)
+            {
+                anim.Play(diveEndClip, restart: true);
+                swingHits.Clear();
+                prevFrame = -1;
+                while (!anim.IsFinished)
+                {
+                    if (controller.CurrentAction != ActionState.Attacking) yield break;
+                    int frame = anim.FrameIndex;
+                    if (frame != prevFrame && diveEndClip.IsHitFrame(frame))
+                    {
+                        int hits = Hitbox.Strike(transform, controller.Facing, diveEndClip.hitBoxOffset, diveEndClip.hitBoxSize, diveEndClip.damage, diveEndClip.knockback, enemyMask, swingHits);
+                        if (hits > 0)
+                        {
+                            HitStop.Freeze(hitStopDuration);
+                        }
+                    }
+                    prevFrame = frame;
+                    yield return null;
+                }
+            }
+
             if (controller.CurrentAction == ActionState.Attacking)
             {
                 controller.TrySetAction(ActionState.None);

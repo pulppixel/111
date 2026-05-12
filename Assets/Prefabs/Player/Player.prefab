@@ -187,6 +187,12 @@ MonoBehaviour:
   enemyMask:
     serializedVersion: 2
     m_Bits: 128
+  airAttackForwardClip: {fileID: 11400000, guid: aaf434f7721505e5badf9c776d4d840b, type: 2}
+  airAttackUpClip: {fileID: 11400000, guid: c757b8b84da3839ebb4ccb2ded0e5eb4, type: 2}
+  diveReadyClip: {fileID: 11400000, guid: ead69afcdc1daf296b7eb0a8c2832411, type: 2}
+  diveLoopClip: {fileID: 11400000, guid: 4bbe63a4b24816a53b844f64d3ead861, type: 2}
+  diveEndClip: {fileID: 11400000, guid: 78be96148408b5e069516e81ea0604b7, type: 2}
+  diveSpeed: 25
   impulseSource: {fileID: 6644138462833767984}
   hitStopDuration: 0.08
 --- !u!114 &6188487447102254919

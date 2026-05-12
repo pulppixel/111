@@ -73,6 +73,9 @@ namespace Steam111
         // 대시 active(플래그) 또는 타임드 i-frame(시각 기준) 둘 중 하나라도 켜져 있으면 무적
         public bool IsInvulnerable => iFrameActive || Time.time < iFrameUntilTime;
 
+        // 피격 직후 i-frame 윈도우만, 대시 active 는 제외
+        public bool IsHurtIFrameActive => Time.time < iFrameUntilTime;
+
         // 전투/대시/피격 시스템이 상태 진입을 시도하는 단일 진입점
         public bool TrySetAction(ActionState next) => sm.TrySet(next);
 
@@ -89,12 +92,18 @@ namespace Steam111
             else if (moveInput.x < -0.1f) facing = -1;
         }
 
+        // 외부 (Dive 등) 가 vx/vy 모두 강제, WaitForFixedUpdate 후 호출하여 다음 physics step 에 반영
+        public void SetVelocity(Vector2 v)
+        {
+            rb.linearVelocity = v;
+        }
+
         // 정지 출발 또는 같은 방향 가속은 accelRate, 그 외(반전/감속/정지) 는 decelRate
         private float SteerRate(float currentVx, float targetVx)
         {
             if (Mathf.Approximately(targetVx, 0f)) return decelRate;
             if (Mathf.Approximately(currentVx, 0f)) return accelRate;
-            if (Mathf.Sign(currentVx) != Mathf.Sign(targetVx)) return decelRate;
+            if (!Mathf.Approximately(Mathf.Sign(currentVx), Mathf.Sign(targetVx))) return decelRate;
             return Mathf.Abs(targetVx) > Mathf.Abs(currentVx) ? accelRate : decelRate;
         }
 
@@ -217,7 +226,7 @@ namespace Steam111
                 float k = dashCurve.Evaluate(t / dashDuration);
                 if (TryGetSlopeDir(dashDir, out Vector2 tangent))
                 {
-                    rb.linearVelocity = tangent * dashSpeed * k;
+                    rb.linearVelocity = tangent * (dashSpeed * k);
                 }
                 else
                 {

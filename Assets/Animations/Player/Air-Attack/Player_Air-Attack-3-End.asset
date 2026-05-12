@@ -13,8 +13,13 @@ MonoBehaviour:
   m_Name: Player_Air-Attack-3-End
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: 21300000, guid: eee7fd1d2ab433ff9aec751ba865cdc6, type: 3}
-    - {fileID: 21300000, guid: 1fd7ed643d045d32684ecfc251f8a12a, type: 3}
-    - {fileID: 21300000, guid: 25f5e971aa654ce90ad43d5582207c32, type: 3}
-  fps: 14
+  - {fileID: 21300000, guid: eee7fd1d2ab433ff9aec751ba865cdc6, type: 3}
+  - {fileID: 21300000, guid: 1fd7ed643d045d32684ecfc251f8a12a, type: 3}
+  - {fileID: 21300000, guid: 25f5e971aa654ce90ad43d5582207c32, type: 3}
   loop: 0
+  fps: 14
+  damage: 15
+  hitFrames: 00000000
+  hitBoxOffset: {x: 0, y: 0.4}
+  hitBoxSize: {x: 3, y: 1}
+  knockback: {x: 0, y: 5}

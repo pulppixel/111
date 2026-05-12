@@ -13,11 +13,16 @@ MonoBehaviour:
   m_Name: Player_Attack3
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: 21300000, guid: 7dcff416bd56de1e79f966cc05f00550, type: 3}
-    - {fileID: 21300000, guid: 962e7eb137f9ea196b03cc96018936ce, type: 3}
-    - {fileID: 21300000, guid: f5bd3b8cd30930d2bae50452b41e315d, type: 3}
-    - {fileID: 21300000, guid: 591bc2385bb5f92bb8cff05985e4c5fd, type: 3}
-    - {fileID: 21300000, guid: f3cea193a5a5011779f151b936ca606a, type: 3}
-    - {fileID: 21300000, guid: 887d3984a4692abbe8dca78869d0c8b1, type: 3}
-  fps: 14
+  - {fileID: 21300000, guid: 7dcff416bd56de1e79f966cc05f00550, type: 3}
+  - {fileID: 21300000, guid: 962e7eb137f9ea196b03cc96018936ce, type: 3}
+  - {fileID: 21300000, guid: f5bd3b8cd30930d2bae50452b41e315d, type: 3}
+  - {fileID: 21300000, guid: 591bc2385bb5f92bb8cff05985e4c5fd, type: 3}
+  - {fileID: 21300000, guid: f3cea193a5a5011779f151b936ca606a, type: 3}
+  - {fileID: 21300000, guid: 887d3984a4692abbe8dca78869d0c8b1, type: 3}
   loop: 0
+  fps: 14
+  damage: 10
+  hitFrames: 02000000
+  hitBoxOffset: {x: 1, y: 0.5}
+  hitBoxSize: {x: 1, y: 1}
+  knockback: {x: 6, y: 0}
