@@ -106,12 +106,13 @@ MonoBehaviour:
   recoverDuration: 0.6
   attackDamage: 10
   attackKnockback: {x: 5, y: 3}
-  attackHitboxOffset: {x: 1, y: 0}
+  attackHitboxOffset: {x: 1, y: 0.5}
   attackHitboxSize: {x: 1.5, y: 1}
   playerHitMask:
     serializedVersion: 2
     m_Bits: 64
   telegraphScale: 1.1
+  lungeSpeed: 4
   hurtStunDuration: 0.3
   idleClip: {fileID: 11400000, guid: c051c1db7a130ed7fac392b5450006d0, type: 2}
   moveClip: {fileID: 11400000, guid: b1fddb4c21b85d2f38e3464fcdf82a79, type: 2}
@@ -238,7 +239,7 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.3}
   m_Size: {x: 0.6, y: 0.4}
   m_Direction: 0
 --- !u!1 &4042698796159525940
@@ -323,7 +324,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.053802013, y: 0.008967072}
+  m_Offset: {x: -0.053802013, y: 0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -360,7 +361,7 @@ Transform:
   m_GameObject: {fileID: 6367134756899795122}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.3, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -40,7 +40,8 @@ namespace Steam111
         [SerializeField] private float recoverDuration = 0.6f;
         [SerializeField] private int attackDamage = 10;
         [SerializeField] private Vector2 attackKnockback = new(5f, 3f);
-        [SerializeField] private Vector2 attackHitboxOffset = new(1f, 0f);
+        // bottom pivot 기준, 발 앞쪽 + 몸통 중간 높이
+        [SerializeField] private Vector2 attackHitboxOffset = new(1f, 0.5f);
         [SerializeField] private Vector2 attackHitboxSize = new(1.5f, 1f);
         [SerializeField] private LayerMask playerHitMask;
         // 텔레그래프 시각 강조용 스케일 배율

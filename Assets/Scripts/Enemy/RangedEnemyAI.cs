@@ -38,8 +38,8 @@ namespace Steam111
         [SerializeField] private float activeDuration = 0.2f;
         [SerializeField] private float recoverDuration = 0.8f;
         [SerializeField] private GameObject projectilePrefab;
-        // 자기 위치 기준 발사 지점, x는 facing으로 부호 결정
-        [SerializeField] private Vector2 muzzleOffset = new(0.8f, 0.3f);
+        // bottom pivot 기준, 입/입자 위치 (발 위 0.5~0.8 정도)
+        [SerializeField] private Vector2 muzzleOffset = new(0.8f, 0.6f);
         [SerializeField] private float telegraphScale = 1.1f;
         // attackClip이 없거나 hitFrames가 비어있을 때 Active 진입 후 이 시간이 지나야 발사
         [SerializeField] private float shootDelay = 0f;

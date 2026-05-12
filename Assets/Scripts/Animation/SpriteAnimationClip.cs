@@ -13,7 +13,8 @@ namespace Steam111
         [Header("Combat (attack clips only)")] public int damage = 10;
         // 히트박스가 발사되는 프레임 인덱스 목록. 비어있으면 비전투 클립
         public int[] hitFrames = Array.Empty<int>();
-        public Vector2 hitBoxOffset = new(1f, 0f);
+        // bottom pivot 기준, 발 앞쪽 + 몸통 중간 높이
+        public Vector2 hitBoxOffset = new(1f, 0.5f);
         public Vector2 hitBoxSize = new(1f, 1f);
         // x는 facing으로 부호 결정, y는 그대로 (위로 띄우는 공격용)
         public Vector2 knockback = new(6f, 0f);

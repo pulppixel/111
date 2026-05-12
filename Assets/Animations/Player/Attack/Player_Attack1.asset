@@ -22,6 +22,6 @@ MonoBehaviour:
   fps: 24
   damage: 10
   hitFrames: 02000000
-  hitBoxOffset: {x: 0.8, y: 0}
+  hitBoxOffset: {x: 0.8, y: 0.5}
   hitBoxSize: {x: 1.5, y: 1}
   knockback: {x: 4, y: 11}
