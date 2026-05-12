@@ -34,6 +34,8 @@ namespace Steam111
         [SerializeField] private float chaseSpeed = 2.5f;
 
         [Header("Shoot")]
+        // 같은 층 인정 수직 허용치, 초과 시 detect/chase 풀어 wander 결로 복귀
+        [SerializeField] private float verticalAttackTolerance = 0.8f;
         [SerializeField] private float telegraphDuration = 0.5f;
         [SerializeField] private float activeDuration = 0.2f;
         [SerializeField] private float recoverDuration = 0.8f;
@@ -137,8 +139,13 @@ namespace Steam111
             Collider2D c = Physics2D.OverlapCircle(transform.position, aggroRange, playerMask);
             if (c != null && c.attachedRigidbody != null)
             {
-                found = c.attachedRigidbody.transform;
-                return true;
+                // 다른 층 player 는 못 봄, idle <-> chase 토글로 인한 떨림 차단
+                float dy = Mathf.Abs(c.transform.position.y - transform.position.y);
+                if (dy <= verticalAttackTolerance)
+                {
+                    found = c.attachedRigidbody.transform;
+                    return true;
+                }
             }
             found = null;
             return false;
@@ -209,8 +216,10 @@ namespace Steam111
 
             float dx = target.position.x - transform.position.x;
             float ax = Mathf.Abs(dx);
+            float dy = Mathf.Abs(target.position.y - transform.position.y);
 
-            if (ax > aggroRange * deAggroMultiplier)
+            // 너무 멀거나 다른 층이면 wander 결로 복귀, 다른 층 player 수평 사격 빗나감 방지
+            if (ax > aggroRange * deAggroMultiplier || dy > verticalAttackTolerance)
             {
                 target = null;
                 EnterIdle();

@@ -13,17 +13,15 @@ MonoBehaviour:
   m_Name: Rat_Attack
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: 15991852, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: -1724698113, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: 1070246519, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: -487959371, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: -1142120024, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: -939148364, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: 489249503, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: 519990305, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: 1686388354, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: 236744895, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: 1032030544, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-    - {fileID: -452796070, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
-  fps: 14
+  - {fileID: 519990305, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: 1686388354, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: 236744895, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: 1032030544, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: -452796070, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
   loop: 0
+  fps: 14
+  damage: 10
+  hitFrames: 00000000
+  hitBoxOffset: {x: 1, y: 0.5}
+  hitBoxSize: {x: 1, y: 1}
+  knockback: {x: 6, y: 0}

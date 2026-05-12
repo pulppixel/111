@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
-  m_Name: Slime_Attack (Range)
+  m_Name: Slime_Attack-rdy
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
   - {fileID: 88624861, guid: cbcd4c55bb2445139a814acdc13d8a18, type: 3}
@@ -24,7 +24,7 @@ MonoBehaviour:
   loop: 0
   fps: 14
   damage: 10
-  hitFrames: 06000000
+  hitFrames: 
   hitBoxOffset: {x: 1, y: 0.5}
   hitBoxSize: {x: 1.5, y: 1}
   knockback: {x: 5, y: 3}

@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2556289945121807264, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      propertyPath: chaseSpeed
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2556289945121807264, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: attackRange
       value: 1.6
       objectReference: {fileID: 0}
@@ -31,6 +35,10 @@ PrefabInstance:
     - target: {fileID: 2556289945121807264, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: telegraphDuration
       value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 2556289945121807264, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      propertyPath: verticalAttackTolerance
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 2635768643805633227, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_LocalScale.x
@@ -98,6 +106,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6415062754025677537, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6464986962309755791, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      propertyPath: radius
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6464986962309755791, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      propertyPath: strength
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

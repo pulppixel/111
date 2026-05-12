@@ -35,6 +35,8 @@ namespace Steam111
         [SerializeField] private float chaseSpeed = 3f;
 
         [Header("Attack")]
+        // 같은 층 인정 수직 허용치, 초과 시 chase 만 이어가고 공격 트리거 X
+        [SerializeField] private float verticalAttackTolerance = 0.8f;
         [SerializeField] private float telegraphDuration = 0.4f;
         [SerializeField] private float activeDuration = 0.15f;
         [SerializeField] private float recoverDuration = 0.6f;
@@ -63,6 +65,7 @@ namespace Steam111
         private SpriteAnimator anim;
         private SpriteRenderer sr;
         private Rigidbody2D rb;
+        private EnemySeparation separation;
         private Transform target;
         private State state;
         private float stateEndTime;
@@ -80,6 +83,7 @@ namespace Steam111
             anim = GetComponent<SpriteAnimator>();
             sr = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();
+            separation = GetComponent<EnemySeparation>();
             wanderHome = transform.position;
             baseScale = transform.localScale;
         }
@@ -141,8 +145,13 @@ namespace Steam111
             Collider2D c = Physics2D.OverlapCircle(transform.position, aggroRange, playerMask);
             if (c != null && c.attachedRigidbody != null)
             {
-                found = c.attachedRigidbody.transform;
-                return true;
+                // 다른 층 player 는 못 봄, idle <-> chase 토글로 인한 떨림 차단
+                float dy = Mathf.Abs(c.transform.position.y - transform.position.y);
+                if (dy <= verticalAttackTolerance)
+                {
+                    found = c.attachedRigidbody.transform;
+                    return true;
+                }
             }
 
             found = null;
@@ -231,8 +240,10 @@ namespace Steam111
 
             float dx = target.position.x - transform.position.x;
             float ax = Mathf.Abs(dx);
+            float dy = Mathf.Abs(target.position.y - transform.position.y);
 
-            if (ax > aggroRange * deAggroMultiplier)
+            // 너무 멀거나 다른 층이면 wander 결로 복귀, 점프 못 하는 적이 머리 위 player 따라가며 떨림 방지
+            if (ax > aggroRange * deAggroMultiplier || dy > verticalAttackTolerance)
             {
                 target = null;
                 EnterIdle();
@@ -251,6 +262,7 @@ namespace Steam111
             {
                 Vector2 v = rb.linearVelocity;
                 v.x = dir * chaseSpeed;
+                if (separation != null) v.x += separation.Velocity.x;
                 rb.linearVelocity = v;
             }
         }

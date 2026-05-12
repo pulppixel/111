@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1100986065300795232}
   - component: {fileID: 6972483631369705987}
   - component: {fileID: 8161736619028345326}
+  - component: {fileID: 2421947356667174330}
   m_Layer: 7
   m_Name: EM_Bat
   m_TagString: Untagged
@@ -270,6 +271,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SortByY
   multiplier: 100
   offset: 0
+--- !u!114 &2421947356667174330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3452284109664719393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e90ac3094a4ca678a765348e43d76e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.EnemySeparation
+  radius: 1.4
+  strength: 3
+  enemyMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &4042698796159525940
 GameObject:
   m_ObjectHideFlags: 0

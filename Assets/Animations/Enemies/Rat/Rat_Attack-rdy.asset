@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Rat_Attack-rdy
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+  - {fileID: 15991852, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: -1724698113, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: 1070246519, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: -487959371, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: -1142120024, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: -939148364, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  - {fileID: 489249503, guid: 2fb7913ab9726497c999673b7c5666c0, type: 3}
+  loop: 0
+  fps: 14
+  damage: 10
+  hitFrames: 
+  hitBoxOffset: {x: 1, y: 0.5}
+  hitBoxSize: {x: 1, y: 1}
+  knockback: {x: 6, y: 0}

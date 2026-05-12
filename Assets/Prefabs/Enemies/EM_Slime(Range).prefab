@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_Name
-      value: EM_Slime (Range
+      value: EM_Slime(Range)
       objectReference: {fileID: 0}
     - target: {fileID: 6415062754025677537, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_Sprite
@@ -119,7 +119,7 @@ MonoBehaviour:
   idleClip: {fileID: 11400000, guid: c051c1db7a130ed7fac392b5450006d0, type: 2}
   moveClip: {fileID: 11400000, guid: b1fddb4c21b85d2f38e3464fcdf82a79, type: 2}
   telegraphClip: {fileID: 0}
-  attackClip: {fileID: 11400000, guid: c0d0b7654a5476a3192f43db20376bfb, type: 2}
+  attackClip: {fileID: 11400000, guid: e009c353032555e63992bbca711ba7eb, type: 2}
   recoverClip: {fileID: 0}
 --- !u!4 &6202645789693846706 stripped
 Transform:

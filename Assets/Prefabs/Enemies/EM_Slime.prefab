@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1100986065300795232}
   - component: {fileID: 6972483631369705987}
   - component: {fileID: 8161736619028345326}
+  - component: {fileID: 6464986962309755791}
   m_Layer: 7
   m_Name: EM_Slime
   m_TagString: Untagged
@@ -58,6 +59,16 @@ MonoBehaviour:
   deathClip: {fileID: 11400000, guid: 4376ab649a009d0c5937e601a3181ef9, type: 2}
   flashColor: {r: 0.8679245, g: 0, b: 0, a: 1}
   flashDuration: 0.05
+  useFallSequence: 0
+  flyToFallClip: {fileID: 0}
+  fallClip: {fileID: 0}
+  fallGravityScale: 2.5
+  fallGroundProbeRadius: 0.15
+  fallGroundProbeOffset: {x: 0, y: 0}
+  fallGroundMask:
+    serializedVersion: 2
+    m_Bits: 0
+  maxFallDuration: 3
 --- !u!114 &3581429891179134205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -100,7 +111,8 @@ MonoBehaviour:
   wanderMinHold: 1
   wanderMaxHold: 2
   wanderRange: 2
-  chaseSpeed: 3
+  chaseSpeed: 2
+  verticalAttackTolerance: 0.8
   telegraphDuration: 0.4
   activeDuration: 0.15
   recoverDuration: 0.6
@@ -116,7 +128,7 @@ MonoBehaviour:
   hurtStunDuration: 0.3
   idleClip: {fileID: 11400000, guid: c051c1db7a130ed7fac392b5450006d0, type: 2}
   moveClip: {fileID: 11400000, guid: b1fddb4c21b85d2f38e3464fcdf82a79, type: 2}
-  telegraphClip: {fileID: 0}
+  telegraphClip: {fileID: 11400000, guid: e009c353032555e63992bbca711ba7eb, type: 2}
   attackClip: {fileID: 11400000, guid: d956afe9f1dac3995bd78d83d71e2eb9, type: 2}
   recoverClip: {fileID: 0}
 --- !u!212 &6415062754025677537
@@ -256,6 +268,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SortByY
   multiplier: 100
   offset: 0
+--- !u!114 &6464986962309755791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3452284109664719393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e90ac3094a4ca678a765348e43d76e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.EnemySeparation
+  radius: 1.2
+  strength: 2.5
+  enemyMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &4042698796159525940
 GameObject:
   m_ObjectHideFlags: 0

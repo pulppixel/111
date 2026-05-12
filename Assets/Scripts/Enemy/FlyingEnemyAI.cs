@@ -77,6 +77,7 @@ namespace Steam111
         private SpriteAnimator anim;
         private SpriteRenderer sr;
         private Rigidbody2D rb;
+        private EnemySeparation separation;
         private Transform target;
         private State state;
         private float stateEndTime;
@@ -97,6 +98,7 @@ namespace Steam111
             anim = GetComponent<SpriteAnimator>();
             sr = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();
+            separation = GetComponent<EnemySeparation>();
             wanderHome = transform.position;
             baseScale = transform.localScale;
             hoverPhase = Random.Range(0f, Mathf.PI * 2f);
@@ -260,9 +262,10 @@ namespace Steam111
                 return;
             }
 
-            // 플레이어 가까운 쪽 옆에서 hoverOffset 위에 자리잡기
+            // 플레이어 가까운 쪽 옆에서 hoverOffset 위에 자리잡기, sep 0.5s lookahead 로 이웃 회피
             int side = toPlayer.x >= 0f ? 1 : -1;
-            Vector2 dest = new(target.position.x - side * preferredDistance, target.position.y + hoverOffset + HoverY());
+            Vector2 sep = separation != null ? separation.Velocity * 0.5f : Vector2.zero;
+            Vector2 dest = new(target.position.x - side * preferredDistance + sep.x, target.position.y + hoverOffset + HoverY() + sep.y);
             Face(side);
             MoveTowardsDest(dest, chaseSpeed, verticalChaseSpeed);
         }
@@ -370,7 +373,8 @@ namespace Steam111
                 return;
             }
 
-            Vector2 dest = new(target.position.x + retreatSide * retreatDistance, target.position.y + hoverOffset + HoverY());
+            Vector2 sep = separation != null ? separation.Velocity * 0.5f : Vector2.zero;
+            Vector2 dest = new(target.position.x + retreatSide * retreatDistance + sep.x, target.position.y + hoverOffset + HoverY() + sep.y);
             MoveTowardsDest(dest, retreatSpeed, verticalChaseSpeed);
 
             float distSqr = ((Vector2)transform.position - dest).sqrMagnitude;
