@@ -22,3 +22,8 @@ MonoBehaviour:
   hitBoxOffset: {x: 0, y: 0.3}
   hitBoxSize: {x: 1, y: 1.2}
   knockback: {x: 0, y: 3}
+  slashVfx: {fileID: 0}
+  impactVfx: {fileID: 0}
+  vfxScale: 0.7
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

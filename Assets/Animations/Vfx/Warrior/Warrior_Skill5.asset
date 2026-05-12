@@ -13,13 +13,23 @@ MonoBehaviour:
   m_Name: Warrior_Skill5
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: 21300000, guid: c6ef11587dcbd2f4c889e7f94053b262, type: 3}
-    - {fileID: 21300000, guid: 33d43cc28778a2e0986c9f5672c550a1, type: 3}
-    - {fileID: 21300000, guid: 180299c2d2372d670be34bdd505a06de, type: 3}
-    - {fileID: 21300000, guid: 00d0818053c56bded8cb981947b69297, type: 3}
-    - {fileID: 21300000, guid: c591191bfaca99ee5aa0a223f95ba600, type: 3}
-    - {fileID: 21300000, guid: 73718093d6837da10b06cc87bb4ef5d2, type: 3}
-    - {fileID: 21300000, guid: 88ff7945721b027f39084fcea4bdc5e3, type: 3}
-    - {fileID: 21300000, guid: 6b80cd5d3a237872898d93f6e38d767b, type: 3}
-  fps: 14
+  - {fileID: 21300000, guid: c6ef11587dcbd2f4c889e7f94053b262, type: 3}
+  - {fileID: 21300000, guid: 33d43cc28778a2e0986c9f5672c550a1, type: 3}
+  - {fileID: 21300000, guid: 180299c2d2372d670be34bdd505a06de, type: 3}
+  - {fileID: 21300000, guid: 00d0818053c56bded8cb981947b69297, type: 3}
+  - {fileID: 21300000, guid: c591191bfaca99ee5aa0a223f95ba600, type: 3}
+  - {fileID: 21300000, guid: 73718093d6837da10b06cc87bb4ef5d2, type: 3}
+  - {fileID: 21300000, guid: 88ff7945721b027f39084fcea4bdc5e3, type: 3}
+  - {fileID: 21300000, guid: 6b80cd5d3a237872898d93f6e38d767b, type: 3}
   loop: 0
+  fps: 18
+  damage: 10
+  hitFrames: 
+  hitBoxOffset: {x: 1, y: 0.5}
+  hitBoxSize: {x: 1, y: 1}
+  knockback: {x: 6, y: 0}
+  slashVfx: {fileID: 0}
+  impactVfx: {fileID: 0}
+  vfxScale: 1
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

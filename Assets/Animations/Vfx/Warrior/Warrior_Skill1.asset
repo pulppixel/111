@@ -24,9 +24,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 3c099a202ebb94db1b6fdb04b1fd2180, type: 3}
   - {fileID: 21300000, guid: b88f774489e8c4e10a7d1a8326c82d05, type: 3}
   loop: 0
-  fps: 14
+  fps: 18
   damage: 10
   hitFrames: 
   hitBoxOffset: {x: 1, y: 0.5}
   hitBoxSize: {x: 1, y: 1}
   knockback: {x: 6, y: 0}
+  slashVfx: {fileID: 0}
+  impactVfx: {fileID: 0}
+  vfxScale: 1
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

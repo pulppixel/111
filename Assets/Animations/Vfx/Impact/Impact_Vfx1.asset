@@ -12,6 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
   m_Name: Impact_Vfx1
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
-  frames: []
-  fps: 8
-  loop: 1
+  frames:
+  - {fileID: 21300000, guid: 2349bdeaa540ea939b96b5363920097c, type: 3}
+  - {fileID: 21300000, guid: 7546895ba6a2d5cf9b081f44e2692330, type: 3}
+  - {fileID: 21300000, guid: 3c0fef57c6a85e0618a39d8a25a4dcf3, type: 3}
+  - {fileID: 21300000, guid: 08dd73db0a69dc1faa7b1a096b0eb65c, type: 3}
+  loop: 0
+  fps: 14
+  damage: 0
+  hitFrames: 
+  hitBoxOffset: {x: 0, y: 0}
+  hitBoxSize: {x: 0, y: 0}
+  knockback: {x: 0, y: 0}
+  slashVfx: {fileID: 0}
+  impactVfx: {fileID: 0}
+  vfxScale: 1
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

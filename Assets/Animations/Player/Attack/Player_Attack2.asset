@@ -26,3 +26,8 @@ MonoBehaviour:
   hitBoxOffset: {x: 0.8, y: 0.5}
   hitBoxSize: {x: 1.5, y: 1}
   knockback: {x: 6, y: 0}
+  slashVfx: {fileID: 11400000, guid: d90721869b9b840e5a961343fbeaed86, type: 2}
+  impactVfx: {fileID: 11400000, guid: 0e49b8f933587c3d2a8ad40820e74772, type: 2}
+  vfxScale: 0.6
+  slashOffset: {x: 0, y: -0.2}
+  impactOffset: {x: 0, y: 0}

@@ -18,6 +18,17 @@ namespace Steam111
         public Vector2 hitBoxSize = new(1f, 1f);
         // x는 facing으로 부호 결정, y는 그대로 (위로 띄우는 공격용)
         public Vector2 knockback = new(6f, 0f);
+        [Header("VFX (optional)")]
+        // 공격 측 슬래시 트레일, 매 hitFrame attacker hitBox 위치에 spawn
+        public SpriteAnimationClip slashVfx;
+        // 피격 측 임팩트, Strike onHit 콜백으로 적중한 적 위치에 spawn
+        public SpriteAnimationClip impactVfx;
+        // 이 attack 클립이 spawn 하는 slash/impact VFX 의 최종 scale, vfx 자산쪽 vfxScale 무시
+        [Min(0.01f)] public float vfxScale = 1f;
+        // slash VFX spawn 위치, hitBoxOffset 기준 추가 오프셋 (x 는 facing 으로 부호 결정)
+        public Vector2 slashOffset = Vector2.zero;
+        // impact VFX spawn 위치, 적중한 적 위치 기준 추가 오프셋 (x 는 facing 으로 부호 결정)
+        public Vector2 impactOffset = Vector2.zero;
 
         public bool IsHitFrame(int frame)
         {

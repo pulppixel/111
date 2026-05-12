@@ -21,6 +21,11 @@ MonoBehaviour:
   fps: 12
   damage: 10
   hitFrames: 01000000
-  hitBoxOffset: {x: 0.8, y: 0.5}
+  hitBoxOffset: {x: 1, y: 0.5}
   hitBoxSize: {x: 1.5, y: 1}
   knockback: {x: 4, y: 2}
+  slashVfx: {fileID: 11400000, guid: 6aa66aa7015f6be29a988f99c434c317, type: 2}
+  impactVfx: {fileID: 11400000, guid: a9717773fbb6dd18691bb6fedea89c1f, type: 2}
+  vfxScale: 0.7
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

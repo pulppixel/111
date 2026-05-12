@@ -49,6 +49,8 @@ namespace Steam111
         [Header("Juice")]
         [SerializeField] private CinemachineImpulseSource impulseSource;
         [SerializeField] private float hitStopDuration = 0.08f;
+        // slash/impact 공용 VFX prefab, 클립별 slashVfx/impactVfx 슬롯이 비어있으면 spawn skip
+        [SerializeField] private OneShotVfx vfxPrefab;
 
         // 한 스윙 동안 이미 맞은 대상 추적, 스윙 시작 시 Clear로 재사용
         private readonly HashSet<IDamageable> swingHits = new();
@@ -192,7 +194,11 @@ namespace Steam111
                 int frame = anim.FrameIndex;
                 if (frame != prevFrame && clip.IsHitFrame(frame))
                 {
-                    int hits = Hitbox.Strike(transform, controller.Facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage, clip.knockback, enemyMask, swingHits);
+                    int facing = controller.Facing;
+                    Vector2 slashPos = (Vector2)transform.position + new Vector2((clip.hitBoxOffset.x + clip.slashOffset.x) * facing, clip.hitBoxOffset.y + clip.slashOffset.y);
+                    SpawnVfx(clip.slashVfx, slashPos, clip.vfxScale);
+                    int hits = Hitbox.Strike(transform, facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage, clip.knockback, enemyMask, swingHits,
+                        onHit: pos => SpawnVfx(clip.impactVfx, pos + new Vector2(clip.impactOffset.x * facing, clip.impactOffset.y), clip.vfxScale));
                     if (hits > 0)
                     {
                         HitStop.Freeze(hitStopDuration);
@@ -253,7 +259,11 @@ namespace Steam111
                     int frame = anim.FrameIndex;
                     if (frame != prevFrame && diveLoopClip.IsHitFrame(frame))
                     {
-                        int hits = Hitbox.Strike(transform, controller.Facing, diveLoopClip.hitBoxOffset, diveLoopClip.hitBoxSize, diveLoopClip.damage, diveLoopClip.knockback, enemyMask, swingHits);
+                        int facing = controller.Facing;
+                        Vector2 slashPos = (Vector2)transform.position + new Vector2((diveLoopClip.hitBoxOffset.x + diveLoopClip.slashOffset.x) * facing, diveLoopClip.hitBoxOffset.y + diveLoopClip.slashOffset.y);
+                        SpawnVfx(diveLoopClip.slashVfx, slashPos, diveLoopClip.vfxScale);
+                        int hits = Hitbox.Strike(transform, facing, diveLoopClip.hitBoxOffset, diveLoopClip.hitBoxSize, diveLoopClip.damage, diveLoopClip.knockback, enemyMask, swingHits,
+                            onHit: pos => SpawnVfx(diveLoopClip.impactVfx, pos + new Vector2(diveLoopClip.impactOffset.x * facing, diveLoopClip.impactOffset.y), diveLoopClip.vfxScale));
                         if (hits > 0)
                         {
                             HitStop.Freeze(hitStopDuration);
@@ -277,7 +287,11 @@ namespace Steam111
                         int frame = anim.FrameIndex;
                         if (frame != prevFrame && diveEndClip.IsHitFrame(frame))
                         {
-                            int hits = Hitbox.Strike(transform, controller.Facing, diveEndClip.hitBoxOffset, diveEndClip.hitBoxSize, diveEndClip.damage, diveEndClip.knockback, enemyMask, swingHits);
+                            int facing = controller.Facing;
+                            Vector2 slashPos = (Vector2)transform.position + new Vector2((diveEndClip.hitBoxOffset.x + diveEndClip.slashOffset.x) * facing, diveEndClip.hitBoxOffset.y + diveEndClip.slashOffset.y);
+                            SpawnVfx(diveEndClip.slashVfx, slashPos, diveEndClip.vfxScale);
+                            int hits = Hitbox.Strike(transform, facing, diveEndClip.hitBoxOffset, diveEndClip.hitBoxSize, diveEndClip.damage, diveEndClip.knockback, enemyMask, swingHits,
+                                onHit: pos => SpawnVfx(diveEndClip.impactVfx, pos + new Vector2(diveEndClip.impactOffset.x * facing, diveEndClip.impactOffset.y), diveEndClip.vfxScale));
                             if (hits > 0)
                             {
                                 HitStop.Freeze(hitStopDuration);
@@ -339,6 +353,14 @@ namespace Steam111
             {
                 controller.TrySetAction(ActionState.None);
             }
+        }
+
+        // vfxClip 또는 prefab null 이면 spawn skip, facing 으로 좌우 flipX, scale 은 호출자가 결정 (보통 parent attack clip 의 vfxScale)
+        private void SpawnVfx(SpriteAnimationClip vfxClip, Vector2 worldPos, float scale)
+        {
+            if (vfxClip == null || vfxPrefab == null) return;
+            OneShotVfx vfx = Instantiate(vfxPrefab, worldPos, Quaternion.identity);
+            vfx.Play(vfxClip, flipX: controller.Facing == -1, scale: scale);
         }
 
         private IEnumerator DashAttackLungeBoost()

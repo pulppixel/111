@@ -184,6 +184,7 @@ MonoBehaviour:
   dashAttackLungeDuration: 0.1
   impulseSource: {fileID: 6644138462833767984}
   hitStopDuration: 0.08
+  vfxPrefab: {fileID: 224791095234652524, guid: 676bf08803f16805a94f37028a9f710f, type: 3}
 --- !u!114 &6188487447102254919
 MonoBehaviour:
   m_ObjectHideFlags: 0
