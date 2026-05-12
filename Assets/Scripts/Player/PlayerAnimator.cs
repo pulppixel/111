@@ -57,6 +57,8 @@ namespace Steam111
 
             // 액션 중에는 locomotion 클립으로 덮지 않음 (액션 클립은 호출 측에서 재생)
             if (controller.CurrentAction != ActionState.None) return;
+            // dashRecovery 클립 비주얼 유지, state 는 None 이지만 locomotion 으로 덮지 않음
+            if (controller.IsInDashRecovery) return;
 
             // 적과 부대껴 생기는 미세 Y 변동은 무시, 일정 속도 이상일 때만 jump/fall 전이
             if (!controller.Grounded)

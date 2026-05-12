@@ -38,6 +38,14 @@ namespace Steam111
         [SerializeField] private Vector2 knifeMuzzleOffset = new(0.6f, 1.0f);
         [SerializeField] private float skill1Cooldown = 4f;
 
+        [Header("Dash Attack (post-dash window)")]
+        // dash 종료 후 이 시간 안에 Attack 입력 시 일반 attack1 대신 dash attack 발동
+        [SerializeField] private SpriteAnimationClip dashAttackClip;
+        [SerializeField] private float dashAttackWindow = 0.4f;
+        // 진입 frames 동안 vx 유지, Attacking state 의 감속을 짧게 덮어 살짝 나아가는 결
+        [SerializeField] private float dashAttackLunge = 12f;
+        [SerializeField] private float dashAttackLungeDuration = 0.1f;
+
         [Header("Juice")]
         [SerializeField] private CinemachineImpulseSource impulseSource;
         [SerializeField] private float hitStopDuration = 0.08f;
@@ -50,6 +58,8 @@ namespace Steam111
 
         // 스킬1 마지막 사용 시각, skill1Cooldown 비교용
         private float lastSkill1Time = -999f;
+        // dashing 도중 Attack 입력 buffer, dash 종료 시 dash attack 으로 발동
+        private bool dashAttackQueued;
 
         private void Awake()
         {
@@ -93,6 +103,23 @@ namespace Steam111
                 return;
             }
 
+            // dashing 중 입력은 buffer, dash 종료 직후 dash attack 으로 발동
+            if (controller.IsDashing)
+            {
+                if (dashAttackClip != null) dashAttackQueued = true;
+                return;
+            }
+
+            // dash 종료 직후 윈도우 안이면 attack1 대신 dash attack, 엘든링 결
+            if (dashAttackClip != null
+                && controller.CurrentAction == ActionState.None
+                && Time.time - controller.LastDashEndTime <= dashAttackWindow)
+            {
+                StartCoroutine(AttackRoutine(dashAttackClip, isChainStep: false));
+                StartCoroutine(DashAttackLungeBoost());
+                return;
+            }
+
             // 지상: 1->2 체인
             if (attack1Clip == null) return;
 
@@ -105,6 +132,23 @@ namespace Steam111
 
             chainQueued = false;
             StartCoroutine(AttackRoutine(attack1Clip, isChainStep: false));
+        }
+
+        private void Update()
+        {
+            // 피격 시 dash attack buffer 즉시 cancel, 공격 진입의 risk 결 유지
+            if (controller.CurrentAction == ActionState.Hurt) dashAttackQueued = false;
+
+            // dashing 중 buffer 된 입력, dash 종료 + None 진입 시 dash attack 발동
+            if (dashAttackQueued && !controller.IsDashing && controller.CurrentAction == ActionState.None)
+            {
+                dashAttackQueued = false;
+                if (dashAttackClip != null && Time.time - controller.LastDashEndTime <= dashAttackWindow)
+                {
+                    StartCoroutine(AttackRoutine(dashAttackClip, isChainStep: false));
+                    StartCoroutine(DashAttackLungeBoost());
+                }
+            }
         }
 
         private void OnSkill1(InputValue value)
@@ -122,8 +166,7 @@ namespace Steam111
         private void OnSkill2(InputValue value)
         {
             if (!value.isPressed) return;
-            // TODO: 스킬2 본구현 (현재 후보: 투사체 — 페이싱 방향으로 발사)
-            Debug.Log($"[Combat] Skill2 (facing={controller.Facing})");
+            // 새 스킬 슬롯 (FrostKnight VFX 후보), 미구현
         }
 
         private IEnumerator AttackRoutine(SpriteAnimationClip clip, bool isChainStep, int facingOverride = 0)
@@ -295,6 +338,21 @@ namespace Steam111
             if (controller.CurrentAction == ActionState.Attacking)
             {
                 controller.TrySetAction(ActionState.None);
+            }
+        }
+
+        private IEnumerator DashAttackLungeBoost()
+        {
+            float endTime = Time.time + dashAttackLungeDuration;
+            while (Time.time < endTime && controller.CurrentAction == ActionState.Attacking)
+            {
+                controller.SetVelocity(new Vector2(controller.Facing * dashAttackLunge, controller.Velocity.y));
+                yield return new WaitForFixedUpdate();
+            }
+            // lunge 잔여 vx 정리, 가장자리 끝 도달해 다음 공격이 공중 분기로 새는 결 방지
+            if (controller.CurrentAction == ActionState.Attacking)
+            {
+                controller.SetVelocity(new Vector2(controller.Velocity.x * 0.3f, controller.Velocity.y));
             }
         }
 

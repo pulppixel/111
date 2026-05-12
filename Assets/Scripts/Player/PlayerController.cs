@@ -70,6 +70,9 @@ namespace Steam111
         private float wallClingStartTime;
         private int lastWallSide;
         private float lastDashTime = -999f;
+        public float LastDashEndTime { get; private set; } = -999f;
+        // dash 본체는 끝났지만 일어남 모션 진행 중, locomotion lock 유지하고 attack 등 cancel 만 허용
+        public bool IsInDashRecovery { get; private set; }
         private float iFrameUntilTime = -999f;
         private float lastWallReleaseTime = -999f;
         private float defaultGravityScale;
@@ -163,8 +166,8 @@ namespace Steam111
                 return;
             }
 
-            // 대시 중엔 코루틴이 속도를 직접 잡고 있으므로 입력 이동 무시
-            if (dashing) return;
+            // 대시/일어남 중엔 코루틴이 속도를 직접 잡고 있으므로 입력 이동 무시
+            if (dashing || IsInDashRecovery) return;
 
             // Dead 상태 입력 이동 차단, vx 만 0 으로 (vy 는 중력에 맡김)
             if (sm.Current == ActionState.Dead)
@@ -380,12 +383,19 @@ namespace Steam111
                 yield return new WaitForFixedUpdate();
             }
 
-            // 일어나는 구간: 행동 잠금 유지, i-frame OFF, X만 감쇠. Y는 중력/지면 콜리전에 맡김.
+            // 일어나는 구간 진입: state 풀어 attack 등 cancel 허용, dashing flag 는 풀어 locomotion 만 따로 lock
             iFrameActive = false;
+            dashing = false;
+            LastDashEndTime = Time.time;
+            TrySetAction(ActionState.None);
+            IsInDashRecovery = true;
+
             if (dashRecoveryClip != null) anim.Play(dashRecoveryClip, restart: true);
             float r = 0f;
             while (r < dashRecovery)
             {
+                // 다른 액션 진입 시 cleanup 후 양보, vx 잔여는 새 액션이 처리
+                if (sm.Current != ActionState.None) break;
                 Vector2 v = rb.linearVelocity;
                 v.x *= 0.6f;
                 rb.linearVelocity = v;
@@ -393,8 +403,7 @@ namespace Steam111
                 yield return new WaitForFixedUpdate();
             }
 
-            dashing = false;
-            TrySetAction(ActionState.None);
+            IsInDashRecovery = false;
         }
 
         // 플랫폼 콜라이더만 짧게 비활성하여 그 한 장만 뚫고 떨어지게 한다. (테스트 완료)
