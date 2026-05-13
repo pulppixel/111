@@ -90,6 +90,14 @@ namespace Steam111
             OnHpChanged?.Invoke(currentHp, maxHp);
         }
 
+        // wave clear 보상, 사망 중에는 무시
+        public void HealFull()
+        {
+            if (dying) return;
+            currentHp = maxHp;
+            OnHpChanged?.Invoke(currentHp, maxHp);
+        }
+
         private IEnumerator HurtRoutine()
         {
             // 진입 실패해도 i-frame은 부여, 연쇄 피격 방지

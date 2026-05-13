@@ -143,9 +143,11 @@ MonoBehaviour:
   wallJumpForce: 12
   wallJumpUp: 12
   wallReGrabCooldown: 0.2
+  wallJumpInputLock: 0.15
   hurtVelocityDecay: 0.85
   fallYThreshold: -10
   respawnPoint: {fileID: 0}
+  initialFacing: -1
 --- !u!114 &8067427367785938560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -366,7 +368,7 @@ SpriteRenderer:
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 684dc9d757bb46112b6eb3672533083e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.5625, y: 1.15625}

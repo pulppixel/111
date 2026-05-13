@@ -520,6 +520,7 @@ MonoBehaviour:
     enableOnStart:
     - {fileID: 0}
     hideEnemyCount: 0
+    teleportPlayer: 0
   - label: WAVE 2
     spawns:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
@@ -537,6 +538,7 @@ MonoBehaviour:
     disableOnStart: []
     enableOnStart: []
     hideEnemyCount: 0
+    teleportPlayer: 0
   - label: WAVE 3
     spawns:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
@@ -557,6 +559,7 @@ MonoBehaviour:
     disableOnStart: []
     enableOnStart: []
     hideEnemyCount: 0
+    teleportPlayer: 0
   - label: WAVE 4
     spawns:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
@@ -577,6 +580,7 @@ MonoBehaviour:
     disableOnStart: []
     enableOnStart: []
     hideEnemyCount: 0
+    teleportPlayer: 0
   - label: WAVE 5
     spawns:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
@@ -603,6 +607,7 @@ MonoBehaviour:
     disableOnStart: []
     enableOnStart: []
     hideEnemyCount: 0
+    teleportPlayer: 0
   - label: BOSS
     spawns:
     - enemyPrefab: {fileID: 3452284109664719393, guid: a633788c1fdaf9521971102d7de3e97b, type: 3}
@@ -613,6 +618,7 @@ MonoBehaviour:
     enableOnStart:
     - {fileID: 0}
     hideEnemyCount: 1
+    teleportPlayer: 1
   spawnPoints:
   - {fileID: 8409838934863655637}
   - {fileID: 8207329179919289387}
@@ -631,6 +637,7 @@ MonoBehaviour:
   - {fileID: 1683580737582567106}
   - {fileID: 8792703896896741701}
   - {fileID: 6377565365981985780}
+  playerSpawnPoint: {fileID: 2518078885717473191}
   startDelay: 2
   waveIntroDuration: 2.5
   intermissionDelay: 2
@@ -660,7 +667,7 @@ Transform:
   m_GameObject: {fileID: 3676140077500957635}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.92, y: -1.63, z: 0}
+  m_LocalPosition: {x: 13.95, y: -1.63, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -842,7 +849,7 @@ Transform:
   m_GameObject: {fileID: 3964695863909519975}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.5, y: -1, z: 0}
+  m_LocalPosition: {x: 19.27, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -285,8 +285,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e90ac3094a4ca678a765348e43d76e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.EnemySeparation
-  radius: 0.8
-  strength: 2.5
+  radius: 1
+  strength: 4
   enemyMask:
     serializedVersion: 2
     m_Bits: 128

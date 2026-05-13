@@ -33,6 +33,10 @@ namespace Steam111
         // spawn 중 비활성화할 컴포넌트, 보통 AI 와 BodyContactDamage
         [SerializeField] private Behaviour[] disableDuringSpawn;
 
+        [Header("Out-of-bounds Rescue")]
+        // 이 Y 아래로 내려가면 spawn 위치로 되돌림, 박쥐 trigger collider 가 ground 통과해 무한 낙하 보호
+        [SerializeField] private float rescueBelowY = -20f;
+
         [Header("Fall on Death (optional)")]
         // 사망 시 추락 시퀀스, 공중 적 (박쥐 등) 용
         [SerializeField] private bool useFallSequence = false;
@@ -68,6 +72,7 @@ namespace Steam111
         private Collider2D bodyCollider;
         private Color baseColor;
         private Vector3 originalScale;
+        private Vector3 spawnPosition;
         private Coroutine reaction;
         private Coroutine flashRoutine;
 
@@ -80,7 +85,19 @@ namespace Steam111
             bodyCollider = GetComponent<Collider2D>();
             baseColor = sr.color;
             originalScale = transform.localScale;
+            spawnPosition = transform.position;
             hp = maxHp;
+        }
+
+        private void Update()
+        {
+            if (hp <= 0) return;
+            if (transform.position.y < rescueBelowY)
+            {
+                // out-of-bounds, spawn 위치로 되돌림, alive 카운트 유지
+                transform.position = spawnPosition;
+                if (rb != null) rb.linearVelocity = Vector2.zero;
+            }
         }
 
         private void Start()

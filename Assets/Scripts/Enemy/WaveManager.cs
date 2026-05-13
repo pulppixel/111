@@ -32,6 +32,8 @@ namespace Steam111
             public GameObject[] enableOnStart;
             // 보스 wave 등에서 enemy count UI 숨김
             public bool hideEnemyCount = false;
+            // 보스 wave 등에서 wave 시작 시 player 를 playerSpawnPoint 로 이동
+            public bool teleportPlayer = false;
         }
 
         [SerializeField] private List<Wave> waves = new();
@@ -41,6 +43,8 @@ namespace Steam111
         [SerializeField] private Transform[] flyingSpawnPoints;
         // 보스 풀 (Mimic)
         [SerializeField] private Transform[] bossSpawnPoints;
+        // wave 시작 시 player 위치 reset 용, teleportPlayer 플래그 켠 wave 에서만 사용
+        [SerializeField] private Transform playerSpawnPoint;
         [SerializeField] private float startDelay = 1f;
         [SerializeField] private float waveIntroDuration = 2.5f;
         [SerializeField] private float intermissionDelay = 2f;
@@ -79,6 +83,7 @@ namespace Steam111
                 spawnedThisWave = 0;
                 alive.Clear();
 
+                ApplyPlayerReset(waves[i]);
                 OnWaveStart?.Invoke(i, waves[i].label, waves[i].hideEnemyCount);
                 yield return new WaitForSeconds(waveIntroDuration);
 
@@ -123,6 +128,19 @@ namespace Steam111
                     }
                 }
                 yield return null;
+            }
+        }
+
+        // wave 시작 직전 player 풀피, teleportPlayer 플래그 켠 wave 는 spawn 위치로 이동
+        private void ApplyPlayerReset(Wave wave)
+        {
+            PlayerHealth ph = FindAnyObjectByType<PlayerHealth>();
+            if (ph == null) return;
+            ph.HealFull();
+            if (wave.teleportPlayer && playerSpawnPoint != null)
+            {
+                ph.transform.position = playerSpawnPoint.position;
+                if (ph.TryGetComponent<Rigidbody2D>(out var rb)) rb.linearVelocity = Vector2.zero;
             }
         }
 

@@ -48,6 +48,8 @@ namespace Steam111
         [SerializeField] private float wallJumpForce = 12f;
         [SerializeField] private float wallJumpUp = 12f;
         [SerializeField] private float wallReGrabCooldown = 0.2f;
+        // wall jump 직후 이 시간 동안 wall 방향 input 무시, away 방향 입력은 정상
+        [SerializeField] private float wallJumpInputLock = 0.15f;
 
         [Header("Hurt")]
         [SerializeField, Range(0f, 1f)] private float hurtVelocityDecay = 0.85f;
@@ -55,13 +57,15 @@ namespace Steam111
         [Header("Respawn")]
         [SerializeField] private float fallYThreshold = -20f;
         [SerializeField] private Transform respawnPoint;
+        // 시작 시 바라보는 방향, -1 left / 1 right
+        [SerializeField] private int initialFacing = -1;
 
         private Rigidbody2D rb;
         private SpriteAnimator anim;
         private PlayerHealth health;
         private InputAction walkAction;
         private Vector2 moveInput;
-        private int facing = 1;
+        private int facing;
         private bool grounded;
         private bool dashing;
         private bool iFrameActive;
@@ -75,6 +79,8 @@ namespace Steam111
         public bool IsInDashRecovery { get; private set; }
         private float iFrameUntilTime = -999f;
         private float lastWallReleaseTime = -999f;
+        private float wallJumpInputLockUntil = -999f;
+        private int wallJumpAwayDir;
         private float defaultGravityScale;
         private readonly PlayerStateMachine sm = new PlayerStateMachine();
 
@@ -148,6 +154,7 @@ namespace Steam111
             anim = GetComponent<SpriteAnimator>();
             health = GetComponent<PlayerHealth>();
             defaultGravityScale = rb.gravityScale;
+            facing = initialFacing >= 0 ? 1 : -1;
 
             // Walk는 이벤트(OnWalk)가 release를 가끔 흘리는 케이스가 있어 폴링으로 직접 읽음
             var pi = GetComponent<PlayerInput>();
@@ -248,7 +255,13 @@ namespace Steam111
             }
             else
             {
-                float targetVx = moveInput.x * speed;
+                // wall jump 직후 wall 방향 input 무시, away 방향만 받음, 사용자가 벽 누르고 있어도 자연 분리
+                float effectiveMoveX = moveInput.x;
+                if (Time.time < wallJumpInputLockUntil && Mathf.Sign(moveInput.x) != wallJumpAwayDir)
+                {
+                    effectiveMoveX = 0f;
+                }
+                float targetVx = effectiveMoveX * speed;
                 v.x = Mathf.MoveTowards(v.x, targetVx, SteerRate(v.x, targetVx) * Time.fixedDeltaTime);
             }
 
@@ -278,6 +291,9 @@ namespace Steam111
                 wv.y = wallJumpUp;
                 facing = -wallSide;
                 rb.linearVelocity = wv;
+                // wall 방향 input 짧게 잠금, away 방향 입력은 정상, 자연스러운 분리 시간
+                wallJumpAwayDir = -wallSide;
+                wallJumpInputLockUntil = Time.time + wallJumpInputLock;
                 ReleaseWallCling();
                 return;
             }
