@@ -3,7 +3,6 @@ using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 namespace Steam111
 {
@@ -20,6 +19,7 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip hurtClip;
 
         [Header("Death")]
+        // 사망 애니 종료 후 GameOver UI 표출까지 여백
         [SerializeField] private float deathReloadDelay = 1.0f;
         [SerializeField] private SpriteAnimationClip deathClip;
 
@@ -118,7 +118,6 @@ namespace Steam111
         private IEnumerator DieRoutine()
         {
             dying = true;
-            OnDied?.Invoke();
 
             // Dead state 진입 — PlayerAnimator 의 locomotion override 차단, deathClip 이 끝까지 재생
             controller.TrySetAction(ActionState.Dead);
@@ -134,7 +133,9 @@ namespace Steam111
             }
 
             yield return new WaitForSeconds(deathReloadDelay);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+            // 사망 시퀀스 완료, GameOver UI 표출 시점
+            OnDied?.Invoke();
         }
     }
 }

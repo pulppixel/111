@@ -25,11 +25,17 @@ namespace Steam111
         [SerializeField] private GameObject victoryPanel;
         [SerializeField] private Button restartButton;
 
+        [Header("Game Over")]
+        [SerializeField] private PlayerHealth playerHealth;
+        [SerializeField] private GameObject gameOverPanel;
+        [SerializeField] private Button gameOverRestartButton;
+
         private Coroutine intermissionRoutine;
 
         private void Awake()
         {
             if (victoryPanel != null) victoryPanel.SetActive(false);
+            if (gameOverPanel != null) gameOverPanel.SetActive(false);
             SetAlpha(intermissionLabel, 0f);
         }
 
@@ -42,7 +48,10 @@ namespace Steam111
                 manager.OnVictory += HandleVictory;
             }
 
+            if (playerHealth != null) playerHealth.OnDied += HandleGameOver;
+
             if (restartButton != null) restartButton.onClick.AddListener(Restart);
+            if (gameOverRestartButton != null) gameOverRestartButton.onClick.AddListener(Restart);
         }
 
         private void OnDisable()
@@ -54,7 +63,10 @@ namespace Steam111
                 manager.OnVictory -= HandleVictory;
             }
 
+            if (playerHealth != null) playerHealth.OnDied -= HandleGameOver;
+
             if (restartButton != null) restartButton.onClick.RemoveListener(Restart);
+            if (gameOverRestartButton != null) gameOverRestartButton.onClick.RemoveListener(Restart);
         }
 
         private void HandleWaveStart(int idx, string label)
@@ -72,6 +84,11 @@ namespace Steam111
         private void HandleVictory()
         {
             if (victoryPanel != null) victoryPanel.SetActive(true);
+        }
+
+        private void HandleGameOver()
+        {
+            if (gameOverPanel != null) gameOverPanel.SetActive(true);
         }
 
         private void Restart()
