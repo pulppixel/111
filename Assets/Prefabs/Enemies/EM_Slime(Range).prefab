@@ -52,6 +52,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: EM_Slime(Range)
       objectReference: {fileID: 0}
+    - target: {fileID: 3816197559994457171, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      propertyPath: hitParticlePrefab
+      value: 
+      objectReference: {fileID: 2491683126497712846, guid: 16221917af40d3404be9273b63bcb516, type: 3}
+    - target: {fileID: 3816197559994457171, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      propertyPath: hitParticleOffset.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3816197559994457171, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      propertyPath: hitParticleOffset.y
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6415062754025677537, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_Sprite
       value: 
