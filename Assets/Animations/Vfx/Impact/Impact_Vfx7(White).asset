@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
+  m_Name: Impact_Vfx7(White)
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
+  frames:
+  - {fileID: 21300000, guid: 1ce11e5308fff8b01a8b2b867c9b4c1b, type: 3}
+  - {fileID: 21300000, guid: 82eaeec8ac339e8f689e1650c626ff19, type: 3}
+  - {fileID: 21300000, guid: 59109986f281f59db97f873da530ef9b, type: 3}
+  - {fileID: 21300000, guid: 9582bc91f25d478359f32ac284d0f056, type: 3}
+  - {fileID: 21300000, guid: 05866c52a6c158bb894c0e6810cf89b9, type: 3}
+  - {fileID: 21300000, guid: ac38a0d8d48bffe1e8979be9c66ed92c, type: 3}
+  - {fileID: 21300000, guid: 629305b11d7de88f782b8ada8df8b208, type: 3}
+  loop: 0
+  fps: 14
+  damage: 0
+  hitFrames: 
+  hitBoxOffset: {x: 0, y: 0}
+  hitBoxSize: {x: 0, y: 0}
+  knockback: {x: 0, y: 0}
+  slashVfx: {fileID: 0}
+  impactVfx: {fileID: 0}
+  vfxScale: 1
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

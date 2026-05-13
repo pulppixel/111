@@ -43,19 +43,34 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip frostCastClip;
         // hop/slam 동안 유지할 캐스트 자세 loop
         [SerializeField] private SpriteAnimationClip frostCastLoopClip;
-        // 정점에서 잠시 hover
-        [SerializeField] private float frostHopSpeed = 6f;
-        [SerializeField] private float frostHopHoverDuration = 0.15f;
+        // hop 시작 시 vy 양수 1회, hop 지속 시간은 rdy 클립 길이로 자동
+        [SerializeField] private float frostHopSpeed = 14f;
         // 강하 속도 (음수 vy 강제)
         [SerializeField] private float frostSlamSpeed = 22f;
-        // 슬램 시점에 캐릭터 위치 근처에 spawn 할 망치 VFX
+        // 공중 시전 시 지면 위치 찾기용, 미지정 시 발동 시점 y 사용
+        [SerializeField] private LayerMask frostSpireGroundMask;
+        // rdy 망치 뒤로 가는 VFX, hop 중 spawn (FrostKnight VFX1 1~6)
+        [SerializeField] private SpriteAnimationClip frostRdyVfxClip;
+        [SerializeField] private Vector2 frostRdyVfxOffset = new(0.5f, 1.0f);
+        [SerializeField] private float frostRdyVfxScale = 1.2f;
+        // slam 망치 내려찍기 VFX, 강하 시작 시 spawn (FrostKnight VFX1 7~14)
         [SerializeField] private SpriteAnimationClip frostSlamVfxClip;
         [SerializeField] private Vector2 frostSlamVfxOffset = new(0.5f, 1.0f);
         [SerializeField] private float frostSlamVfxScale = 1.2f;
-        // 착지 시 발치에서 spawn 되는 빙결 가시 라인
+        // 강하 시작 시 지면에 spawn 되는 빙결 가시 라인
         [SerializeField] private GameObject frostSpirePrefab;
         [SerializeField] private Vector2 frostSpireMuzzleOffset = new(0.4f, 0.1f);
         [SerializeField] private float skill2Cooldown = 6f;
+        // 슬램 시작 시 망치 위치 single Strike, 한 적당 1회 (단발)
+        [SerializeField] private int frostSlamDamage = 18;
+        [SerializeField] private Vector2 frostSlamKnockback = new(4f, 6f);
+        [SerializeField] private Vector2 frostSlamHitBoxOffset = new(0.5f, 1.0f);
+        [SerializeField] private Vector2 frostSlamHitBoxSize = new(2.5f, 2.0f);
+        // landing 임팩트, 두꺼운 hit-stop + 발치 폭발 VFX
+        [SerializeField] private float frostLandingHitStop = 0.18f;
+        [SerializeField] private SpriteAnimationClip frostLandingVfxClip;
+        [SerializeField] private Vector2 frostLandingVfxOffset = new(0f, 0.5f);
+        [SerializeField] private float frostLandingVfxScale = 1.5f;
 
         [Header("Dash Attack (post-dash window)")]
         // dash 종료 후 이 시간 안에 Attack 입력 시 일반 attack1 대신 dash attack 발동
@@ -189,9 +204,8 @@ namespace Steam111
         {
             if (!value.isPressed) return;
             if (Time.time < lastSkill2Time + skill2Cooldown) return;
-            // 지면 라인 스킬이라 공중/벽 금지
+            // 공중 시전 허용 (Skill1 과 동일), 벽 클링만 금지
             if (controller.IsWallClinging) return;
-            if (!controller.Grounded) return;
             if (controller.CurrentAction != ActionState.None) return;
             if (frostCastClip == null || frostSpirePrefab == null) return;
 
@@ -403,6 +417,13 @@ namespace Steam111
             controller.FaceInput();
             chainQueued = false;
             lastSkill2Time = Time.time;
+            int facing = controller.Facing;
+            // 발동 시점 Grounded 캐싱, 공중 시전이면 rdy 동안 hover 유지 + hop 없음
+            bool airCast = !controller.Grounded;
+            // spire 가 지면에 spawn 되도록 발 아래로 raycast, 못 잡으면 현재 y 사용
+            float groundY = transform.position.y;
+            RaycastHit2D groundHit = Physics2D.Raycast(transform.position + Vector3.up * 0.1f, Vector2.down, 50f, frostSpireGroundMask);
+            if (groundHit.collider != null) groundY = groundHit.point.y;
 
             // Phase 1 windup, Cast 1회 그 자리
             anim.Play(frostCastClip, restart: true);
@@ -412,21 +433,44 @@ namespace Steam111
                 yield return null;
             }
 
-            // Phase 2 hop, vy 양수 1회 + 정점에서 hover, 자세는 Cast-Loop
+            // Phase 2 rdy/hop, 망치 뒤로 + (지상) 캐릭터 위로 / (공중) hover, rdy 클립 길이만큼 유지
             if (frostCastLoopClip != null) anim.Play(frostCastLoopClip, restart: true);
-            controller.SetVelocity(new Vector2(0f, frostHopSpeed));
-            float hoverEnd = Time.time + frostHopHoverDuration;
-            while (Time.time < hoverEnd)
+            if (!airCast) controller.SetVelocity(new Vector2(0f, frostHopSpeed));
+            Vector2 rdyPos = (Vector2)transform.position + new Vector2(frostRdyVfxOffset.x * facing, frostRdyVfxOffset.y);
+            SpawnVfx(frostRdyVfxClip, rdyPos, frostRdyVfxScale, transform);
+
+            float rdyDuration = frostRdyVfxClip != null && frostRdyVfxClip.fps > 0 && frostRdyVfxClip.frames != null
+                ? frostRdyVfxClip.frames.Length / frostRdyVfxClip.fps
+                : 0.4f;
+            float rdyEnd = Time.time + rdyDuration;
+            while (Time.time < rdyEnd)
             {
                 if (controller.CurrentAction != ActionState.Attacking) yield break;
+                // 공중 시전이면 매 frame vy = 0 강제로 hover, 자연 중력으로 떨어지지 않게
+                if (airCast) controller.SetVelocity(new Vector2(0f, 0f));
                 yield return null;
             }
 
-            // Phase 3 slam, 망치 VFX 를 캐릭터 child 로 attach 해 강하 따라 같이 떨어지게
-            int facing = controller.Facing;
-            Vector2 vfxPos = (Vector2)transform.position + new Vector2(frostSlamVfxOffset.x * facing, frostSlamVfxOffset.y);
-            SpawnVfx(frostSlamVfxClip, vfxPos, frostSlamVfxScale, transform);
+            // Phase 3 slam, 망치 내려찍기 VFX + 지면 빙결 라인 동시 발사
+            Vector2 slamPos = (Vector2)transform.position + new Vector2(frostSlamVfxOffset.x * facing, frostSlamVfxOffset.y);
+            SpawnVfx(frostSlamVfxClip, slamPos, frostSlamVfxScale, transform);
 
+            Vector3 spireSpawnPos = new Vector3(
+                transform.position.x + frostSpireMuzzleOffset.x * facing,
+                groundY + frostSpireMuzzleOffset.y,
+                0f);
+            GameObject spireGo = Instantiate(frostSpirePrefab, spireSpawnPos, Quaternion.identity);
+            if (spireGo.TryGetComponent<FrostSpire>(out var spire))
+            {
+                spire.Launch(facing);
+            }
+
+            // 망치 single Strike + 첫 camera impulse
+            Hitbox.Strike(transform, facing, frostSlamHitBoxOffset, frostSlamHitBoxSize,
+                frostSlamDamage, frostSlamKnockback, enemyMask);
+            if (impulseSource != null) impulseSource.GenerateImpulse();
+
+            // 강하, Grounded 까지 vy 음수 강제
             while (!controller.Grounded)
             {
                 if (controller.CurrentAction != ActionState.Attacking) yield break;
@@ -434,16 +478,11 @@ namespace Steam111
                 yield return new WaitForFixedUpdate();
             }
 
-            // Phase 4 landing, FrostSpire 발사 + 카메라 임펄스 + hit-stop
-            Vector3 spireSpawnPos = transform.position + new Vector3(frostSpireMuzzleOffset.x * facing, frostSpireMuzzleOffset.y, 0f);
-            GameObject go = Instantiate(frostSpirePrefab, spireSpawnPos, Quaternion.identity);
-            if (go.TryGetComponent<FrostSpire>(out var spire))
-            {
-                spire.Launch(facing);
-            }
-
+            // Phase 4 landing, 두꺼운 hit-stop + 카메라 임펄스 + 얼음 폭발 VFX
             if (impulseSource != null) impulseSource.GenerateImpulse();
-            HitStop.Freeze(hitStopDuration);
+            HitStop.Freeze(frostLandingHitStop);
+            Vector2 landingPos = (Vector2)transform.position + new Vector2(frostLandingVfxOffset.x * facing, frostLandingVfxOffset.y);
+            SpawnVfx(frostLandingVfxClip, landingPos, frostLandingVfxScale);
 
             if (controller.CurrentAction == ActionState.Attacking)
             {

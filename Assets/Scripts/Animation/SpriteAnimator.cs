@@ -54,7 +54,6 @@ namespace Steam111
             elapsed += Time.deltaTime;
             float frameDuration = 1f / current.fps;
 
-            // 한 Update 안에 여러 프레임 진행 가능 (저FPS, 고프레임 양쪽 대응)
             while (elapsed >= frameDuration)
             {
                 elapsed -= frameDuration;

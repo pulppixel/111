@@ -10,15 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e2c9140b7cd08ac849f862e4864f24b2, type: 3}
-  m_Name: FrostKnight_Skill1
+  m_Name: FrostKnight_Skill1-Slam
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-  - {fileID: 21300000, guid: 1a91387dc2920f3a9a5c354dce9b49dd, type: 3}
-  - {fileID: 21300000, guid: cd2228b6595bdd0db951f07f2a633906, type: 3}
-  - {fileID: 21300000, guid: eac6d7a1963013729996d18ae5c72c15, type: 3}
-  - {fileID: 21300000, guid: 4d27b20a3f70eaf0eb4febc4b315cde0, type: 3}
-  - {fileID: 21300000, guid: 6ef3a95f93f247a8d8722d1358dfb6dd, type: 3}
-  - {fileID: 21300000, guid: 1cc8a29fa397c02d9b6c642712a9340f, type: 3}
   - {fileID: 21300000, guid: c6c42ad5b4b26dce6af45e8a94a5b944, type: 3}
   - {fileID: 21300000, guid: a9fb51b00c144c6518eacd4d14feb0a4, type: 3}
   - {fileID: 21300000, guid: 5f0644cecf6faf8948be369ae48670cb, type: 3}
@@ -29,8 +23,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f52323f874646d90a9f9f0b5ee64c357, type: 3}
   loop: 0
   fps: 14
-  damage: 10
-  hitFrames: 
-  hitBoxOffset: {x: 1, y: 0.5}
-  hitBoxSize: {x: 1, y: 1}
-  knockback: {x: 6, y: 0}
+  damage: 0
+  hitFrames:
+  hitBoxOffset: {x: 0, y: 0}
+  hitBoxSize: {x: 0, y: 0}
+  knockback: {x: 0, y: 0}

@@ -180,15 +180,28 @@ MonoBehaviour:
   skill1Cooldown: 2.5
   frostCastClip: {fileID: 11400000, guid: bd1a4327e30a8617cafe1c6ac91a82f3, type: 2}
   frostCastLoopClip: {fileID: 11400000, guid: 9d83b251a18769e5799ce0b937ce8201, type: 2}
-  frostHopSpeed: 6
-  frostHopHoverDuration: 0.15
+  frostHopSpeed: 14
   frostSlamSpeed: 22
-  frostSlamVfxClip: {fileID: 11400000, guid: a2bb6081ec3421f34bd19fe8198e32a2, type: 2}
-  frostSlamVfxOffset: {x: 0.5, y: 1}
+  frostSpireGroundMask:
+    serializedVersion: 2
+    m_Bits: 264
+  frostRdyVfxClip: {fileID: 11400000, guid: aadaf84de9fc8009e9cc670317b71712, type: 2}
+  frostRdyVfxOffset: {x: 0.2, y: 0.5}
+  frostRdyVfxScale: 1.2
+  frostSlamVfxClip: {fileID: 11400000, guid: 8006a388eaa389e5f991a08dc9b5a027, type: 2}
+  frostSlamVfxOffset: {x: 0.2, y: 0.5}
   frostSlamVfxScale: 1.2
   frostSpirePrefab: {fileID: 3033089106535041878, guid: 9913502121f1bc543acb02027fba4d62, type: 3}
-  frostSpireMuzzleOffset: {x: 0.4, y: 0.1}
-  skill2Cooldown: 6
+  frostSpireMuzzleOffset: {x: 0.2, y: 0.1}
+  skill2Cooldown: 4
+  frostSlamDamage: 22
+  frostSlamKnockback: {x: 5, y: 11}
+  frostSlamHitBoxOffset: {x: 0.5, y: 1}
+  frostSlamHitBoxSize: {x: 2.5, y: 2}
+  frostLandingHitStop: 0.18
+  frostLandingVfxClip: {fileID: 11400000, guid: 54930572f8aa3524d89cae38ba5839ee, type: 2}
+  frostLandingVfxOffset: {x: 2, y: 0.2}
+  frostLandingVfxScale: 1.5
   dashAttackClip: {fileID: 11400000, guid: acacde05859c492497b275b1df6792cf, type: 2}
   dashAttackWindow: 0.4
   dashAttackLunge: 12
