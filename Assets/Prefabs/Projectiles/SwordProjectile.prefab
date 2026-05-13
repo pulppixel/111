@@ -18,11 +18,11 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 85fe20bb33cb1c389a627fcc518f7253, type: 2}
     - target: {fileID: 1349827515640252993, guid: 3af129fd297784c1aaa2ca1a7064805a, type: 3}
       propertyPath: knockback.x
-      value: 5
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1349827515640252993, guid: 3af129fd297784c1aaa2ca1a7064805a, type: 3}
       propertyPath: knockback.y
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1349827515640252993, guid: 3af129fd297784c1aaa2ca1a7064805a, type: 3}
       propertyPath: explosionClip

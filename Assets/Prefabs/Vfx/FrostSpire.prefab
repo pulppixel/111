@@ -51,7 +51,7 @@ MonoBehaviour:
   speed: 12
   lifetime: 0.8
   damage: 15
-  knockback: {x: 4, y: 5}
+  knockback: {x: 8, y: 6}
   targetMask:
     serializedVersion: 2
     m_Bits: 128

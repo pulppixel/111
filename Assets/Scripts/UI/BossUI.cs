@@ -44,6 +44,7 @@ namespace Steam111
                 canvasGroup.blocksRaycasts = false;
                 canvasGroup.interactable = false;
             }
+
             if (phaseLabel != null) SetAlpha(phaseLabel, 0f);
             if (nameLabel != null) nameLabel.text = nameText;
             if (fillImage != null)
@@ -63,8 +64,9 @@ namespace Steam111
             if (!bound) TryBind();
 
             if (fillImage != null)
-                fillImage.fillAmount =
-                    Mathf.MoveTowards(fillImage.fillAmount, targetFill, fillLerpSpeed * Time.deltaTime);
+            {
+                fillImage.fillAmount = Mathf.MoveTowards(fillImage.fillAmount, targetFill, fillLerpSpeed * Time.deltaTime);
+            }
         }
 
         private void TryBind()
