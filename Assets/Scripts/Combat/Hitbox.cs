@@ -10,7 +10,7 @@ namespace Steam111
         private static readonly Collider2D[] buffer = new Collider2D[16];
 
         // alreadyHit 넘기면 같은 스윙 내 중복 히트 차단 (null이면 매 호출 독립)
-        // onHit 콜백은 적중한 collider 의 bounds.center 를 전달, VFX spawn 결에 사용
+        // onHit 콜백은 적중한 collider 의 bounds.center 를 전달 (VFX spawn에 사용)
         public static int Strike(Transform attacker, int facing, Vector2 localOffset, Vector2 size,
             int damage, Vector2 knockback, LayerMask hitMask, HashSet<IDamageable> alreadyHit = null,
             System.Action<Vector2> onHit = null)

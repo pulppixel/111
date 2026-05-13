@@ -38,18 +38,37 @@ namespace Steam111
         [SerializeField] private Vector2 knifeMuzzleOffset = new(0.6f, 1.0f);
         [SerializeField] private float skill1Cooldown = 4f;
 
+        [Header("Skill2: Frost Slam")]
+        // windup Cast 모션 (그 자리)
+        [SerializeField] private SpriteAnimationClip frostCastClip;
+        // hop/slam 동안 유지할 캐스트 자세 loop
+        [SerializeField] private SpriteAnimationClip frostCastLoopClip;
+        // 정점에서 잠시 hover
+        [SerializeField] private float frostHopSpeed = 6f;
+        [SerializeField] private float frostHopHoverDuration = 0.15f;
+        // 강하 속도 (음수 vy 강제)
+        [SerializeField] private float frostSlamSpeed = 22f;
+        // 슬램 시점에 캐릭터 위치 근처에 spawn 할 망치 VFX
+        [SerializeField] private SpriteAnimationClip frostSlamVfxClip;
+        [SerializeField] private Vector2 frostSlamVfxOffset = new(0.5f, 1.0f);
+        [SerializeField] private float frostSlamVfxScale = 1.2f;
+        // 착지 시 발치에서 spawn 되는 빙결 가시 라인
+        [SerializeField] private GameObject frostSpirePrefab;
+        [SerializeField] private Vector2 frostSpireMuzzleOffset = new(0.4f, 0.1f);
+        [SerializeField] private float skill2Cooldown = 6f;
+
         [Header("Dash Attack (post-dash window)")]
         // dash 종료 후 이 시간 안에 Attack 입력 시 일반 attack1 대신 dash attack 발동
         [SerializeField] private SpriteAnimationClip dashAttackClip;
         [SerializeField] private float dashAttackWindow = 0.4f;
-        // 진입 frames 동안 vx 유지, Attacking state 의 감속을 짧게 덮어 살짝 나아가는 결
+        // 진입 frames 동안 vx 유지
         [SerializeField] private float dashAttackLunge = 12f;
         [SerializeField] private float dashAttackLungeDuration = 0.1f;
 
         [Header("Juice")]
         [SerializeField] private CinemachineImpulseSource impulseSource;
         [SerializeField] private float hitStopDuration = 0.08f;
-        // slash/impact 공용 VFX prefab, 클립별 slashVfx/impactVfx 슬롯이 비어있으면 spawn skip
+        // slash/impact 공용 VFX prefab, 클립별 slashVfx/impactVfx 슬롯이 비어있으면 skip
         [SerializeField] private OneShotVfx vfxPrefab;
 
         // 한 스윙 동안 이미 맞은 대상 추적, 스윙 시작 시 Clear로 재사용
@@ -60,6 +79,7 @@ namespace Steam111
 
         // 스킬1 마지막 사용 시각, skill1Cooldown 비교용
         private float lastSkill1Time = -999f;
+        private float lastSkill2Time = -999f;
         // dashing 도중 Attack 입력 buffer, dash 종료 시 dash attack 으로 발동
         private bool dashAttackQueued;
 
@@ -75,7 +95,7 @@ namespace Steam111
 
             // Wall cling 중: attack3 으로 cling 끊고 공중 공격, fall 자연 전환 (FSM 가 WallClinging->Attacking 허용)
             // facing 은 -wallSide 로 강제 (입력은 보통 벽 쪽이라 FaceInput 쓰면 칼이 벽 쪽으로 휘둘러짐)
-            // 벽에서 살짝 밀어내는 X 임펄스로 수직 강하 방지, 다음 FixedUpdate 에서 gravity 복구되며 자연 아치
+            // 벽에서 살짝 밀어내는 X 임펄스로 수직 강하 방지, 다음 FixedUpdate 에서 gravity 복구
             if (controller.IsWallClinging)
             {
                 if (attack3Clip == null) return;
@@ -112,7 +132,7 @@ namespace Steam111
                 return;
             }
 
-            // dash 종료 직후 윈도우 안이면 attack1 대신 dash attack, 엘든링 결
+            // dash 종료 직후 윈도우 안이면 attack1 대신 dash attack
             if (dashAttackClip != null
                 && controller.CurrentAction == ActionState.None
                 && Time.time - controller.LastDashEndTime <= dashAttackWindow)
@@ -138,7 +158,7 @@ namespace Steam111
 
         private void Update()
         {
-            // 피격 시 dash attack buffer 즉시 cancel, 공격 진입의 risk 결 유지
+            // 피격 시 dash attack buffer 즉시 cancel
             if (controller.CurrentAction == ActionState.Hurt) dashAttackQueued = false;
 
             // dashing 중 buffer 된 입력, dash 종료 + None 진입 시 dash attack 발동
@@ -168,12 +188,19 @@ namespace Steam111
         private void OnSkill2(InputValue value)
         {
             if (!value.isPressed) return;
-            // 새 스킬 슬롯 (FrostKnight VFX 후보), 미구현
+            if (Time.time < lastSkill2Time + skill2Cooldown) return;
+            // 지면 라인 스킬이라 공중/벽 금지
+            if (controller.IsWallClinging) return;
+            if (!controller.Grounded) return;
+            if (controller.CurrentAction != ActionState.None) return;
+            if (frostCastClip == null || frostSpirePrefab == null) return;
+
+            StartCoroutine(FrostSlamRoutine());
         }
 
         private IEnumerator AttackRoutine(SpriteAnimationClip clip, bool isChainStep, int facingOverride = 0)
         {
-            // 첫 swing 만 state 진입과 facing 잠금, 체인 step 은 Attacking 유지하며 이어감
+            // 첫 swing 만 state 진입과 facing 잠금
             // facingOverride != 0 이면 입력 무시하고 강제 (attack3 같이 컨텍스트가 facing 결정해야 할 때)
             if (!isChainStep)
             {
@@ -195,10 +222,13 @@ namespace Steam111
                 if (frame != prevFrame && clip.IsHitFrame(frame))
                 {
                     int facing = controller.Facing;
-                    Vector2 slashPos = (Vector2)transform.position + new Vector2((clip.hitBoxOffset.x + clip.slashOffset.x) * facing, clip.hitBoxOffset.y + clip.slashOffset.y);
+                    Vector2 slashPos = (Vector2)transform.position + new Vector2(
+                        (clip.hitBoxOffset.x + clip.slashOffset.x) * facing, clip.hitBoxOffset.y + clip.slashOffset.y);
                     SpawnVfx(clip.slashVfx, slashPos, clip.vfxScale);
-                    int hits = Hitbox.Strike(transform, facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage, clip.knockback, enemyMask, swingHits,
-                        onHit: pos => SpawnVfx(clip.impactVfx, pos + new Vector2(clip.impactOffset.x * facing, clip.impactOffset.y), clip.vfxScale));
+                    int hits = Hitbox.Strike(transform, facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage,
+                        clip.knockback, enemyMask, swingHits,
+                        onHit: pos => SpawnVfx(clip.impactVfx,
+                            pos + new Vector2(clip.impactOffset.x * facing, clip.impactOffset.y), clip.vfxScale));
                     if (hits > 0)
                     {
                         HitStop.Freeze(hitStopDuration);
@@ -260,16 +290,22 @@ namespace Steam111
                     if (frame != prevFrame && diveLoopClip.IsHitFrame(frame))
                     {
                         int facing = controller.Facing;
-                        Vector2 slashPos = (Vector2)transform.position + new Vector2((diveLoopClip.hitBoxOffset.x + diveLoopClip.slashOffset.x) * facing, diveLoopClip.hitBoxOffset.y + diveLoopClip.slashOffset.y);
+                        Vector2 slashPos = (Vector2)transform.position + new Vector2(
+                            (diveLoopClip.hitBoxOffset.x + diveLoopClip.slashOffset.x) * facing,
+                            diveLoopClip.hitBoxOffset.y + diveLoopClip.slashOffset.y);
                         SpawnVfx(diveLoopClip.slashVfx, slashPos, diveLoopClip.vfxScale);
-                        int hits = Hitbox.Strike(transform, facing, diveLoopClip.hitBoxOffset, diveLoopClip.hitBoxSize, diveLoopClip.damage, diveLoopClip.knockback, enemyMask, swingHits,
-                            onHit: pos => SpawnVfx(diveLoopClip.impactVfx, pos + new Vector2(diveLoopClip.impactOffset.x * facing, diveLoopClip.impactOffset.y), diveLoopClip.vfxScale));
+                        int hits = Hitbox.Strike(transform, facing, diveLoopClip.hitBoxOffset, diveLoopClip.hitBoxSize,
+                            diveLoopClip.damage, diveLoopClip.knockback, enemyMask, swingHits,
+                            onHit: pos => SpawnVfx(diveLoopClip.impactVfx,
+                                pos + new Vector2(diveLoopClip.impactOffset.x * facing, diveLoopClip.impactOffset.y),
+                                diveLoopClip.vfxScale));
                         if (hits > 0)
                         {
                             HitStop.Freeze(hitStopDuration);
                             if (impulseSource != null) impulseSource.GenerateImpulse();
                         }
                     }
+
                     prevFrame = frame;
                     yield return new WaitForFixedUpdate();
                 }
@@ -288,15 +324,21 @@ namespace Steam111
                         if (frame != prevFrame && diveEndClip.IsHitFrame(frame))
                         {
                             int facing = controller.Facing;
-                            Vector2 slashPos = (Vector2)transform.position + new Vector2((diveEndClip.hitBoxOffset.x + diveEndClip.slashOffset.x) * facing, diveEndClip.hitBoxOffset.y + diveEndClip.slashOffset.y);
+                            Vector2 slashPos = (Vector2)transform.position + new Vector2(
+                                (diveEndClip.hitBoxOffset.x + diveEndClip.slashOffset.x) * facing,
+                                diveEndClip.hitBoxOffset.y + diveEndClip.slashOffset.y);
                             SpawnVfx(diveEndClip.slashVfx, slashPos, diveEndClip.vfxScale);
-                            int hits = Hitbox.Strike(transform, facing, diveEndClip.hitBoxOffset, diveEndClip.hitBoxSize, diveEndClip.damage, diveEndClip.knockback, enemyMask, swingHits,
-                                onHit: pos => SpawnVfx(diveEndClip.impactVfx, pos + new Vector2(diveEndClip.impactOffset.x * facing, diveEndClip.impactOffset.y), diveEndClip.vfxScale));
+                            int hits = Hitbox.Strike(transform, facing, diveEndClip.hitBoxOffset,
+                                diveEndClip.hitBoxSize, diveEndClip.damage, diveEndClip.knockback, enemyMask, swingHits,
+                                onHit: pos => SpawnVfx(diveEndClip.impactVfx,
+                                    pos + new Vector2(diveEndClip.impactOffset.x * facing, diveEndClip.impactOffset.y),
+                                    diveEndClip.vfxScale));
                             if (hits > 0)
                             {
                                 HitStop.Freeze(hitStopDuration);
                             }
                         }
+
                         prevFrame = frame;
                         yield return null;
                     }
@@ -311,6 +353,7 @@ namespace Steam111
             {
                 controller.TrySetAction(ActionState.None);
             }
+
             chainQueued = false;
         }
 
@@ -330,8 +373,7 @@ namespace Steam111
             }
 
             // Phase 2 active, facing 방향 머즐에서 투사체 1발 발사
-            Vector3 spawnPos = transform.position +
-                               new Vector3(knifeMuzzleOffset.x * controller.Facing, knifeMuzzleOffset.y, 0f);
+            Vector3 spawnPos = transform.position + new Vector3(knifeMuzzleOffset.x * controller.Facing, knifeMuzzleOffset.y, 0f);
             GameObject go = Instantiate(knifeProjectilePrefab, spawnPos, Quaternion.identity);
             if (go.TryGetComponent<Projectile>(out var proj))
             {
@@ -355,11 +397,66 @@ namespace Steam111
             }
         }
 
-        // vfxClip 또는 prefab null 이면 spawn skip, facing 으로 좌우 flipX, scale 은 호출자가 결정 (보통 parent attack clip 의 vfxScale)
-        private void SpawnVfx(SpriteAnimationClip vfxClip, Vector2 worldPos, float scale)
+        private IEnumerator FrostSlamRoutine()
+        {
+            if (!controller.TrySetAction(ActionState.Attacking)) yield break;
+            controller.FaceInput();
+            chainQueued = false;
+            lastSkill2Time = Time.time;
+
+            // Phase 1 windup, Cast 1회 그 자리
+            anim.Play(frostCastClip, restart: true);
+            while (!anim.IsFinished)
+            {
+                if (controller.CurrentAction != ActionState.Attacking) yield break;
+                yield return null;
+            }
+
+            // Phase 2 hop, vy 양수 1회 + 정점에서 hover, 자세는 Cast-Loop
+            if (frostCastLoopClip != null) anim.Play(frostCastLoopClip, restart: true);
+            controller.SetVelocity(new Vector2(0f, frostHopSpeed));
+            float hoverEnd = Time.time + frostHopHoverDuration;
+            while (Time.time < hoverEnd)
+            {
+                if (controller.CurrentAction != ActionState.Attacking) yield break;
+                yield return null;
+            }
+
+            // Phase 3 slam, 망치 VFX 를 캐릭터 child 로 attach 해 강하 따라 같이 떨어지게
+            int facing = controller.Facing;
+            Vector2 vfxPos = (Vector2)transform.position + new Vector2(frostSlamVfxOffset.x * facing, frostSlamVfxOffset.y);
+            SpawnVfx(frostSlamVfxClip, vfxPos, frostSlamVfxScale, transform);
+
+            while (!controller.Grounded)
+            {
+                if (controller.CurrentAction != ActionState.Attacking) yield break;
+                controller.SetVelocity(new Vector2(0f, -frostSlamSpeed));
+                yield return new WaitForFixedUpdate();
+            }
+
+            // Phase 4 landing, FrostSpire 발사 + 카메라 임펄스 + hit-stop
+            Vector3 spireSpawnPos = transform.position + new Vector3(frostSpireMuzzleOffset.x * facing, frostSpireMuzzleOffset.y, 0f);
+            GameObject go = Instantiate(frostSpirePrefab, spireSpawnPos, Quaternion.identity);
+            if (go.TryGetComponent<FrostSpire>(out var spire))
+            {
+                spire.Launch(facing);
+            }
+
+            if (impulseSource != null) impulseSource.GenerateImpulse();
+            HitStop.Freeze(hitStopDuration);
+
+            if (controller.CurrentAction == ActionState.Attacking)
+            {
+                controller.TrySetAction(ActionState.None);
+            }
+        }
+
+        // vfxClip 또는 prefab null 이면 spawn skip, facing 으로 좌우 flipX, scale 은 호출자가 결정
+        // parent 넘기면 child 로 attach 되어 같이 이동 (슬램 망치처럼 캐릭터 따라 떨어진다)
+        private void SpawnVfx(SpriteAnimationClip vfxClip, Vector2 worldPos, float scale, Transform parent = null)
         {
             if (vfxClip == null || vfxPrefab == null) return;
-            OneShotVfx vfx = Instantiate(vfxPrefab, worldPos, Quaternion.identity);
+            OneShotVfx vfx = Instantiate(vfxPrefab, worldPos, Quaternion.identity, parent);
             vfx.Play(vfxClip, flipX: controller.Facing == -1, scale: scale);
         }
 
@@ -371,7 +468,8 @@ namespace Steam111
                 controller.SetVelocity(new Vector2(controller.Facing * dashAttackLunge, controller.Velocity.y));
                 yield return new WaitForFixedUpdate();
             }
-            // lunge 잔여 vx 정리, 가장자리 끝 도달해 다음 공격이 공중 분기로 새는 결 방지
+
+            // lunge 잔여 vx 정리
             if (controller.CurrentAction == ActionState.Attacking)
             {
                 controller.SetVelocity(new Vector2(controller.Velocity.x * 0.3f, controller.Velocity.y));
@@ -383,7 +481,8 @@ namespace Steam111
         {
             if (attack1Clip == null) return;
             int facing = controller != null && Application.isPlaying ? controller.Facing : 1;
-            Vector2 center = (Vector2)transform.position + new Vector2(attack1Clip.hitBoxOffset.x * facing, attack1Clip.hitBoxOffset.y);
+            Vector2 center = (Vector2)transform.position +
+                             new Vector2(attack1Clip.hitBoxOffset.x * facing, attack1Clip.hitBoxOffset.y);
             Gizmos.color = new Color(1f, 0.3f, 0.3f, 0.7f);
             Gizmos.DrawWireCube(center, attack1Clip.hitBoxSize);
         }

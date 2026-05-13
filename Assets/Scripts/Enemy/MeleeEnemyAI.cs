@@ -242,7 +242,7 @@ namespace Steam111
             float ax = Mathf.Abs(dx);
             float dy = Mathf.Abs(target.position.y - transform.position.y);
 
-            // 너무 멀거나 다른 층이면 wander 결로 복귀, 점프 못 하는 적이 머리 위 player 따라가며 떨림 방지
+            // 너무 멀거나 다른 층이면 wander로 복귀, 점프 못 하는 적이 머리 위 player 따라가며 떨림 방지
             if (ax > aggroRange * deAggroMultiplier || dy > verticalAttackTolerance)
             {
                 target = null;

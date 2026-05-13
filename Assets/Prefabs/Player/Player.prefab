@@ -178,6 +178,17 @@ MonoBehaviour:
   knifeProjectilePrefab: {fileID: 4524126804616676059, guid: 2a748b02c4864414688f5ba50ac7e6d7, type: 3}
   knifeMuzzleOffset: {x: 0.6, y: 0.5}
   skill1Cooldown: 2.5
+  frostCastClip: {fileID: 11400000, guid: bd1a4327e30a8617cafe1c6ac91a82f3, type: 2}
+  frostCastLoopClip: {fileID: 11400000, guid: 9d83b251a18769e5799ce0b937ce8201, type: 2}
+  frostHopSpeed: 6
+  frostHopHoverDuration: 0.15
+  frostSlamSpeed: 22
+  frostSlamVfxClip: {fileID: 11400000, guid: a2bb6081ec3421f34bd19fe8198e32a2, type: 2}
+  frostSlamVfxOffset: {x: 0.5, y: 1}
+  frostSlamVfxScale: 1.2
+  frostSpirePrefab: {fileID: 3033089106535041878, guid: 9913502121f1bc543acb02027fba4d62, type: 3}
+  frostSpireMuzzleOffset: {x: 0.4, y: 0.1}
+  skill2Cooldown: 6
   dashAttackClip: {fileID: 11400000, guid: acacde05859c492497b275b1df6792cf, type: 2}
   dashAttackWindow: 0.4
   dashAttackLunge: 12

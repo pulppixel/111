@@ -52,13 +52,13 @@ namespace Steam111
         [SerializeField] private Vector2 attackHitboxSize = new(1.2f, 1f);
         [SerializeField] private LayerMask playerHitMask;
         [SerializeField] private float telegraphScale = 1.1f;
-        // Active 진입 시 플레이어 방향 짧은 다이브, 카이팅 결의 펀치
+        // Active 진입 시 플레이어 방향 짧은 다이브
         [SerializeField] private float lungeSpeed = 6f;
 
         [Header("Reposition (kiting)")]
         // 공격 후 플레이어 반대편으로 빠지는 거리
         [SerializeField] private float retreatDistance = 4f;
-        // chaseSpeed보다 빨라야 한 대 치고 휙 빠지는 결이 나옴
+        // chaseSpeed보다 빨라야 한 대 치고 휙 빠지는 게 낫다
         [SerializeField] private float retreatSpeed = 5.5f;
         // 도달 못 해도 시간 지나면 Chase 복귀, 장애물 락 방지
         [SerializeField] private float repositionMaxDuration = 1.2f;
@@ -355,7 +355,7 @@ namespace Steam111
             if (target != null)
             {
                 retreatSide = target.position.x >= transform.position.x ? -1 : 1;
-                // 빠지면서도 플레이어 응시 유지, 카이팅 결
+                // 빠지면서도 플레이어 응시 유지, 롤 원딜 카이팅
                 Face(target.position.x >= transform.position.x ? 1 : -1);
             }
             else

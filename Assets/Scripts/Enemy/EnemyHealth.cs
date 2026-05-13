@@ -142,7 +142,6 @@ namespace Steam111
         private IEnumerator SpawnIntroRoutine()
         {
             IsSpawning = true;
-            // AI.Awake 가 baseScale cached 한 후 (모든 Awake 종료 후) Start 에서 진입, 여기서 0 박아야 AI baseScale 보존
             transform.localScale = new Vector3(0f, 0f, originalScale.z);
             bool prevSimulated = rb.simulated;
             rb.simulated = false;

@@ -34,7 +34,7 @@ namespace Steam111
         [SerializeField] private float chaseSpeed = 2.5f;
 
         [Header("Shoot")]
-        // 같은 층 인정 수직 허용치, 초과 시 detect/chase 풀어 wander 결로 복귀
+        // 같은 층 인정 수직 허용치, 초과 시 detect/chase 풀어 wander로 복귀
         [SerializeField] private float verticalAttackTolerance = 0.8f;
         [SerializeField] private float telegraphDuration = 0.5f;
         [SerializeField] private float activeDuration = 0.2f;
@@ -218,7 +218,7 @@ namespace Steam111
             float ax = Mathf.Abs(dx);
             float dy = Mathf.Abs(target.position.y - transform.position.y);
 
-            // 너무 멀거나 다른 층이면 wander 결로 복귀, 다른 층 player 수평 사격 빗나감 방지
+            // 너무 멀거나 다른 층이면 wander로 복귀, 다른 층 player 수평 사격 빗나감 방지
             if (ax > aggroRange * deAggroMultiplier || dy > verticalAttackTolerance)
             {
                 target = null;
