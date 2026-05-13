@@ -121,7 +121,7 @@ namespace Steam111
             EnterIdle();
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             switch (state)
             {
@@ -176,12 +176,13 @@ namespace Steam111
             return Mathf.Sin(Time.time * hoverFrequency + hoverPhase) * hoverAmplitude;
         }
 
-        // linearVelocity 모델, dest 근처에서 자연 감속, MovePosition 의 Update-FixedUpdate 지연 회피
+        // linearVelocity 모델, dest 근처에서 자연 감속
         private void MoveTowardsDest(Vector2 dest, float horizontalSpeed, float verticalSpeed)
         {
+            float dt = Time.fixedDeltaTime;
             Vector2 pos = rb.position;
-            float vx = Mathf.Clamp((dest.x - pos.x) / Time.deltaTime, -horizontalSpeed, horizontalSpeed);
-            float vy = Mathf.Clamp((dest.y - pos.y) / Time.deltaTime, -verticalSpeed, verticalSpeed);
+            float vx = Mathf.Clamp((dest.x - pos.x) / dt, -horizontalSpeed, horizontalSpeed);
+            float vy = Mathf.Clamp((dest.y - pos.y) / dt, -verticalSpeed, verticalSpeed);
             rb.linearVelocity = new Vector2(vx, vy);
         }
 

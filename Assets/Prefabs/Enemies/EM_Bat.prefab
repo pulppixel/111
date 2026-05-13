@@ -66,6 +66,7 @@ MonoBehaviour:
   spawnPhase2Duration: 0.08
   spawnOvershoot: 1.1
   disableDuringSpawn: []
+  rescueBelowY: -20
   useFallSequence: 1
   flyToFallClip: {fileID: 11400000, guid: b8de040581779080abb262c78c99a01f, type: 2}
   fallClip: {fileID: 11400000, guid: 7c380429035609a51ab419ee1da3b5a5, type: 2}
@@ -103,7 +104,7 @@ MonoBehaviour:
   wanderMaxHold: 2.4
   wanderRange: 2.5
   chaseSpeed: 4.5
-  verticalChaseSpeed: 4
+  verticalChaseSpeed: 3.5
   preferredDistance: 0.8
   telegraphDuration: 0.35
   activeDuration: 0.18
