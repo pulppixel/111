@@ -201,7 +201,7 @@ MonoBehaviour:
   frostLandingHitStop: 0.18
   frostLandingVfxClip: {fileID: 11400000, guid: 54930572f8aa3524d89cae38ba5839ee, type: 2}
   frostLandingVfxOffset: {x: 2, y: 0.2}
-  frostLandingVfxScale: 1.5
+  frostLandingVfxScale: 1.2
   dashAttackClip: {fileID: 11400000, guid: acacde05859c492497b275b1df6792cf, type: 2}
   dashAttackWindow: 0.4
   dashAttackLunge: 12
