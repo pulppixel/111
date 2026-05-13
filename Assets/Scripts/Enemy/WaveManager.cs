@@ -49,6 +49,12 @@ namespace Steam111
         [SerializeField] private float waveIntroDuration = 2.5f;
         [SerializeField] private float intermissionDelay = 2f;
 
+        [Header("Spawn Distance")]
+        // 플레이어와 이 거리 이하인 spawn point 는 후보 제외, 머리 위 스폰 방지
+        [SerializeField] private float minDistanceFromPlayer = 4f;
+        // 이 거리 초과면 후보 제외, 화면 밖 너무 먼 곳 스폰 방지
+        [SerializeField] private float maxDistanceFromPlayer = 20f;
+
         // (waveIndex, label, hideEnemyCount) - 스폰 시작 직전 호출
         public event Action<int, string, bool> OnWaveStart;
         public event Action<int> OnWaveCleared;
@@ -57,6 +63,9 @@ namespace Steam111
         public event Action<int, int, int> OnAliveCountChanged;
 
         private readonly List<EnemyHealth> alive = new();
+        // 거리 필터 후보 임시 저장, 매 spawn 마다 Clear 후 재사용 (GC 회피)
+        private readonly List<Transform> candidateBuffer = new();
+        private PlayerController cachedPlayer;
         private int currentWaveIndex = -1;
         private int spawnedThisWave;
         // private bool spawningDone;
@@ -174,7 +183,7 @@ namespace Steam111
             };
             if (pool == null || pool.Length == 0) return;
 
-            Transform pt = pool[UnityEngine.Random.Range(0, pool.Length)];
+            Transform pt = PickSpawnPoint(pool);
             GameObject go = Instantiate(entry.enemyPrefab, pt.position, Quaternion.identity);
             if (go.TryGetComponent<EnemyHealth>(out var s))
             {
@@ -185,6 +194,39 @@ namespace Steam111
                 captured.OnDied += () => HandleEnemyDied(captured);
                 OnAliveCountChanged?.Invoke(alive.Count, spawnedThisWave, waves[currentWaveIndex].spawns.Count);
             }
+        }
+
+        // min ~ max 거리 안 후보에서 랜덤, 모두 탈락 시 플레이어로부터 가장 먼 점 fallback
+        private Transform PickSpawnPoint(Transform[] pool)
+        {
+            if (cachedPlayer == null) cachedPlayer = FindAnyObjectByType<PlayerController>();
+            if (cachedPlayer == null) return pool[UnityEngine.Random.Range(0, pool.Length)];
+
+            Vector2 pp = cachedPlayer.transform.position;
+            candidateBuffer.Clear();
+            for (int i = 0; i < pool.Length; i++)
+            {
+                if (pool[i] == null) continue;
+                float d = Vector2.Distance(pool[i].position, pp);
+                if (d >= minDistanceFromPlayer && d <= maxDistanceFromPlayer) candidateBuffer.Add(pool[i]);
+            }
+
+            if (candidateBuffer.Count > 0) return candidateBuffer[UnityEngine.Random.Range(0, candidateBuffer.Count)];
+
+            Transform farthest = pool[0];
+            float maxD = -1f;
+            for (int i = 0; i < pool.Length; i++)
+            {
+                if (pool[i] == null) continue;
+                float d = Vector2.Distance(pool[i].position, pp);
+                if (d > maxD)
+                {
+                    maxD = d;
+                    farthest = pool[i];
+                }
+            }
+
+            return farthest;
         }
 
         private void HandleEnemyDied(EnemyHealth enemy)

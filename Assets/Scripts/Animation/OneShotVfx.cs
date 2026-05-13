@@ -36,7 +36,20 @@ namespace Steam111
         private IEnumerator WaitAndDie()
         {
             yield return null;
-            while (!anim.IsFinished) yield return null;
+
+            SpriteAnimationClip playing = anim.CurrentClip;
+            if (playing != null && playing.loop)
+            {
+                float duration = playing.frames is { Length: > 0 }
+                    ? playing.frames.Length / playing.fps
+                    : 1f;
+                yield return new WaitForSeconds(duration);
+            }
+            else
+            {
+                while (!anim.IsFinished) yield return null;
+            }
+
             Destroy(gameObject);
         }
     }

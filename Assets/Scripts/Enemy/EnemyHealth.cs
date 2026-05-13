@@ -94,14 +94,14 @@ namespace Steam111
             hp = maxHp;
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             if (hp <= 0) return;
             if (transform.position.y < rescueBelowY)
             {
                 // out-of-bounds, spawn 위치로 되돌림, alive 카운트 유지
                 transform.position = spawnPosition;
-                if (rb != null) rb.linearVelocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
             }
         }
 

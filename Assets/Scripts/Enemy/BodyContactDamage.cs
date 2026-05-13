@@ -22,8 +22,7 @@ namespace Steam111
         private void OnTriggerStay2D(Collider2D other)
         {
             if (Time.time < lastHitTime + cooldown) return;
-            if (other.attachedRigidbody == null) return;
-            if (!other.attachedRigidbody.TryGetComponent<IDamageable>(out var d)) return;
+            if (!TryFindDamageable(other, out var d)) return;
 
             int sign = other.transform.position.x >= transform.position.x ? 1 : -1;
             Vector2 kb = new Vector2(knockback.x * sign, knockback.y);
@@ -31,6 +30,13 @@ namespace Steam111
             {
                 lastHitTime = Time.time;
             }
+        }
+
+        private static bool TryFindDamageable(Collider2D c, out IDamageable d)
+        {
+            if (c.TryGetComponent(out d)) return true;
+            var rb = c.attachedRigidbody;
+            return rb != null && rb.TryGetComponent(out d);
         }
     }
 }

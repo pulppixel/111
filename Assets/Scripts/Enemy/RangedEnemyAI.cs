@@ -9,7 +9,7 @@ namespace Steam111
     [RequireComponent(typeof(SpriteRenderer))]
     public class RangedEnemyAI : MonoBehaviour
     {
-        public enum State { Idle, Wander, Chase, Telegraph, Active, Recover, Stunned, Dead }
+        private enum State { Idle, Wander, Chase, Telegraph, Active, Recover, Stunned, Dead }
 
         [Header("Detection")]
         [SerializeField] private float aggroRange = 8f;

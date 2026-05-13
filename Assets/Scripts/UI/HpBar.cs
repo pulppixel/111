@@ -18,7 +18,9 @@ namespace Steam111
 
         private void OnEnable()
         {
-            if (target != null) target.OnHpChanged += HandleHpChanged;
+            if (target == null) return;
+            target.OnHpChanged += HandleHpChanged;
+            HandleHpChanged(target.CurrentHp, target.MaxHp);
         }
 
         private void OnDisable()
