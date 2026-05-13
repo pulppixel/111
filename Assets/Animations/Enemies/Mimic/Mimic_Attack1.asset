@@ -13,19 +13,31 @@ MonoBehaviour:
   m_Name: Mimic_Attack1
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: -1595892012, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: -606981344, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: -767618019, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: 216650771, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: 382310444, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: 1035385256, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: -665061823, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: -45683483, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: -2050302336, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: 1057320703, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: 252102269, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: -1120579167, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: 969860173, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-    - {fileID: 1343584137, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
-  fps: 14
+  - {fileID: -1595892012, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: -606981344, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: -767618019, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 216650771, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 382310444, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 1035385256, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: -665061823, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: -45683483, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: -2050302336, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 1057320703, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 252102269, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: -1120579167, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 969860173, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 1343584137, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 1343584137, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
+  - {fileID: 1343584137, guid: e643d35b9a57182ce83991a6f8ba8a6b, type: 3}
   loop: 0
+  fps: 16
+  damage: 10
+  hitFrames: 0d000000
+  hitBoxOffset: {x: 1, y: 0.5}
+  hitBoxSize: {x: 1, y: 1}
+  knockback: {x: 6, y: 0}
+  slashVfx: {fileID: 0}
+  impactVfx: {fileID: 0}
+  vfxScale: 1
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

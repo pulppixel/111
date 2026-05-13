@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -21,6 +22,10 @@ namespace Steam111
         [Header("Death")]
         [SerializeField] private float deathReloadDelay = 1.0f;
         [SerializeField] private SpriteAnimationClip deathClip;
+
+        [Header("Juice")]
+        // 피격 시 카메라 셰이크, 강도는 impulse 컴포넌트 쪽에서 설정
+        [SerializeField] private CinemachineImpulseSource impulseSource;
 
         private int currentHp;
         private bool dying;
@@ -60,6 +65,8 @@ namespace Steam111
             v.x = knockback.x;
             if (knockback.y != 0f) v.y = knockback.y;
             rb.linearVelocity = v;
+
+            if (impulseSource != null) impulseSource.GenerateImpulse();
 
             if (currentHp <= 0) StartCoroutine(DieRoutine());
             else StartCoroutine(HurtRoutine());

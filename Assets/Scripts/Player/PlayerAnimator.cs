@@ -60,12 +60,11 @@ namespace Steam111
             // dashRecovery 클립 비주얼 유지, state 는 None 이지만 locomotion 으로 덮지 않음
             if (controller.IsInDashRecovery) return;
 
-            // 적과 부대껴 생기는 미세 Y 변동은 무시, 일정 속도 이상일 때만 jump/fall 전이
+            // 공중이면 vy 부호로 jump / fall, 정점 vy = 0 도 fall 로 잡아 idle 폴스루 차단
             if (!controller.Grounded)
             {
-                if (controller.Velocity.y > 0.5f) { anim.Play(jump); return; }
-                if (controller.Velocity.y < -0.5f) { anim.Play(fall); return; }
-                // 그 외엔 ground 분기로 폴스루, idle/run 유지
+                anim.Play(controller.Velocity.y > 0f ? jump : fall);
+                return;
             }
 
             // 지상: 입력 없으면 idle, 있으면 walk/run 분기 (walk 미지정 시 run으로 폴백)

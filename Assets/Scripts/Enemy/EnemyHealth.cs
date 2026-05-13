@@ -17,6 +17,10 @@ namespace Steam111
         [SerializeField] private Color flashColor = new(0.5f, 0f, 0f, 1f);
         [SerializeField] private float flashDuration = 0.05f;
 
+        [Header("Knockback")]
+        // 1 에 가까울수록 knockback 무시, 보스는 0.85~0.95 권장 (평타로 거의 안 밀림)
+        [Range(0f, 1f)] [SerializeField] private float knockbackResistance = 0f;
+
         [Header("Spawn Intro (optional)")]
         [SerializeField] private bool useSpawnIntro = false;
         [SerializeField] private float spawnPhase1Duration = 0.15f;
@@ -41,6 +45,15 @@ namespace Steam111
         public event Action OnDied;
         public bool IsDead => hp <= 0;
         public bool IsSpawning { get; private set; }
+        // 보스 페이즈 임계 판정 등에 사용
+        public float HpRatio => maxHp > 0 ? (float)hp / maxHp : 0f;
+
+        // 페이즈 전환 후 tint 적용용, flash 복원 색까지 같이 갱신
+        public void SetBaseColor(Color color)
+        {
+            baseColor = color;
+            sr.color = color;
+        }
 
         private int hp;
         private SpriteAnimator anim;
@@ -81,8 +94,9 @@ namespace Steam111
 
             // y=0이면 기존 수직 속도 유지 (공중 적이 바닥으로 빨려들지 않게)
             Vector2 v = rb.linearVelocity;
-            v.x = knockback.x;
-            if (knockback.y != 0f) v.y = knockback.y;
+            float kbScale = 1f - knockbackResistance;
+            v.x = knockback.x * kbScale;
+            if (knockback.y != 0f) v.y = knockback.y * kbScale;
             rb.linearVelocity = v;
 
             if (flashRoutine != null) StopCoroutine(flashRoutine);

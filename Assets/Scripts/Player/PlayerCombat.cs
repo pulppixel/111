@@ -18,6 +18,8 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip attack2Clip;
         [SerializeField] private SpriteAnimationClip attack3Clip;
         [SerializeField] private LayerMask enemyMask;
+        // chain 종료 후 다음 attack 입력까지 cooldown, chain (1->2) 사이는 영향 없음
+        [SerializeField] private float attackCooldown = 0.25f;
 
         [Header("Air Attack")]
         [SerializeField] private SpriteAnimationClip airAttackForwardClip;
@@ -97,6 +99,8 @@ namespace Steam111
         private float lastSkill2Time = -999f;
         // dashing 도중 Attack 입력 buffer, dash 종료 시 dash attack 으로 발동
         private bool dashAttackQueued;
+        // attackCooldown 종료 시각, 그 전 OnAttack 입력은 무시 (스킬은 별도 cooldown 사용)
+        private float nextAttackAllowedTime;
 
         private void Awake()
         {
@@ -107,6 +111,7 @@ namespace Steam111
         private void OnAttack(InputValue value)
         {
             if (!value.isPressed) return;
+            if (Time.time < nextAttackAllowedTime) return;
 
             // Wall cling 중: attack3 으로 cling 끊고 공중 공격, fall 자연 전환 (FSM 가 WallClinging->Attacking 허용)
             // facing 은 -wallSide 로 강제 (입력은 보통 벽 쪽이라 FaceInput 쓰면 칼이 벽 쪽으로 휘둘러짐)
@@ -270,6 +275,7 @@ namespace Steam111
             }
 
             chainQueued = false;
+            nextAttackAllowedTime = Time.time + attackCooldown;
         }
 
         private IEnumerator DiveAttackRoutine()
