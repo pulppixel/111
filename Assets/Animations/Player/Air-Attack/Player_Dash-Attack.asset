@@ -27,5 +27,5 @@ MonoBehaviour:
   slashVfx: {fileID: 11400000, guid: 89adbfb5fed9726eea9a880502c9ce12, type: 2}
   impactVfx: {fileID: 11400000, guid: a9717773fbb6dd18691bb6fedea89c1f, type: 2}
   vfxScale: 0.7
-  slashOffset: {x: 0.75, y: 0}
+  slashOffset: {x: 0.8, y: 0}
   impactOffset: {x: 0, y: 0}

@@ -75,6 +75,7 @@ namespace Steam111
                     yield return null;
                 }
 
+                ImpactPunch.Punch();
                 OnWaveCleared?.Invoke(i);
                 if (i < waves.Count - 1) yield return new WaitForSeconds(intermissionDelay);
             }

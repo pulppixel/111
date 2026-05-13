@@ -12,8 +12,10 @@ GameObject:
   - component: {fileID: 2415019800838468684}
   - component: {fileID: 1655116284570224883}
   - component: {fileID: 7243127759656544794}
-  - component: {fileID: 1048614736242589433}
   - component: {fileID: 4156371135186178323}
+  - component: {fileID: 3012327012686414399}
+  - component: {fileID: 1048614736242589433}
+  - component: {fileID: 8016607977290131573}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -94,7 +96,7 @@ MonoBehaviour:
   CameraDistance: 8
   DeadZoneDepth: 0
   Composition:
-    ScreenPosition: {x: 0, y: 0.2}
+    ScreenPosition: {x: 0, y: 0.15}
     DeadZone:
       Enabled: 1
       Size: {x: 0.12, y: 0}
@@ -125,25 +127,6 @@ MonoBehaviour:
   Offset: {x: 0, y: 0, z: 0}
   ApplyAfter: 1
   PreserveComposition: 0
---- !u!114 &1048614736242589433
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5312795167804218735}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bfe32f474372baf1b2adbc296201d05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Steam111.CameraLook
-  player: {fileID: 0}
-  cameraOffset: {fileID: 7243127759656544794}
-  holdDelay: 0.8
-  lookUpOffset: 2
-  lookDownOffset: 1.5
-  smoothTime: 0.2
-  groundedOnly: 1
 --- !u!114 &4156371135186178323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,3 +151,58 @@ MonoBehaviour:
     FrequencyGain: 1
     Duration: 1
     m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!114 &3012327012686414399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5312795167804218735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
+  BoundingShape2D: {fileID: 0}
+  Damping: 0.5
+  SlowingDistance: 5
+  OversizeWindow:
+    Enabled: 0
+    MaxWindowSize: 0
+    Padding: 0
+  m_LegacyMaxWindowSize: -2
+--- !u!114 &1048614736242589433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5312795167804218735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bfe32f474372baf1b2adbc296201d05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.CameraLook
+  player: {fileID: 0}
+  cameraOffset: {fileID: 7243127759656544794}
+  holdDelay: 0.8
+  lookUpOffset: 2
+  lookDownOffset: 1.5
+  smoothTime: 0.2
+  groundedOnly: 1
+--- !u!114 &8016607977290131573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5312795167804218735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c735dca8c2c3d3ecb8f0f92ca90e00a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.ImpactPunch
+  slowMoScale: 0.15
+  fadeInDuration: 0.2
+  holdDuration: 0.5
+  fadeOutDuration: 0.55

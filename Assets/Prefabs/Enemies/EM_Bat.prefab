@@ -96,12 +96,12 @@ MonoBehaviour:
   hoverFrequency: 2.5
   idleMinHold: 0.5
   idleMaxHold: 1.5
-  wanderSpeed: 1.5
+  wanderSpeed: 3.5
   wanderMinHold: 1
   wanderMaxHold: 2
   wanderRange: 2
-  chaseSpeed: 3.5
-  verticalChaseSpeed: 1.5
+  chaseSpeed: 4.5
+  verticalChaseSpeed: 2.5
   preferredDistance: 0.9
   telegraphDuration: 0.35
   activeDuration: 0.18

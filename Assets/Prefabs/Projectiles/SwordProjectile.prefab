@@ -29,6 +29,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: c422345b1ad344a83a06fb44f4c507bd, type: 2}
     - target: {fileID: 1349827515640252993, guid: 3af129fd297784c1aaa2ca1a7064805a, type: 3}
+      propertyPath: impulseSource
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1349827515640252993, guid: 3af129fd297784c1aaa2ca1a7064805a, type: 3}
       propertyPath: targetMask.m_Bits
       value: 128
       objectReference: {fileID: 0}
@@ -84,7 +88,8 @@ PrefabInstance:
       propertyPath: m_Radius
       value: 0.4
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5524808687938552259, guid: 3af129fd297784c1aaa2ca1a7064805a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

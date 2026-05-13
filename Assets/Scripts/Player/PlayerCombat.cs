@@ -465,10 +465,9 @@ namespace Steam111
                 spire.Launch(facing);
             }
 
-            // 망치 single Strike + 첫 camera impulse
+            // 망치 single Strike, 셰이크는 사용 안 함
             Hitbox.Strike(transform, facing, frostSlamHitBoxOffset, frostSlamHitBoxSize,
                 frostSlamDamage, frostSlamKnockback, enemyMask);
-            if (impulseSource != null) impulseSource.GenerateImpulse();
 
             // 강하, Grounded 까지 vy 음수 강제
             while (!controller.Grounded)
@@ -478,8 +477,7 @@ namespace Steam111
                 yield return new WaitForFixedUpdate();
             }
 
-            // Phase 4 landing, 두꺼운 hit-stop + 카메라 임펄스 + 얼음 폭발 VFX
-            if (impulseSource != null) impulseSource.GenerateImpulse();
+            // Phase 4 landing, 두꺼운 hit-stop + 얼음 폭발 VFX
             HitStop.Freeze(frostLandingHitStop);
             Vector2 landingPos = (Vector2)transform.position + new Vector2(frostLandingVfxOffset.x * facing, frostLandingVfxOffset.y);
             SpawnVfx(frostLandingVfxClip, landingPos, frostLandingVfxScale);
