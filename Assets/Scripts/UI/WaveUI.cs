@@ -69,16 +69,22 @@ namespace Steam111
             if (gameOverRestartButton != null) gameOverRestartButton.onClick.RemoveListener(Restart);
         }
 
-        private void HandleWaveStart(int idx, string label)
+        private void HandleWaveStart(int idx, string label, bool hideEnemyCount)
         {
             if (waveLabel != null) waveLabel.text = $"Wave {idx + 1} / {manager.TotalWaves}";
+            if (enemyCountLabel != null) enemyCountLabel.gameObject.SetActive(!hideEnemyCount);
             if (intermissionRoutine != null) StopCoroutine(intermissionRoutine);
             intermissionRoutine = StartCoroutine(FlashIntermission(label));
         }
 
-        private void HandleCountChanged(int aliveCount, int spawnedTotal)
+        private void HandleCountChanged(int aliveCount, int spawnedTotal, int waveTotal)
         {
-            if (enemyCountLabel != null) enemyCountLabel.text = $"Enemies: {aliveCount}";
+            // remaining = 미스폰 + 살아있는 = waveTotal - 처치된
+            if (enemyCountLabel != null)
+            {
+                int remaining = waveTotal - (spawnedTotal - aliveCount);
+                enemyCountLabel.text = $"Enemies: {remaining} / {waveTotal}";
+            }
         }
 
         private void HandleVictory()

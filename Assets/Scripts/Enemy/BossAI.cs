@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -111,6 +112,11 @@ namespace Steam111
         private bool phase2Entered;
         private bool inPhase2Transition;
 
+        // Intro 시퀀스가 끝나 보스가 정상 AI로 진입한 시점, UI 가 보스 체력바 띄울 신호
+        public event Action OnIntroComplete;
+        // Phase 2 트랜지션 시작 시점, UI 가 PHASE 2 라벨 깜빡임 + 색 변경 트리거
+        public event Action OnPhase2Entered;
+
         private void Awake()
         {
             health = GetComponent<EnemyHealth>();
@@ -182,6 +188,7 @@ namespace Steam111
 
             if (useIntroCinematic) EndCinematic();
             SetPhysicalActive(true);
+            OnIntroComplete?.Invoke();
             EnterIdle();
         }
 
@@ -399,6 +406,7 @@ namespace Steam111
             inPhase2Transition = true;
             ClearHorizontalVelocity();
             SetPhysicalActive(false);
+            OnPhase2Entered?.Invoke();
             if (usePhase2Cinematic) BeginCinematic();
 
             if (transformClip != null)

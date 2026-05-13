@@ -76,11 +76,8 @@ namespace Steam111
             anim = GetComponent<SpriteAnimator>();
             sr = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();
-            // 접지 감지에 쓸 첫 non-trigger collider, 자식 hurtbox 제외
-            foreach (var c in GetComponents<Collider2D>())
-            {
-                if (!c.isTrigger) { bodyCollider = c; break; }
-            }
+            // 본체 콜라이더, 자식 hurtbox 제외. 박쥐처럼 평소 trigger 인 적도 사망 시 solid 화 후 IsTouchingLayers 사용
+            bodyCollider = GetComponent<Collider2D>();
             baseColor = sr.color;
             originalScale = transform.localScale;
             hp = maxHp;

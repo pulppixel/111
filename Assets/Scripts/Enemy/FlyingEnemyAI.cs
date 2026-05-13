@@ -147,6 +147,9 @@ namespace Steam111
             state = State.Dead;
             rb.linearVelocity = Vector2.zero;
             transform.localScale = baseScale;
+            // 사망 후 ground 안착 위해 본체 콜라이더 solid 화, 살아있을 때만 Platform 통과
+            var col = GetComponent<Collider2D>();
+            if (col != null) col.isTrigger = false;
         }
 
         private bool TryDetectPlayer(out Transform found)
@@ -173,13 +176,13 @@ namespace Steam111
             return Mathf.Sin(Time.time * hoverFrequency + hoverPhase) * hoverAmplitude;
         }
 
-        // 포지션 기반 MoveTowards, x/y 분리 속도. 오버슈트 없음 = 진동 없음
+        // linearVelocity 모델, dest 근처에서 자연 감속, MovePosition 의 Update-FixedUpdate 지연 회피
         private void MoveTowardsDest(Vector2 dest, float horizontalSpeed, float verticalSpeed)
         {
-            float newX = Mathf.MoveTowards(transform.position.x, dest.x, horizontalSpeed * Time.deltaTime);
-            float newY = Mathf.MoveTowards(transform.position.y, dest.y, verticalSpeed * Time.deltaTime);
-            rb.linearVelocity = Vector2.zero;
-            rb.MovePosition(new Vector2(newX, newY));
+            Vector2 pos = rb.position;
+            float vx = Mathf.Clamp((dest.x - pos.x) / Time.deltaTime, -horizontalSpeed, horizontalSpeed);
+            float vy = Mathf.Clamp((dest.y - pos.y) / Time.deltaTime, -verticalSpeed, verticalSpeed);
+            rb.linearVelocity = new Vector2(vx, vy);
         }
 
         private void EnterIdle()

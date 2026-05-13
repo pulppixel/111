@@ -5,6 +5,8 @@ using UnityEngine;
 
 namespace Steam111
 {
+    public enum SpawnPool { Ground, Flying, Boss }
+
     // 웨이브 단위로 적을 스폰, 한 웨이브 완료(스폰 끝 + 잔존 0) 후 다음으로 진행
     public class WaveManager : MonoBehaviour
     {
@@ -14,8 +16,8 @@ namespace Steam111
             public GameObject enemyPrefab;
             // 웨이브 시작 후 이 시간 경과 시 스폰
             public float spawnAtSeconds = 0f;
-            // 비어 있지 않으면 전역 풀 대신 이 풀에서 랜덤, 박쥐 천장 스폰 등에 사용
-            public Transform[] spawnPointOverrides;
+            // 사용할 spawn point 풀, WaveManager 의 ground/flying/boss 슬롯 중 하나
+            public SpawnPool pool = SpawnPool.Ground;
         }
 
         [Serializable]
@@ -28,20 +30,27 @@ namespace Steam111
             public GameObject[] disableOnStart;
             // wave 시작 직전 활성화, 보스 전용 평지 arena 또는 미리 배치한 보스 인스턴스 등
             public GameObject[] enableOnStart;
+            // 보스 wave 등에서 enemy count UI 숨김
+            public bool hideEnemyCount = false;
         }
 
         [SerializeField] private List<Wave> waves = new();
+        // 지상 적 풀 (Slime / Rat / Range)
         [SerializeField] private Transform[] spawnPoints;
+        // 천장 / 공중 풀 (Bat)
+        [SerializeField] private Transform[] flyingSpawnPoints;
+        // 보스 풀 (Mimic)
+        [SerializeField] private Transform[] bossSpawnPoints;
         [SerializeField] private float startDelay = 1f;
         [SerializeField] private float waveIntroDuration = 2.5f;
         [SerializeField] private float intermissionDelay = 2f;
 
-        // (waveIndex, label) - 스폰 시작 직전 호출
-        public event Action<int, string> OnWaveStart;
+        // (waveIndex, label, hideEnemyCount) - 스폰 시작 직전 호출
+        public event Action<int, string, bool> OnWaveStart;
         public event Action<int> OnWaveCleared;
         public event Action OnVictory;
-        // (alive, totalSpawnedThisWave)
-        public event Action<int, int> OnAliveCountChanged;
+        // (alive, spawnedTotal, waveTotal) - waveTotal 은 이 wave 에 예정된 전체 스폰 수
+        public event Action<int, int, int> OnAliveCountChanged;
 
         private readonly List<EnemyHealth> alive = new();
         private int currentWaveIndex = -1;
@@ -70,7 +79,7 @@ namespace Steam111
                 spawnedThisWave = 0;
                 alive.Clear();
 
-                OnWaveStart?.Invoke(i, waves[i].label);
+                OnWaveStart?.Invoke(i, waves[i].label, waves[i].hideEnemyCount);
                 yield return new WaitForSeconds(waveIntroDuration);
 
                 yield return SpawnWave(waves[i]);
@@ -139,9 +148,12 @@ namespace Steam111
         {
             if (entry.enemyPrefab == null) return;
 
-            Transform[] pool = entry.spawnPointOverrides != null && entry.spawnPointOverrides.Length > 0
-                ? entry.spawnPointOverrides
-                : spawnPoints;
+            Transform[] pool = entry.pool switch
+            {
+                SpawnPool.Flying => flyingSpawnPoints,
+                SpawnPool.Boss => bossSpawnPoints,
+                _ => spawnPoints,
+            };
             if (pool == null || pool.Length == 0) return;
 
             Transform pt = pool[UnityEngine.Random.Range(0, pool.Length)];
@@ -153,14 +165,14 @@ namespace Steam111
                 // 캡처 충돌 방지를 위해 로컬 변수로 고정
                 EnemyHealth captured = s;
                 captured.OnDied += () => HandleEnemyDied(captured);
-                OnAliveCountChanged?.Invoke(alive.Count, spawnedThisWave);
+                OnAliveCountChanged?.Invoke(alive.Count, spawnedThisWave, waves[currentWaveIndex].spawns.Count);
             }
         }
 
         private void HandleEnemyDied(EnemyHealth enemy)
         {
             alive.Remove(enemy);
-            OnAliveCountChanged?.Invoke(alive.Count, spawnedThisWave);
+            OnAliveCountChanged?.Invoke(alive.Count, spawnedThisWave, waves[currentWaveIndex].spawns.Count);
         }
 
         // 외부에서 강제 파괴되거나 OnDied 미발행 케이스 보호
