@@ -161,6 +161,14 @@ namespace Steam111
             if (pi != null) walkAction = pi.actions.FindAction("Walk");
         }
 
+        private void OnDisable()
+        {
+            dashing = false;
+            iFrameActive = false;
+            IsInDashRecovery = false;
+            iFrameUntilTime = -999f;
+        }
+
         private void FixedUpdate()
         {
             grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
@@ -379,56 +387,65 @@ namespace Steam111
             int dashDir = facing;
             if (dashClip != null) anim.Play(dashClip, restart: true);
 
-            // 중력은 켜둔 채로 진행: 지면 위면 슬로프 접선으로 Y까지 강제, 공중이면 X만 갱신 (자연 포물선)
-            float t = 0f;
-            while (t < dashDuration)
+            try
             {
-                float k = dashCurve.Evaluate(t / dashDuration);
-                if (TryGetSlopeDir(dashDir, out Vector2 tangent))
+                // 중력은 켜둔 채로 진행: 지면 위면 슬로프 접선으로 Y까지 강제, 공중이면 X만 갱신 (자연 포물선)
+                float t = 0f;
+                while (t < dashDuration)
                 {
-                    rb.linearVelocity = tangent * (dashSpeed * k);
+                    if (sm.Current != ActionState.Dashing) yield break;
+                    float k = dashCurve.Evaluate(t / dashDuration);
+                    if (TryGetSlopeDir(dashDir, out Vector2 tangent))
+                    {
+                        rb.linearVelocity = tangent * (dashSpeed * k);
+                    }
+                    else
+                    {
+                        Vector2 v = rb.linearVelocity;
+                        v.x = dashDir * dashSpeed * k;
+                        rb.linearVelocity = v;
+                    }
+
+                    t += Time.fixedDeltaTime;
+                    yield return new WaitForFixedUpdate();
                 }
-                else
+
+                // 일어나는 구간 진입: state 풀어 attack 등 cancel 허용, dashing flag 는 풀어 locomotion 만 따로 lock
+                iFrameActive = false;
+                dashing = false;
+                LastDashEndTime = Time.time;
+                TrySetAction(ActionState.None);
+                IsInDashRecovery = true;
+
+                if (dashRecoveryClip != null) anim.Play(dashRecoveryClip, restart: true);
+                float r = 0f;
+                while (r < dashRecovery)
                 {
+                    // 다른 액션 진입 시 cleanup 후 양보, vx 잔여는 새 액션이 처리
+                    if (sm.Current != ActionState.None) break;
                     Vector2 v = rb.linearVelocity;
-                    v.x = dashDir * dashSpeed * k;
+                    v.x *= 0.6f;
                     rb.linearVelocity = v;
+                    r += Time.fixedDeltaTime;
+                    yield return new WaitForFixedUpdate();
                 }
-
-                t += Time.fixedDeltaTime;
-                yield return new WaitForFixedUpdate();
             }
-
-            // 일어나는 구간 진입: state 풀어 attack 등 cancel 허용, dashing flag 는 풀어 locomotion 만 따로 lock
-            iFrameActive = false;
-            dashing = false;
-            LastDashEndTime = Time.time;
-            TrySetAction(ActionState.None);
-            IsInDashRecovery = true;
-
-            if (dashRecoveryClip != null) anim.Play(dashRecoveryClip, restart: true);
-            float r = 0f;
-            while (r < dashRecovery)
+            finally
             {
-                // 다른 액션 진입 시 cleanup 후 양보, vx 잔여는 새 액션이 처리
-                if (sm.Current != ActionState.None) break;
-                Vector2 v = rb.linearVelocity;
-                v.x *= 0.6f;
-                rb.linearVelocity = v;
-                r += Time.fixedDeltaTime;
-                yield return new WaitForFixedUpdate();
+                dashing = false;
+                iFrameActive = false;
+                IsInDashRecovery = false;
             }
-
-            IsInDashRecovery = false;
         }
 
         // 플랫폼 콜라이더만 짧게 비활성하여 그 한 장만 뚫고 떨어지게 한다. (테스트 완료)
         // 글로벌 IgnoreLayerCollision은 다른 플랫폼까지 영향 가서 회피
         private IEnumerator DropThrough(Collider2D platform)
         {
+            if (platform == null) yield break;
             platform.enabled = false;
             yield return new WaitForSeconds(dropThroughDuration);
-            platform.enabled = true;
+            if (platform != null) platform.enabled = true;
         }
 
 #if UNITY_EDITOR

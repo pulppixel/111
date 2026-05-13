@@ -228,54 +228,61 @@ namespace Steam111
                 else controller.FaceInput();
             }
 
-            anim.Play(clip, restart: true);
-            swingHits.Clear();
-            int prevFrame = -1;
-
-            while (!anim.IsFinished)
+            try
             {
-                // 외부 상태 전이 시 즉시 종료, 잔여 hit frame 차단
-                if (controller.CurrentAction != ActionState.Attacking) yield break;
+                anim.Play(clip, restart: true);
+                swingHits.Clear();
+                int prevFrame = -1;
 
-                int frame = anim.FrameIndex;
-                if (frame != prevFrame && clip.IsHitFrame(frame))
+                while (!anim.IsFinished)
                 {
-                    int facing = controller.Facing;
-                    Vector2 slashPos = (Vector2)transform.position + new Vector2(
-                        (clip.hitBoxOffset.x + clip.slashOffset.x) * facing, clip.hitBoxOffset.y + clip.slashOffset.y);
-                    SpawnVfx(clip.slashVfx, slashPos, clip.vfxScale);
-                    int hits = Hitbox.Strike(transform, facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage,
-                        clip.knockback, enemyMask, swingHits,
-                        onHit: pos => SpawnVfx(clip.impactVfx,
-                            pos + new Vector2(clip.impactOffset.x * facing, clip.impactOffset.y), clip.vfxScale));
-                    if (hits > 0)
+                    // 외부 상태 전이 시 즉시 종료, 잔여 hit frame 차단
+                    if (controller.CurrentAction != ActionState.Attacking) yield break;
+
+                    int frame = anim.FrameIndex;
+                    if (frame != prevFrame && clip.IsHitFrame(frame))
                     {
-                        HitStop.Freeze(hitStopDuration);
-                        if (impulseSource != null) impulseSource.GenerateImpulse();
+                        int facing = controller.Facing;
+                        Vector2 slashPos = (Vector2)transform.position + new Vector2(
+                            (clip.hitBoxOffset.x + clip.slashOffset.x) * facing,
+                            clip.hitBoxOffset.y + clip.slashOffset.y);
+                        SpawnVfx(clip.slashVfx, slashPos, clip.vfxScale);
+                        int hits = Hitbox.Strike(transform, facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage,
+                            clip.knockback, enemyMask, swingHits,
+                            onHit: pos => SpawnVfx(clip.impactVfx,
+                                pos + new Vector2(clip.impactOffset.x * facing, clip.impactOffset.y), clip.vfxScale));
+                        if (hits > 0)
+                        {
+                            HitStop.Freeze(hitStopDuration);
+                            if (impulseSource != null) impulseSource.GenerateImpulse();
+                        }
                     }
+
+                    prevFrame = frame;
+                    yield return null;
                 }
 
-                prevFrame = frame;
-                yield return null;
-            }
+                // attack1 종료 시 큐 있으면 attack2 로 잇기, air swing 은 체인 X (clip == attack1Clip 가드)
+                if (!isChainStep && clip == attack1Clip && chainQueued && attack2Clip != null
+                    && controller.CurrentAction == ActionState.Attacking)
+                {
+                    chainQueued = false;
+                    StartCoroutine(AttackRoutine(attack2Clip, isChainStep: true));
+                    yield break;
+                }
 
-            // attack1 종료 시 큐 있으면 attack2 로 잇기, air swing 은 체인 X (clip == attack1Clip 가드)
-            if (!isChainStep && clip == attack1Clip && chainQueued && attack2Clip != null
-                && controller.CurrentAction == ActionState.Attacking)
+                // Attacking일 때만 None 복귀, 외부 전이 결과 보존
+                if (controller.CurrentAction == ActionState.Attacking)
+                {
+                    controller.TrySetAction(ActionState.None);
+                }
+            }
+            finally
             {
+                // 정상 종료, 외부 cancel, chain 연속 모두에서 cooldown 보장
                 chainQueued = false;
-                StartCoroutine(AttackRoutine(attack2Clip, isChainStep: true));
-                yield break;
+                nextAttackAllowedTime = Time.time + attackCooldown;
             }
-
-            // Attacking일 때만 None 복귀, 외부 전이 결과 보존
-            if (controller.CurrentAction == ActionState.Attacking)
-            {
-                controller.TrySetAction(ActionState.None);
-            }
-
-            chainQueued = false;
-            nextAttackAllowedTime = Time.time + attackCooldown;
         }
 
         private IEnumerator DiveAttackRoutine()

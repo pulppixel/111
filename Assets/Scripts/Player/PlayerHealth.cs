@@ -81,6 +81,11 @@ namespace Steam111
             transform.position = respawnPosition;
             rb.linearVelocity = Vector2.zero;
 
+            if (controller.CurrentAction != ActionState.Dead)
+            {
+                controller.TrySetAction(ActionState.None);
+            }
+
             if (currentHp <= 0) StartCoroutine(DieRoutine());
         }
 
@@ -103,7 +108,6 @@ namespace Steam111
             // 진입 실패해도 i-frame은 부여, 연쇄 피격 방지
             bool entered = controller.TrySetAction(ActionState.Hurt);
             controller.BeginIFrame(hurtIFrameDuration);
-
             if (!entered) yield break;
 
             if (hurtClip != null)

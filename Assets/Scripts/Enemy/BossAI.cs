@@ -111,6 +111,7 @@ namespace Steam111
         private PlayerInput cachedPlayerInput;
         private Rigidbody2D cachedPlayerRb;
         private bool phase2Entered;
+        private bool cinematicActive;
         private bool inPhase2Transition;
 
         // Intro 시퀀스가 끝나 보스가 정상 AI로 진입한 시점, UI 가 보스 체력바 띄울 신호
@@ -153,6 +154,8 @@ namespace Steam111
         {
             health.OnHurtTaken -= HandleHurt;
             health.OnDied -= HandleDied;
+            EndCinematic();
+            inPhase2Transition = false;
         }
 
         private void Start()
@@ -166,35 +169,44 @@ namespace Steam111
             SetPhysicalActive(false);
             if (useIntroCinematic) BeginCinematic();
 
-            if (closedClip != null) anim.Play(closedClip, restart: true);
-            yield return new WaitForSeconds(closedHold);
-
-            if (openingClip != null)
+            try
             {
-                anim.Play(openingClip, restart: true);
-                yield return new WaitUntil(() => anim.IsFinished);
+                if (closedClip != null) anim.Play(closedClip, restart: true);
+                yield return new WaitForSeconds(closedHold);
+
+                if (openingClip != null)
+                {
+                    anim.Play(openingClip, restart: true);
+                    yield return new WaitUntil(() => anim.IsFinished);
+                }
+
+                if (openIdleClip != null) anim.Play(openIdleClip, restart: true);
+                yield return new WaitForSeconds(openIdleHold);
+
+                if (transformClip != null)
+                {
+                    anim.Play(transformClip, restart: true);
+                    yield return new WaitUntil(() => anim.IsFinished);
+                }
+
+                if (transformedIdleClip != null) anim.Play(transformedIdleClip, restart: true);
+                yield return new WaitForSeconds(transformedIdleHold);
+            }
+            finally
+            {
+                if (useIntroCinematic) EndCinematic();
+                SetPhysicalActive(true);
             }
 
-            if (openIdleClip != null) anim.Play(openIdleClip, restart: true);
-            yield return new WaitForSeconds(openIdleHold);
-
-            if (transformClip != null)
-            {
-                anim.Play(transformClip, restart: true);
-                yield return new WaitUntil(() => anim.IsFinished);
-            }
-
-            if (transformedIdleClip != null) anim.Play(transformedIdleClip, restart: true);
-            yield return new WaitForSeconds(transformedIdleHold);
-
-            if (useIntroCinematic) EndCinematic();
-            SetPhysicalActive(true);
             OnIntroComplete?.Invoke();
             EnterIdle();
         }
 
         private void BeginCinematic()
         {
+            if (cinematicActive) return;
+            cinematicActive = true;
+
             vcam = FindAnyObjectByType<CinemachineCamera>();
             if (vcam != null)
             {
@@ -212,6 +224,9 @@ namespace Steam111
 
         private void EndCinematic()
         {
+            if (!cinematicActive) return;
+            cinematicActive = false;
+
             if (vcam != null && prevCameraTarget != null) vcam.Follow = prevCameraTarget;
             if (cachedPlayerInput != null) cachedPlayerInput.enabled = true;
             if (cachedPlayerRb != null) cachedPlayerRb.simulated = true;
@@ -410,23 +425,29 @@ namespace Steam111
             OnPhase2Entered?.Invoke();
             if (usePhase2Cinematic) BeginCinematic();
 
-            if (transformClip != null)
+            try
             {
-                anim.Play(transformClip, restart: true);
-                yield return new WaitUntil(() => anim.IsFinished);
+                if (transformClip != null)
+                {
+                    anim.Play(transformClip, restart: true);
+                    yield return new WaitUntil(() => anim.IsFinished);
+                }
+
+                chaseSpeed *= phase2ChaseSpeedMultiplier;
+                slowChaseSpeed *= phase2ChaseSpeedMultiplier;
+                recoverDuration *= phase2RecoverMultiplier;
+                idleMinHold *= phase2IdleHoldMultiplier;
+                idleMaxHold *= phase2IdleHoldMultiplier;
+                attack2Weight = phase2Attack2Weight;
+                health.SetBaseColor(phase2Tint);
+            }
+            finally
+            {
+                if (usePhase2Cinematic) EndCinematic();
+                SetPhysicalActive(true);
+                inPhase2Transition = false;
             }
 
-            chaseSpeed *= phase2ChaseSpeedMultiplier;
-            slowChaseSpeed *= phase2ChaseSpeedMultiplier;
-            recoverDuration *= phase2RecoverMultiplier;
-            idleMinHold *= phase2IdleHoldMultiplier;
-            idleMaxHold *= phase2IdleHoldMultiplier;
-            attack2Weight = phase2Attack2Weight;
-            health.SetBaseColor(phase2Tint);
-
-            if (usePhase2Cinematic) EndCinematic();
-            SetPhysicalActive(true);
-            inPhase2Transition = false;
             EnterIdle();
         }
 

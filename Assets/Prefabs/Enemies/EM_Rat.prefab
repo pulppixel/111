@@ -61,11 +61,14 @@ MonoBehaviour:
   flashDuration: 0.05
   knockbackResistance: 0
   suppressHurtAnim: 0
+  hitParticlePrefab: {fileID: 2491683126497712846, guid: 16221917af40d3404be9273b63bcb516, type: 3}
+  hitParticleOffset: {x: 0, y: 0}
   useSpawnIntro: 1
   spawnPhase1Duration: 0.15
   spawnPhase2Duration: 0.08
   spawnOvershoot: 1.1
   disableDuringSpawn: []
+  rescueBelowY: -20
   useFallSequence: 0
   flyToFallClip: {fileID: 0}
   fallClip: {fileID: 0}

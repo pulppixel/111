@@ -25,6 +25,11 @@ namespace Steam111
         // true 면 피격 시 hurtClip 재생 skip, 보스 hyperArmor 와 짝, 진행 중인 attack 클립이 안 끊김
         [SerializeField] private bool suppressHurtAnim = false;
 
+        [Header("Hit Particle")]
+        // 피격 시 본체 중심에서 1회 burst, prefab 은 Stop Action=Destroy 로 자가 정리
+        [SerializeField] private ParticleSystem hitParticlePrefab;
+        [SerializeField] private Vector2 hitParticleOffset = Vector2.zero;
+
         [Header("Spawn Intro (optional)")]
         [SerializeField] private bool useSpawnIntro = false;
         [SerializeField] private float spawnPhase1Duration = 0.15f;
@@ -112,6 +117,8 @@ namespace Steam111
             if (hp <= 0) return false;
             hp -= damage;
 
+            SpawnHitParticle();
+
             // y=0이면 기존 수직 속도 유지 (공중 적이 바닥으로 빨려들지 않게)
             // resistance 만큼 기존 vx 보존, 0 이면 knockback 으로 덮어쓰기 (잡몹), 1 이면 완전 무시 (보스)
             Vector2 v = rb.linearVelocity;
@@ -135,6 +142,16 @@ namespace Steam111
                 reaction = StartCoroutine(HurtRoutine());
             }
             return true;
+        }
+
+        // 본체 collider 중심에서 ParticleSystem 1회 burst, 정리는 prefab Stop Action=Destroy 담당
+        private void SpawnHitParticle()
+        {
+            if (hitParticlePrefab == null) return;
+            Vector2 basePos = bodyCollider != null
+                ? (Vector2)bodyCollider.bounds.center
+                : (Vector2)transform.position;
+            Instantiate(hitParticlePrefab, basePos + hitParticleOffset, Quaternion.identity);
         }
 
         // 히트스톱과 겹치도록 unscaled 시간 기준

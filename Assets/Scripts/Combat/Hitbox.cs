@@ -23,7 +23,7 @@ namespace Steam111
             int applied = 0;
             for (int i = 0; i < found; i++)
             {
-                if (!buffer[i].TryGetComponent<IDamageable>(out var d)) continue;
+                if (!TryFindDamageable(buffer[i], out var d)) continue;
                 if (alreadyHit != null && !alreadyHit.Add(d)) continue;
                 if (d.TakeDamage(damage, kb))
                 {
@@ -33,6 +33,13 @@ namespace Steam111
             }
 
             return applied;
+        }
+
+        private static bool TryFindDamageable(Collider2D c, out IDamageable d)
+        {
+            if (c.TryGetComponent(out d)) return true;
+            var rb = c.attachedRigidbody;
+            return rb != null && rb.TryGetComponent(out d);
         }
     }
 }
