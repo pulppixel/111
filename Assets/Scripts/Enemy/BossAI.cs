@@ -138,6 +138,8 @@ namespace Steam111
         {
             health.OnHurtTaken += HandleHurt;
             health.OnDied += HandleDied;
+            // hyperArmor 와 hurt 애니 suppress 짝, 진행 중인 attack 클립이 안 끊기게
+            health.SetSuppressHurtAnim(hyperArmor);
         }
 
         private void OnDisable()

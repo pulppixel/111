@@ -21,6 +21,10 @@ namespace Steam111
         // 1 에 가까울수록 knockback 무시, 보스는 0.85~0.95 권장 (평타로 거의 안 밀림)
         [Range(0f, 1f)] [SerializeField] private float knockbackResistance = 0f;
 
+        [Header("Hurt Anim")]
+        // true 면 피격 시 hurtClip 재생 skip, 보스 hyperArmor 와 짝, 진행 중인 attack 클립이 안 끊김
+        [SerializeField] private bool suppressHurtAnim = false;
+
         [Header("Spawn Intro (optional)")]
         [SerializeField] private bool useSpawnIntro = false;
         [SerializeField] private float spawnPhase1Duration = 0.15f;
@@ -54,6 +58,8 @@ namespace Steam111
             baseColor = color;
             sr.color = color;
         }
+
+        public void SetSuppressHurtAnim(bool value) => suppressHurtAnim = value;
 
         private int hp;
         private SpriteAnimator anim;
@@ -93,10 +99,11 @@ namespace Steam111
             hp -= damage;
 
             // y=0이면 기존 수직 속도 유지 (공중 적이 바닥으로 빨려들지 않게)
+            // resistance 만큼 기존 vx 보존, 0 이면 knockback 으로 덮어쓰기 (잡몹), 1 이면 완전 무시 (보스)
             Vector2 v = rb.linearVelocity;
             float kbScale = 1f - knockbackResistance;
-            v.x = knockback.x * kbScale;
-            if (knockback.y != 0f) v.y = knockback.y * kbScale;
+            v.x = Mathf.Lerp(v.x, knockback.x, kbScale);
+            if (knockback.y != 0f) v.y = Mathf.Lerp(v.y, knockback.y, kbScale);
             rb.linearVelocity = v;
 
             if (flashRoutine != null) StopCoroutine(flashRoutine);
@@ -126,7 +133,7 @@ namespace Steam111
 
         private IEnumerator HurtRoutine()
         {
-            if (hurtClip == null) yield break;
+            if (suppressHurtAnim || hurtClip == null) yield break;
             anim.Play(hurtClip, restart: true);
             yield return null;
             while (!anim.IsFinished) yield return null;

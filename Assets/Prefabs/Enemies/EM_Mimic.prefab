@@ -59,7 +59,8 @@ MonoBehaviour:
   deathClip: {fileID: 11400000, guid: 95842449a474599359359d800dddb590, type: 2}
   flashColor: {r: 0.8679245, g: 0, b: 0, a: 1}
   flashDuration: 0.05
-  knockbackResistance: 0.98
+  knockbackResistance: 0.95
+  suppressHurtAnim: 0
   useSpawnIntro: 0
   spawnPhase1Duration: 0.15
   spawnPhase2Duration: 0.08
