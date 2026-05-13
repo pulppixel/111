@@ -45,118 +45,101 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.WaveManager
   waves:
-  - label: '"WAVE 1"'
+  - label: WAVE 1
     spawns:
-    - enemyPrefab: {fileID: 3452284109664719393, guid: a633788c1fdaf9521971102d7de3e97b, type: 3}
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      spawnAtSeconds: 0
+      spawnPointOverrides: []
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      spawnAtSeconds: 2
+      spawnPointOverrides: []
+    disableOnStart:
+    - {fileID: 0}
+    enableOnStart:
+    - {fileID: 0}
+  - label: WAVE 2
+    spawns:
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
+      spawnAtSeconds: 0
+      spawnPointOverrides: []
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
+      spawnAtSeconds: 1.5
+      spawnPointOverrides: []
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
+      spawnAtSeconds: 3
+      spawnPointOverrides: []
+    disableOnStart: []
+    enableOnStart: []
+  - label: WAVE 3
+    spawns:
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      spawnAtSeconds: 0
+      spawnPointOverrides: []
+    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
+      spawnAtSeconds: 1
+      spawnPointOverrides: []
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      spawnAtSeconds: 3
+      spawnPointOverrides: []
+    disableOnStart: []
+    enableOnStart: []
+  - label: WAVE 4
+    spawns:
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
       spawnAtSeconds: 0
       spawnPointOverrides:
       - {fileID: 0}
-    disableOnStart:
-    - {fileID: 0}
-    enableOnStart:
-    - {fileID: 0}
-  - label: '"WAVE 2"'
-    spawns:
+      - {fileID: 0}
+      - {fileID: 0}
     - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
-      spawnAtSeconds: 0
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
       spawnAtSeconds: 1
       spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
       spawnAtSeconds: 2.5
+      spawnPointOverrides:
+      - {fileID: 0}
+      - {fileID: 0}
+      - {fileID: 0}
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      spawnAtSeconds: 4
       spawnPointOverrides: []
-    disableOnStart:
-    - {fileID: 0}
-    enableOnStart:
-    - {fileID: 0}
-  - label: '"WAVE 3"'
+    disableOnStart: []
+    enableOnStart: []
+  - label: WAVE 5
     spawns:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       spawnAtSeconds: 0
       spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
-      spawnAtSeconds: 1.5
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
-      spawnAtSeconds: 2
-      spawnPointOverrides: []
-    disableOnStart: []
-    enableOnStart: []
-  - label: '"WAVE 4"'
-    spawns:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
-      spawnAtSeconds: 0
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
-      spawnAtSeconds: 1
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
-      spawnAtSeconds: 2
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
-      spawnAtSeconds: 3
-      spawnPointOverrides: []
-    disableOnStart: []
-    enableOnStart: []
-  - label: '"WAVE 5"'
-    spawns:
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
-      spawnAtSeconds: 0
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
       spawnAtSeconds: 1
       spawnPointOverrides: []
     - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
       spawnAtSeconds: 2
-      spawnPointOverrides: []
+      spawnPointOverrides:
+      - {fileID: 0}
+      - {fileID: 0}
+      - {fileID: 0}
     - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
       spawnAtSeconds: 3
-      spawnPointOverrides: []
-    disableOnStart: []
-    enableOnStart: []
-  - label: '"WAVE 6"'
-    spawns:
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
-      spawnAtSeconds: 0
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
-      spawnAtSeconds: 0.5
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
-      spawnAtSeconds: 1.5
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
-      spawnAtSeconds: 2.5
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
-      spawnAtSeconds: 3
-      spawnPointOverrides: []
-    disableOnStart: []
-    enableOnStart: []
-  - label: '"BOSS"'
-    spawns:
-    - enemyPrefab: {fileID: 5158857959426573920, guid: 246001e8c0051484eac1781744ec75a2, type: 3}
-      spawnAtSeconds: 0
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
-      spawnAtSeconds: 2
-      spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
-      spawnAtSeconds: 3.5
       spawnPointOverrides: []
     - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
       spawnAtSeconds: 4
       spawnPointOverrides: []
-    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
-      spawnAtSeconds: 5.5
-      spawnPointOverrides: []
     disableOnStart: []
     enableOnStart: []
+  - label: BOSS
+    spawns:
+    - enemyPrefab: {fileID: 3452284109664719393, guid: a633788c1fdaf9521971102d7de3e97b, type: 3}
+      spawnAtSeconds: 0
+      spawnPointOverrides: []
+    disableOnStart:
+    - {fileID: 0}
+    enableOnStart:
+    - {fileID: 0}
   spawnPoints:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  startDelay: 1
+  startDelay: 2
   waveIntroDuration: 2.5
   intermissionDelay: 2
