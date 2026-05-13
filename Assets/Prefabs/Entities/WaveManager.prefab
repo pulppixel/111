@@ -47,9 +47,9 @@ MonoBehaviour:
   waves:
   - label: '"WAVE 1"'
     spawns:
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
       spawnAtSeconds: 0
-    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       spawnAtSeconds: 1.5
   - label: '"WAVE 2"'
     spawns:
