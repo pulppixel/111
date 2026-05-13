@@ -24,7 +24,12 @@ MonoBehaviour:
   loop: 0
   fps: 14
   damage: 0
-  hitFrames:
+  hitFrames: 
   hitBoxOffset: {x: 0, y: 0}
   hitBoxSize: {x: 0, y: 0}
-  knockback: {x: 0, y: 0}
+  knockback: {x: 5, y: 12}
+  slashVfx: {fileID: 0}
+  impactVfx: {fileID: 0}
+  vfxScale: 1
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

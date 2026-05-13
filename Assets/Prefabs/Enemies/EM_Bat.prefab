@@ -120,7 +120,7 @@ MonoBehaviour:
   retreatDistance: 4
   retreatSpeed: 5.5
   repositionMaxDuration: 1.2
-  hurtStunDuration: 0.25
+  hurtStunDuration: 0.35
   idleClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
   moveClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
   telegraphClip: {fileID: 11400000, guid: 45d659b9ab0004abdab7da6d3e7c94db, type: 2}

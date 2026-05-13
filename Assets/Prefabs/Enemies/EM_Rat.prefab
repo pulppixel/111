@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.MeleeEnemyAI
   aggroRange: 7
-  attackRange: 0.8
+  attackRange: 1.5
   deAggroMultiplier: 2.5
   playerMask:
     serializedVersion: 2
@@ -116,21 +116,21 @@ MonoBehaviour:
   wanderMinHold: 1
   wanderMaxHold: 2
   wanderRange: 2
-  chaseSpeed: 4
+  chaseSpeed: 5.5
   verticalAttackTolerance: 1.5
-  telegraphDuration: 0.2
+  telegraphDuration: 0.25
   activeDuration: 0.1
   recoverDuration: 0.4
   attackDamage: 5
-  attackKnockback: {x: 3, y: 2}
+  attackKnockback: {x: 2, y: 4}
   attackHitboxOffset: {x: 0.5, y: 0.2}
   attackHitboxSize: {x: 0.8, y: 0.5}
   playerHitMask:
     serializedVersion: 2
     m_Bits: 64
   telegraphScale: 1.15
-  lungeSpeed: 6
-  hurtStunDuration: 0.3
+  lungeSpeed: 10
+  hurtStunDuration: 0.4
   idleClip: {fileID: 11400000, guid: 26dcfc2ca24e1dab0b9be0f06d02cb6e, type: 2}
   moveClip: {fileID: 11400000, guid: c0b84e74ecc1772a4a2eb016ad14842a, type: 2}
   telegraphClip: {fileID: 11400000, guid: 9c9dad6fd5fe4fcf8a444ff311d6c9fb, type: 2}

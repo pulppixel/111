@@ -117,7 +117,7 @@ MonoBehaviour:
   muzzleOffset: {x: 0.2, y: 0.6}
   telegraphScale: 1.1
   shootDelay: 0.15
-  hurtStunDuration: 0.3
+  hurtStunDuration: 0.45
   idleClip: {fileID: 11400000, guid: c051c1db7a130ed7fac392b5450006d0, type: 2}
   moveClip: {fileID: 11400000, guid: b1fddb4c21b85d2f38e3464fcdf82a79, type: 2}
   telegraphClip: {fileID: 0}

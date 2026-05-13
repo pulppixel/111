@@ -22,7 +22,7 @@ MonoBehaviour:
   hitFrames: 01000000
   hitBoxOffset: {x: 0, y: 1.8}
   hitBoxSize: {x: 1.2, y: 1.5}
-  knockback: {x: 0, y: 8}
+  knockback: {x: 0, y: 12}
   slashVfx: {fileID: 11400000, guid: e3b318add1b662a4991e6ebeeaacb0c4, type: 2}
   impactVfx: {fileID: 11400000, guid: fc5ef1973daf2d16dae8ea6b45359a5e, type: 2}
   vfxScale: 0.7

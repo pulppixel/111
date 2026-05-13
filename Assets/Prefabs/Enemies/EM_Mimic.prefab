@@ -118,7 +118,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   hyperArmor: 1
-  hurtStunDuration: 0.15
+  hurtStunDuration: 0.12
   useIntroCinematic: 1
   phase2HpThreshold: 0.5
   phase2ChaseSpeedMultiplier: 1.4
