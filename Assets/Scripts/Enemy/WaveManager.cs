@@ -54,6 +54,8 @@ namespace Steam111
         [SerializeField] private float minDistanceFromPlayer = 4f;
         // 이 거리 초과면 후보 제외, 화면 밖 너무 먼 곳 스폰 방지
         [SerializeField] private float maxDistanceFromPlayer = 20f;
+        // 살아있는 적과 이 거리 이하인 spawn point 도 제외, 한 자리 겹쳐 스폰 방지
+        [SerializeField] private float minDistanceFromEnemy = 2.5f;
 
         // (waveIndex, label, hideEnemyCount) - 스폰 시작 직전 호출
         public event Action<int, string, bool> OnWaveStart;
@@ -208,7 +210,9 @@ namespace Steam111
             {
                 if (pool[i] == null) continue;
                 float d = Vector2.Distance(pool[i].position, pp);
-                if (d >= minDistanceFromPlayer && d <= maxDistanceFromPlayer) candidateBuffer.Add(pool[i]);
+                if (d < minDistanceFromPlayer || d > maxDistanceFromPlayer) continue;
+                if (IsTooCloseToAlive(pool[i].position)) continue;
+                candidateBuffer.Add(pool[i]);
             }
 
             if (candidateBuffer.Count > 0) return candidateBuffer[UnityEngine.Random.Range(0, candidateBuffer.Count)];
@@ -227,6 +231,18 @@ namespace Steam111
             }
 
             return farthest;
+        }
+
+        // 살아있는 적 중 하나라도 minDistanceFromEnemy 이내면 true
+        private bool IsTooCloseToAlive(Vector3 pos)
+        {
+            for (int i = 0; i < alive.Count; i++)
+            {
+                if (alive[i] == null) continue;
+                if (Vector2.Distance(pos, alive[i].transform.position) < minDistanceFromEnemy) return true;
+            }
+
+            return false;
         }
 
         private void HandleEnemyDied(EnemyHealth enemy)
