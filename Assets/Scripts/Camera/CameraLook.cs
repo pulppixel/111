@@ -3,9 +3,8 @@ using UnityEngine;
 
 namespace Steam111
 {
-    // W/S 홀드 시 카메라를 위/아래로 관찰할 수 있게 해준다.
-    // 짧은 입력은 무시(오동작 방지용), 일정 시간 홀드해야 동작한다.
-    // `CameraOffset`을 통해 Dead Zone과 무관하게 깔끔한 오프셋이 적용된다.
+    // W/S 홀드 시 카메라 위/아래 관찰 가능 (실크송 레퍼런스)
+    // CameraOffset 으로 Dead Zone 과 무관하게 오프셋 적용
     [RequireComponent(typeof(CinemachineCameraOffset))]
     public class CameraLook : MonoBehaviour
     {

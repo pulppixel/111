@@ -169,7 +169,7 @@ namespace Steam111
 
         private void TickTelegraph()
         {
-            // telegraphClip 끝나면 즉시 Active, 클립 fps만 조정해도 wind-up 길이가 따라옴. 클립 없으면 timer fallback
+            // telegraphClip 끝나면 즉시 Active (fps 조정으로 wind-up 길이 제어), 클립 없으면 timer fallback
             if (telegraphClip != null && anim.CurrentClip == telegraphClip && anim.IsFinished)
             {
                 EnterActive();

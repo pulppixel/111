@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Steam111
 {
-    // 적 공용 체력 / 피격 / 사망. AI가 OnHurtTaken / OnDied로 상태 전이 구동
+    // 적 공용 체력 / 피격 / 사망, AI 가 OnHurtTaken / OnDied 로 상태 전이
     [RequireComponent(typeof(SpriteAnimator), typeof(SpriteRenderer), typeof(Rigidbody2D))]
     public class EnemyHealth : MonoBehaviour, IDamageable
     {
@@ -86,7 +86,7 @@ namespace Steam111
             anim = GetComponent<SpriteAnimator>();
             sr = GetComponent<SpriteRenderer>();
             rb = GetComponent<Rigidbody2D>();
-            // 본체 콜라이더, 자식 hurtbox 제외. 박쥐처럼 평소 trigger 인 적도 사망 시 solid 화 후 IsTouchingLayers 사용
+            // 본체 콜라이더, 자식 hurtbox 제외
             bodyCollider = GetComponent<Collider2D>();
             baseColor = sr.color;
             originalScale = transform.localScale;

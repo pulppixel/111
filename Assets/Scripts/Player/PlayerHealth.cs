@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace Steam111
 {
-    // 플레이어 체력, 피격, 사망. IDamageable 진입점.
+    // 플레이어 체력, 피격, 사망, IDamageable 진입점
     [RequireComponent(typeof(PlayerController), typeof(SpriteAnimator), typeof(Rigidbody2D))]
     public class PlayerHealth : MonoBehaviour, IDamageable
     {

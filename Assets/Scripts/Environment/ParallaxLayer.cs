@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace Steam111
 {
-    // 카메라 이동에 비례해 배경을 이동시켜 원근감 효과를 나타낸다.
-    // CinemachineBrain 이후에 LateUpdate, 최신 카메라 위치 기준 배치
+    // 카메라 이동 비례 배경 이동으로 원근감 연출
     [DefaultExecutionOrder(1000)]
     public class ParallaxLayer : MonoBehaviour
     {

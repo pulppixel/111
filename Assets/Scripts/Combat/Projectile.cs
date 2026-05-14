@@ -4,8 +4,10 @@ using UnityEngine;
 
 namespace Steam111
 {
-    // 직선 이동 투사체. 충돌 시 비행 정지 후 explosionClip 재생, 클립 끝나면 소멸
-    [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(SpriteAnimator))]
+    // 직선 이동 투사체, 충돌 시 비행 정지 후 explosionClip 재생 (이후 소멸)
+    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(Collider2D))]
+    [RequireComponent(typeof(SpriteAnimator))]
     public class Projectile : MonoBehaviour
     {
         [Header("Motion")]
@@ -87,7 +89,7 @@ namespace Steam111
             }
         }
 
-        // 충돌/시간 만료 공통 종료 흐름. 클립 없으면 즉시 파괴
+        // 충돌/시간 만료 공통 종료, 클립 없으면 즉시 파괴
         private void Explode()
         {
             exploded = true;

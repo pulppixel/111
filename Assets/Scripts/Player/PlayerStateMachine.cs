@@ -8,7 +8,7 @@ namespace Steam111
         private ActionState current = ActionState.None;
         public ActionState Current => current;
 
-        // 각 상태에서 전이 허용된 다음 상태들. Dead 는 어디서든 진입 가능, terminal
+        // 각 상태에서 전이 허용된 다음 상태들 (Dead 는 어디서든 진입 가능, terminal)
         private static readonly Dictionary<ActionState, HashSet<ActionState>> allowed = new()
         {
             { ActionState.None, new HashSet<ActionState> { ActionState.Attacking, ActionState.Hurt, ActionState.Dashing, ActionState.Dead, ActionState.WallClinging } },

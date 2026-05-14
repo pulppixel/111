@@ -7,7 +7,7 @@ using Random = UnityEngine.Random;
 
 namespace Steam111
 {
-    // 미믹 보스 전용 FSM. 스폰 직후 변신 인트로 후 추격 + 단일 공격 패턴
+    // 미믹 보스 전용 FSM, 스폰 직후 변신 인트로 후 추격 + 단일 공격 패턴
     [RequireComponent(typeof(EnemyHealth))]
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(SpriteAnimator))]

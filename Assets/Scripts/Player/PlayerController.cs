@@ -332,7 +332,7 @@ namespace Steam111
             StartCoroutine(DashRoutine());
         }
 
-        // 발 밑 노멀로 슬로프 접선 방향. 공중이면 false (호출 측이 Y를 중력에 맡김)
+        // 발 밑 노멀로 슬로프 접선 방향 체크, 공중이면 false (호출 측이 Y를 중력에 맡김)
         private bool TryGetSlopeDir(int dir, out Vector2 tangent)
         {
             RaycastHit2D hit = Physics2D.Raycast(groundCheck.position, Vector2.down, 0.5f, groundLayer | platformLayer);
@@ -436,8 +436,7 @@ namespace Steam111
             }
         }
 
-        // 플랫폼 콜라이더만 짧게 비활성하여 그 한 장만 뚫고 떨어지게 한다. (테스트 완료)
-        // 글로벌 IgnoreLayerCollision은 다른 플랫폼까지 영향 가서 회피
+        // 플랫폼 콜라이더만 짧게 비활성, 글로벌 IgnoreLayerCollision 은 다른 플랫폼까지 영향 가서 회피
         private IEnumerator DropThrough(Collider2D platform)
         {
             if (platform == null) yield break;

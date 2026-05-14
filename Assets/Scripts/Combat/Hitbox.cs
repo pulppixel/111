@@ -6,7 +6,7 @@ namespace Steam111
     // facing 방향 박스로 OverlapBox, 맞은 IDamageable에 데미지/넉백 적용
     public static class Hitbox
     {
-        // 재사용 버퍼, GC 회피용. 한 번에 16타겟 이상 검출되지 않도록 할 것.
+        // 재사용 버퍼, GC 회피용, 한 번에 16타겟 이상 검출되지 않는다.
         private static readonly Collider2D[] buffer = new Collider2D[16];
 
         // alreadyHit 넘기면 같은 스윙 내 중복 히트 차단 (null이면 매 호출 독립)
