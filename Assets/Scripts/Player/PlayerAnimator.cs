@@ -22,6 +22,8 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip runStartClip;
         // 달리기 종료 1회, 칼 뽑기, non-loop 필수
         [SerializeField] private SpriteAnimationClip runEndClip;
+        // 달리기가 이 시간 이상 지속돼야 전환 클립 재생, 짧은 Shift 연타 무시
+        [SerializeField] private float runCommitTime = 0.15f;
 
         [Header("I-Frame Blink")]
         [SerializeField] private float blinkRate = 12f;
@@ -29,8 +31,12 @@ namespace Steam111
 
         private SpriteAnimator anim;
         private SpriteRenderer sr;
-        // 달리기 진입/종료 1회 전환 클립 트리거용
+        // 달리기 진입 시각, runCommitTime 비교용
+        private float runEnterTime;
+        // 진입 시각 갱신 판정용 직전 달리기 상태
         private bool prevRunning;
+        // 칼 넣기를 재생한 "진짜 달리기" 인지, true 면 종료 시 칼 뽑기 재생
+        private bool runCommitted;
 
         private void Awake()
         {
@@ -57,10 +63,16 @@ namespace Steam111
                 sr.color = c;
             }
 
-            // 달리기 진입/종료 감지, 가드보다 먼저 잡아야 한 프레임짜리 변화 안 놓침
+            // 달리기 진입 시각 기록, runCommitTime 만큼 지속돼야 "진짜 달리기" 로 침
             bool running = controller.IsRunning;
-            bool runChanged = running != prevRunning;
+            if (running && !prevRunning) runEnterTime = Time.time;
             prevRunning = running;
+
+            // 액션/대시리커버리 중엔 커밋 해제, 그 액션이 칼 상태를 처리하니 종료 후 칼 뽑기 안 함
+            if (controller.CurrentAction != ActionState.None || controller.IsInDashRecovery)
+            {
+                runCommitted = false;
+            }
 
             // Wall cling 중엔 wall-slide 클립 재생, sprite 는 facing flip 으로 이미 벽 등진 상태
             if (controller.CurrentAction == ActionState.WallClinging)
@@ -81,20 +93,34 @@ namespace Steam111
                 return;
             }
 
-            // 달리기 진입 = 칼 넣기, 종료 = 칼 뽑기 1회, 공격 등으로 끝나면 위 가드가 먼저 return 해서 재생 안 됨
-            if (runChanged)
+            // 달리기 커밋 전환: runCommitTime 이상 지속되면 1회 칼 넣기, 커밋된 채 끝나면 1회 칼 뽑기
+            if (running)
             {
-                SpriteAnimationClip transition = running ? runStartClip : runEndClip;
-                if (transition != null)
+                if (!runCommitted && Time.time - runEnterTime >= runCommitTime)
                 {
-                    anim.Play(transition, restart: true);
-                    return;
+                    runCommitted = true;
+                    if (runStartClip != null)
+                    {
+                        anim.Play(runStartClip, restart: true);
+                        return;
+                    }
                 }
+                // 칼 넣기 재생 중이면 끝까지 유지
+                if (anim.CurrentClip == runStartClip && !anim.IsFinished) return;
             }
-            // 전환 클립 재생 중이면 끝날 때까지 locomotion 으로 안 덮음
-            if ((anim.CurrentClip == runStartClip || anim.CurrentClip == runEndClip) && !anim.IsFinished)
+            else
             {
-                return;
+                if (runCommitted)
+                {
+                    runCommitted = false;
+                    if (runEndClip != null)
+                    {
+                        anim.Play(runEndClip, restart: true);
+                        return;
+                    }
+                }
+                // 칼 뽑기 재생 중이면 끝까지 유지
+                if (anim.CurrentClip == runEndClip && !anim.IsFinished) return;
             }
 
             // 지상: 입력 또는 잔여 속도 둘 다 죽었을 때만 idle, 방향 전환 중 입력공백/속도0교차에 idle 끼어드는 것 차단
@@ -105,7 +131,8 @@ namespace Steam111
                 return;
             }
 
-            anim.Play(running && run != null ? run : walk);
+            // 커밋된 달리기만 run 루프, 커밋 전(가속 구간)이나 비달리기는 walk
+            anim.Play(running && runCommitted && run != null ? run : walk);
         }
     }
 }
