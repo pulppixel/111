@@ -91,11 +91,14 @@ MonoBehaviour:
   runSpeed: 8
   jumpForce: 14
   attackMoveMultiplier: 0.4
+  runRestartDelay: 0.15
   groundCheck: {fileID: 322307814143068176}
   groundCheckRadius: 0.12
   groundLayer:
     serializedVersion: 2
     m_Bits: 264
+  coyoteTime: 0.08
+  groundProbeDistance: 0.3
   platformLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -151,6 +154,10 @@ MonoBehaviour:
   fallYThreshold: -10
   respawnPoint: {fileID: 0}
   initialFacing: -1
+  jumpSfx: {fileID: 8300000, guid: 0f4f81333eab64aa8b34cf44064a10c0, type: 3}
+  dashSfx: {fileID: 8300000, guid: 25632a5c41cdb40ceadf994393b40942, type: 3}
+  landSfx: {fileID: 8300000, guid: b59a811a66362403e88ea1518176ca34, type: 3}
+  wallClingSfx: {fileID: 8300000, guid: 6038fe0dc30f3430481d6fd0f20228a8, type: 3}
 --- !u!114 &8067427367785938560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215,6 +222,10 @@ MonoBehaviour:
   impulseSource: {fileID: 6644138462833767984}
   hitStopDuration: 0.08
   vfxPrefab: {fileID: 224791095234652524, guid: 676bf08803f16805a94f37028a9f710f, type: 3}
+  swingSfx: {fileID: 8300000, guid: 7bc49362650c74422ae95cdba8f7d42d, type: 3}
+  skill1Sfx: {fileID: 8300000, guid: 96c914f36d3a74119a3ec2e14c425d3f, type: 3}
+  skill2CastSfx: {fileID: 8300000, guid: 06b42305cdc4749eaafec1f4bd5c3628, type: 3}
+  skill2LandingSfx: {fileID: 8300000, guid: bd91c9fdc877841c59536dc378758d91, type: 3}
 --- !u!114 &6188487447102254919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,6 +245,8 @@ MonoBehaviour:
   deathReloadDelay: 1
   deathClip: {fileID: 11400000, guid: 9c6ad697a80908bf0af99c848547224c, type: 2}
   impulseSource: {fileID: 6644138462833767984}
+  hurtSfx: {fileID: 8300000, guid: ec5b17d29eeae4d7fbddee3488fdad0f, type: 3}
+  deathSfx: {fileID: 8300000, guid: 355ac4f1099b145abb6fa454bb7fa3fe, type: 3}
 --- !u!114 &8082738856265377802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -255,6 +268,8 @@ MonoBehaviour:
   wallSlide: {fileID: 11400000, guid: 954284f89bd941ac8afb1ab5e2fffbf5, type: 2}
   runStartClip: {fileID: 11400000, guid: 2ff84e914687d2bb0bf0016ab2743b9f, type: 2}
   runEndClip: {fileID: 11400000, guid: 6a3593c54e7353cd9835464c535df34a, type: 2}
+  runCommitTime: 0.15
+  runStartSfx: {fileID: 8300000, guid: 0e4d71c4c288048ebb790e9091bc4b98, type: 3}
   blinkRate: 12
   blinkAlpha: 0.3
 --- !u!114 &2797527928098139056

@@ -30,6 +30,11 @@ namespace Steam111
         [SerializeField] private ParticleSystem hitParticlePrefab;
         [SerializeField] private Vector2 hitParticleOffset = Vector2.zero;
 
+        [Header("SFX")]
+        // 프리팹별로 다른 클립 가능, 슬라임/쥐/박쥐 각자 hit 사운드
+        [SerializeField] private AudioClip hitSfx;
+        [SerializeField] private AudioClip deathSfx;
+
         [Header("Spawn Intro (optional)")]
         [SerializeField] private bool useSpawnIntro = false;
         [SerializeField] private float spawnPhase1Duration = 0.15f;
@@ -133,11 +138,13 @@ namespace Steam111
             if (reaction != null) StopCoroutine(reaction);
             if (hp <= 0)
             {
+                Sfx.Play(deathSfx, 0.45f);
                 OnDied?.Invoke();
                 reaction = StartCoroutine(DieRoutine());
             }
             else
             {
+                Sfx.Play(hitSfx, 0.3f, 0.08f);
                 OnHurtTaken?.Invoke();
                 reaction = StartCoroutine(HurtRoutine());
             }

@@ -63,6 +63,8 @@ MonoBehaviour:
   suppressHurtAnim: 0
   hitParticlePrefab: {fileID: 2491683126497712846, guid: 00b667694bf103aed8e696a47bde5cb7, type: 3}
   hitParticleOffset: {x: 0.3, y: 0.6}
+  hitSfx: {fileID: 8300000, guid: 17d5a7845385a46bd90db21a29707e38, type: 3}
+  deathSfx: {fileID: 8300000, guid: d36137545631e4659b176571d1170786, type: 3}
   useSpawnIntro: 0
   spawnPhase1Duration: 0.15
   spawnPhase2Duration: 0.08
@@ -130,6 +132,8 @@ MonoBehaviour:
   phase2Attack2Weight: 0.75
   phase2Tint: {r: 1, g: 0.72, b: 0.72, a: 1}
   usePhase2Cinematic: 1
+  chestOpenSfx: {fileID: 8300000, guid: 00fe92ed231874315b5e4379ee280c4f, type: 3}
+  transformSfx: {fileID: 8300000, guid: b38e48c89cd8846da970cbe8f3cc355b, type: 3}
 --- !u!114 &3581429891179134205
 MonoBehaviour:
   m_ObjectHideFlags: 0

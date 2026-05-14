@@ -27,6 +27,10 @@ namespace Steam111
         // 피격 시 카메라 셰이크, 강도는 impulse 컴포넌트 쪽에서 설정
         [SerializeField] private CinemachineImpulseSource impulseSource;
 
+        [Header("SFX")]
+        [SerializeField] private AudioClip hurtSfx;
+        [SerializeField] private AudioClip deathSfx;
+
         private int currentHp;
         private bool dying;
         private PlayerController controller;
@@ -69,8 +73,16 @@ namespace Steam111
 
             if (impulseSource != null) impulseSource.GenerateImpulse();
 
-            if (currentHp <= 0) StartCoroutine(DieRoutine());
-            else StartCoroutine(HurtRoutine());
+            if (currentHp <= 0)
+            {
+                StartCoroutine(DieRoutine());
+            }
+            else
+            {
+                Sfx.Play(hurtSfx, 0.35f);
+                StartCoroutine(HurtRoutine());
+            }
+
             return true;
         }
 
@@ -131,6 +143,7 @@ namespace Steam111
         private IEnumerator DieRoutine()
         {
             dying = true;
+            Sfx.Play(deathSfx);
 
             // Dead state 진입 — PlayerAnimator 의 locomotion override 차단, deathClip 이 끝까지 재생
             controller.TrySetAction(ActionState.Dead);

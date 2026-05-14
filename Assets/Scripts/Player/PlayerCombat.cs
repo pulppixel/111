@@ -87,6 +87,13 @@ namespace Steam111
         // slash/impact 공용 VFX prefab, 클립별 slashVfx/impactVfx 슬롯이 비어있으면 skip
         [SerializeField] private OneShotVfx vfxPrefab;
 
+        [Header("SFX")]
+        // AttackRoutine 을 타는 모든 근접 공격 (지상/공중/대시/벽) 공용 swing
+        [SerializeField] private AudioClip swingSfx;
+        [SerializeField] private AudioClip skill1Sfx;
+        [SerializeField] private AudioClip skill2CastSfx;
+        [SerializeField] private AudioClip skill2LandingSfx;
+
         // 한 스윙 동안 이미 맞은 대상 추적, 스윙 시작 시 Clear로 재사용
         private readonly HashSet<IDamageable> swingHits = new();
 
@@ -240,6 +247,7 @@ namespace Steam111
             try
             {
                 anim.Play(clip, restart: true);
+                Sfx.Play(swingSfx, 0.7f, 0.08f);
                 swingHits.Clear();
                 int prevFrame = -1;
 
@@ -340,6 +348,7 @@ namespace Steam111
             controller.FaceInput();
             chainQueued = false;
             lastSkill1Time = Time.time;
+            Sfx.Play(skill1Sfx, 0.9f);
 
             // Phase 1 startup, Cast 모션, 이동 lock 은 Attacking state 가 처리
             anim.Play(knifeCastClip, restart: true);
@@ -380,6 +389,7 @@ namespace Steam111
             controller.FaceInput();
             chainQueued = false;
             lastSkill2Time = Time.time;
+            Sfx.Play(skill2CastSfx, 0.9f);
             int facing = controller.Facing;
             // 발동 시점 Grounded 캐싱, 공중 시전이면 rdy 동안 hover 유지 + hop 없음
             bool airCast = !controller.Grounded;
@@ -442,6 +452,7 @@ namespace Steam111
 
             // Phase 4 landing, 두꺼운 hit-stop + 얼음 폭발 VFX
             HitStop.Freeze(frostLandingHitStop);
+            Sfx.Play(skill2LandingSfx, 1f);
             Vector2 landingPos = (Vector2)transform.position + new Vector2(frostLandingVfxOffset.x * facing, frostLandingVfxOffset.y);
             SpawnVfx(frostLandingVfxClip, landingPos, frostLandingVfxScale);
 

@@ -63,6 +63,8 @@ MonoBehaviour:
   suppressHurtAnim: 0
   hitParticlePrefab: {fileID: 2491683126497712846, guid: 99a58ddc935f5d4b79f545f37a0395fe, type: 3}
   hitParticleOffset: {x: 0.3, y: 0.6}
+  hitSfx: {fileID: 8300000, guid: cd698cbb8589a46f58cf871e3a724c29, type: 3}
+  deathSfx: {fileID: 8300000, guid: d36137545631e4659b176571d1170786, type: 3}
   useSpawnIntro: 1
   spawnPhase1Duration: 0.15
   spawnPhase2Duration: 0.08

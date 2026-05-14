@@ -91,6 +91,12 @@ namespace Steam111
         // 인트로와 동일 패턴, transformClip 재생 동안 카메라 swap + 플레이어 입력/물리 정지
         [SerializeField] private bool usePhase2Cinematic = true;
 
+        [Header("SFX")]
+        // 인트로 상자 여는 순간 (openingClip)
+        [SerializeField] private AudioClip chestOpenSfx;
+        // 변신 순간 (transformClip), 인트로 + 페이즈2 공용
+        [SerializeField] private AudioClip transformSfx;
+
         private EnemyHealth health;
         private SpriteAnimator anim;
         private SpriteRenderer sr;
@@ -176,6 +182,7 @@ namespace Steam111
 
                 if (openingClip != null)
                 {
+                    Sfx.Play(chestOpenSfx, 0.9f);
                     anim.Play(openingClip, restart: true);
                     yield return new WaitUntil(() => anim.IsFinished);
                 }
@@ -185,6 +192,7 @@ namespace Steam111
 
                 if (transformClip != null)
                 {
+                    Sfx.Play(transformSfx, 1f);
                     anim.Play(transformClip, restart: true);
                     yield return new WaitUntil(() => anim.IsFinished);
                 }
@@ -425,6 +433,7 @@ namespace Steam111
             {
                 if (transformClip != null)
                 {
+                    Sfx.Play(transformSfx, 1f);
                     anim.Play(transformClip, restart: true);
                     yield return new WaitUntil(() => anim.IsFinished);
                 }

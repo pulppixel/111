@@ -24,6 +24,8 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip runEndClip;
         // 달리기가 이 시간 이상 지속돼야 전환 클립 재생, 짧은 Shift 연타 무시
         [SerializeField] private float runCommitTime = 0.15f;
+        // 달리기 커밋 순간 1회, 칼 넣는 소리 권장 (대시 whoosh 와는 다른 결)
+        [SerializeField] private AudioClip runStartSfx;
 
         [Header("I-Frame Blink")]
         [SerializeField] private float blinkRate = 12f;
@@ -99,6 +101,7 @@ namespace Steam111
                 if (!runCommitted && Time.time - runEnterTime >= runCommitTime)
                 {
                     runCommitted = true;
+                    Sfx.Play(runStartSfx, 0.6f);
                     if (runStartClip != null)
                     {
                         anim.Play(runStartClip, restart: true);

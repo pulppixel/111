@@ -74,6 +74,12 @@ namespace Steam111
         // 시작 시 바라보는 방향, -1 left / 1 right
         [SerializeField] private int initialFacing = -1;
 
+        [Header("SFX")]
+        [SerializeField] private AudioClip jumpSfx;
+        [SerializeField] private AudioClip dashSfx;
+        [SerializeField] private AudioClip landSfx;
+        [SerializeField] private AudioClip wallClingSfx;
+
         private Rigidbody2D rb;
         private SpriteAnimator anim;
         private PlayerHealth health;
@@ -81,6 +87,8 @@ namespace Steam111
         private Vector2 moveInput;
         private int facing;
         private bool grounded;
+        // 직전 frame grounded, airborne -> grounded 착지 순간 감지용
+        private bool wasGrounded;
         private bool dashing;
         private bool iFrameActive;
         private bool running;
@@ -189,6 +197,8 @@ namespace Steam111
             health = GetComponent<PlayerHealth>();
             defaultGravityScale = rb.gravityScale;
             facing = initialFacing >= 0 ? 1 : -1;
+            // 시작 시 지면 가정, 첫 frame 가짜 착지음 방지
+            wasGrounded = true;
 
             // Run은 이벤트(OnRun)가 release를 가끔 흘리는 케이스가 있어 폴링으로 직접 읽음
             runAction = GetComponent<PlayerInput>().actions.FindAction("Run");
@@ -216,6 +226,9 @@ namespace Steam111
             if (rawGrounded) lastGroundedTime = Time.time;
             // raw 접촉 놓쳐도 coyote 윈도우 안이면 grounded 유지
             grounded = rawGrounded || Time.time < lastGroundedTime + coyoteTime;
+            // airborne -> grounded 전환 1회 착지음, coyote 패딩이 작은 턱/계단은 걸러줌
+            if (!wasGrounded && grounded) Sfx.Play(landSfx, 0.6f);
+            wasGrounded = grounded;
 
             // Shift 홀드 폴링, 떼면 latch 해제, 홀드 중 + latch 없음 + 재시작 텀 지났을 때만 run
             bool runHeld = runAction != null && runAction.IsPressed();
@@ -292,6 +305,7 @@ namespace Steam111
                     facing = -desiredSide;
                     rb.linearVelocity = Vector2.zero;
                     rb.gravityScale = 0f;
+                    Sfx.Play(wallClingSfx, 0.7f);
                     return;
                 }
             }
@@ -347,6 +361,7 @@ namespace Steam111
                 wv.y = wallJumpUp;
                 facing = -wallSide;
                 rb.linearVelocity = wv;
+                Sfx.Play(jumpSfx, 0.6f);
                 // wall 방향 input 짧게 잠금, away 방향 입력은 정상, 자연스러운 분리 시간
                 wallJumpAwayDir = -wallSide;
                 wallJumpInputLockUntil = Time.time + wallJumpInputLock;
@@ -371,6 +386,7 @@ namespace Steam111
             Vector2 v = rb.linearVelocity;
             v.y = jumpForce;
             rb.linearVelocity = v;
+            Sfx.Play(jumpSfx, 0.6f);
             // coyote 소비, 점프 직후 윈도우 남아 재점프되는 것 차단
             lastGroundedTime = -999f;
         }
@@ -382,6 +398,7 @@ namespace Steam111
             if (Time.time < lastDashTime + dashCooldown) return;
             if (!TrySetAction(ActionState.Dashing)) return;
             FaceInput();
+            Sfx.Play(dashSfx, 0.8f);
             StartCoroutine(DashRoutine());
         }
 
