@@ -13,9 +13,19 @@ MonoBehaviour:
   m_Name: Player_Swrd-Drw
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SpriteAnimationClip
   frames:
-    - {fileID: 21300000, guid: a903d6c6e904e4f16886a29083d8794e, type: 3}
-    - {fileID: 21300000, guid: 0d89b71e1de7c5c848d5c66dcb4face8, type: 3}
-    - {fileID: 21300000, guid: da04a43b3ea0f8cdb88efb864be9901b, type: 3}
-    - {fileID: 21300000, guid: 01fe7a055ff2bd4f59e73b36920b2be9, type: 3}
-  fps: 12
+  - {fileID: 21300000, guid: a903d6c6e904e4f16886a29083d8794e, type: 3}
+  - {fileID: 21300000, guid: 0d89b71e1de7c5c848d5c66dcb4face8, type: 3}
+  - {fileID: 21300000, guid: da04a43b3ea0f8cdb88efb864be9901b, type: 3}
+  - {fileID: 21300000, guid: 01fe7a055ff2bd4f59e73b36920b2be9, type: 3}
   loop: 0
+  fps: 16
+  damage: 10
+  hitFrames: 
+  hitBoxOffset: {x: 1, y: 0.5}
+  hitBoxSize: {x: 1, y: 1}
+  knockback: {x: 6, y: 0}
+  slashVfx: {fileID: 0}
+  impactVfx: {fileID: 0}
+  vfxScale: 1
+  slashOffset: {x: 0, y: 0}
+  impactOffset: {x: 0, y: 0}

@@ -15,11 +15,13 @@ namespace Steam111
         [SerializeField] private float runSpeed = 8f;
         [SerializeField] private float jumpForce = 14f;
         [SerializeField, Range(0f, 1f)] private float attackMoveMultiplier = 0.3f;
+        [SerializeField] private float runRestartDelay = 0.15f;
 
         [Header("Ground Check")]
         [SerializeField] private Transform groundCheck;
         [SerializeField] private float groundCheckRadius = 0.12f;
         [SerializeField] private LayerMask groundLayer;
+        [SerializeField] private float coyoteTime = 0.08f;
 
         [Header("One-Way Platform Drop")]
         [SerializeField] private LayerMask platformLayer; // One-way Platform 체크용
@@ -82,6 +84,10 @@ namespace Steam111
         private bool running;
         // 공격/Hurt/Dodge/WallCling 진입으로 run 캔슬되면 latch on, Shift release 까지 재발진 차단
         private bool runCancelLatch;
+        // 이 시각 이후에만 run 재시작 허용, 종료 시점 + runRestartDelay 로 세팅
+        private float runReadyTime;
+        // 마지막으로 지면 접촉한 시각, coyote 윈도우 판정용
+        private float lastGroundedTime = -999f;
         private int wallSide;
         private float wallClingStartTime;
         private int lastWallSide;
@@ -199,12 +205,17 @@ namespace Steam111
 
         private void FixedUpdate()
         {
-            grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+            // raw 접촉이 false 여도 coyote 윈도우 안이면 grounded 유지, 언덕 마루 1~2 프레임 놓침 흡수
+            bool rawGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+            if (rawGrounded) lastGroundedTime = Time.time;
+            grounded = rawGrounded || Time.time < lastGroundedTime + coyoteTime;
 
-            // Shift 홀드 폴링, 떼면 latch 해제, 홀드 중 + latch 없을 때만 run
+            // Shift 홀드 폴링, 떼면 latch 해제, 홀드 중 + latch 없음 + 재시작 텀 지났을 때만 run
             bool runHeld = runAction != null && runAction.IsPressed();
             if (!runHeld) runCancelLatch = false;
-            running = runHeld && !runCancelLatch;
+            bool canRun = runHeld && !runCancelLatch && Time.time >= runReadyTime;
+            if (running && !canRun) runReadyTime = Time.time + runRestartDelay;
+            running = canRun;
 
             // 낙사 라인 아래로 떨어지면 낙사 데미지 후 리스폰
             if (health.IsAlive && transform.position.y < fallYThreshold)
@@ -344,6 +355,7 @@ namespace Steam111
                 Collider2D platform = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, platformLayer);
                 if (platform != null)
                 {
+                    lastGroundedTime = -999f;
                     StartCoroutine(DropThrough(platform));
                     return;
                 }
@@ -352,6 +364,8 @@ namespace Steam111
             Vector2 v = rb.linearVelocity;
             v.y = jumpForce;
             rb.linearVelocity = v;
+            // coyote 소비, 점프 직후 윈도우 남아 재점프되는 것 차단
+            lastGroundedTime = -999f;
         }
 
         private void OnDash(InputValue value)

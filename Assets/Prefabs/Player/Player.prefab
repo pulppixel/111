@@ -134,7 +134,7 @@ MonoBehaviour:
   decelRate: 50
   facingCommitSpeed: 0.7
   runAccelRate: 25
-  runDecelRate: 20
+  runDecelRate: 30
   runFacingCommitSpeed: 3.5
   wallCheckDistance: 0.4
   wallCheckHeadHeight: 1.5
@@ -253,6 +253,8 @@ MonoBehaviour:
   jump: {fileID: 11400000, guid: b4debe311e13e976797f02cec1098596, type: 2}
   fall: {fileID: 11400000, guid: bc2ea228aaa20b9c882121853ea524b5, type: 2}
   wallSlide: {fileID: 11400000, guid: 954284f89bd941ac8afb1ab5e2fffbf5, type: 2}
+  runStartClip: {fileID: 11400000, guid: 2ff84e914687d2bb0bf0016ab2743b9f, type: 2}
+  runEndClip: {fileID: 11400000, guid: 6a3593c54e7353cd9835464c535df34a, type: 2}
   blinkRate: 12
   blinkAlpha: 0.3
 --- !u!114 &2797527928098139056
