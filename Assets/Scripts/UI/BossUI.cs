@@ -6,7 +6,6 @@ using UnityEngine.UI;
 namespace Steam111
 {
     // 보스 체력바 + 페이즈 라벨, BossAI 의 인트로/페이즈 이벤트로 등장/전환
-    // 보스는 WaveManager 가 instantiate 하므로 인스펙터 ref 못 박음, scene 검색 polling
     public class BossUI : MonoBehaviour
     {
         private BossAI bossAI;

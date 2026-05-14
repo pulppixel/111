@@ -50,6 +50,7 @@ namespace Steam111
             currentHp = maxHp;
         }
 
+        // HpBar 등 구독자가 OnEnable 에 등록한 뒤 첫 갱신 호출, Awake 호출 시 구독자 미정 race 회피
         private void Start()
         {
             OnHpChanged?.Invoke(currentHp, maxHp);

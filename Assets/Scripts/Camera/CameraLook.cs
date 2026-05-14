@@ -31,7 +31,8 @@ namespace Steam111
         private void Update()
         {
             float inputY = player.MoveInputY;
-            bool inputActive = Mathf.Abs(inputY) > 0.5f;
+            bool horizontalIdle = Mathf.Abs(player.MoveInputX) < 0.1f;
+            bool inputActive = Mathf.Abs(inputY) > 0.5f && horizontalIdle;
             bool canLook = !groundedOnly || player.Grounded;
             bool engaged = inputActive && canLook;
 

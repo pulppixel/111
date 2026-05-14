@@ -26,7 +26,7 @@ namespace Steam111
             // 인터미션 중앙에 표시될 라벨, 예: "WAVE 1" 또는 "BOSS"
             public string label = "WAVE";
             public List<SpawnEntry> spawns = new();
-            // wave 시작 직전 비활성화, 보스 wave 에 공중 발판 그룹 박는 식
+            // wave 시작 직전 비활성화
             public GameObject[] disableOnStart;
             // wave 시작 직전 활성화, 보스 전용 평지 arena 또는 미리 배치한 보스 인스턴스 등
             public GameObject[] enableOnStart;

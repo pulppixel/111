@@ -35,6 +35,7 @@ namespace Steam111
             return applied;
         }
 
+        // trigger collider 자체 또는 attached Rigidbody2D 의 GO 에서 IDamageable 검색, 자식 hurtbox + 본체 양쪽 hookup
         private static bool TryFindDamageable(Collider2D c, out IDamageable d)
         {
             if (c.TryGetComponent(out d)) return true;

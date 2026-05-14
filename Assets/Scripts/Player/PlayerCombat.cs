@@ -235,7 +235,7 @@ namespace Steam111
 
                 while (!anim.IsFinished)
                 {
-                    // 외부 상태 전이 시 즉시 종료, 잔여 hit frame 차단
+                    // 외부 상태 전환 시 즉시 종료, 잔여 hit frame 차단
                     if (controller.CurrentAction != ActionState.Attacking) yield break;
                     ProcessHitFrame(clip, ref prevFrame);
                     yield return null;
@@ -250,7 +250,7 @@ namespace Steam111
                     yield break;
                 }
 
-                // Attacking일 때만 None 복귀, 외부 전이 결과 보존
+                // Attacking일 때만 None 복귀, 외부 전환 결과 보존
                 if (controller.CurrentAction == ActionState.Attacking)
                 {
                     controller.TrySetAction(ActionState.None);
@@ -270,7 +270,7 @@ namespace Steam111
             controller.FaceInput();
             chainQueued = false;
 
-            // 다이브 전 구간 무적, finally 로 yield break / 외부 전이 시에도 cleanup 보장 (영구 무적 방지)
+            // 다이브 전 구간 무적, finally 로 yield break / 외부 전환 시에도 cleanup 보장 (영구 무적 방지)
             controller.SetActiveIFrame(true);
             try
             {
@@ -305,7 +305,7 @@ namespace Steam111
                     while (!anim.IsFinished)
                     {
                         if (controller.CurrentAction != ActionState.Attacking) yield break;
-                        // Phase 3 진입 시 1회 impulse 따로 발화, hit 마다 추가 impulse 는 X
+                        // Phase 3 진입 시 1회 impulse 따로 호출, hit 마다 추가 impulse 는 X
                         ProcessHitFrame(diveEndClip, ref prevFrame, useImpulse: false);
                         yield return null;
                     }

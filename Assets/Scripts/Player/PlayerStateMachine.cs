@@ -2,13 +2,13 @@ using System.Collections.Generic;
 
 namespace Steam111
 {
-    // 플레이어 액션 상태 보유 + 전이 허용 여부 검증
+    // 플레이어 액션 상태 보유 + 전환 허용 여부 검증
     public class PlayerStateMachine
     {
         private ActionState current = ActionState.None;
         public ActionState Current => current;
 
-        // 각 상태에서 전이 허용된 다음 상태들 (Dead 는 어디서든 진입 가능, terminal)
+        // 각 상태에서 전환 허용된 다음 상태들 (Dead 는 어디서든 진입 가능, terminal)
         private static readonly Dictionary<ActionState, HashSet<ActionState>> allowed = new()
         {
             { ActionState.None, new HashSet<ActionState> { ActionState.Attacking, ActionState.Hurt, ActionState.Dashing, ActionState.Dead, ActionState.WallClinging } },

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Steam111
 {
-    // 적 공용 체력 / 피격 / 사망, AI 가 OnHurtTaken / OnDied 로 상태 전이
+    // 적 공용 체력 / 피격 / 사망, AI 가 OnHurtTaken / OnDied 로 상태 전환
     [RequireComponent(typeof(SpriteAnimator), typeof(SpriteRenderer), typeof(Rigidbody2D))]
     public class EnemyHealth : MonoBehaviour, IDamageable
     {

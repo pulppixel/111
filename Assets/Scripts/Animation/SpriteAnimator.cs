@@ -67,7 +67,7 @@ namespace Steam111
                     }
                     else
                     {
-                        // 끝 프레임 유지, 컨트롤러가 IsFinished 보고 전이
+                        // 끝 프레임 유지, 컨트롤러가 IsFinished 보고 전환
                         frameIndex = current.frames.Length - 1;
                         finished = true;
                         break;

@@ -160,6 +160,7 @@ namespace Steam111
             walkAction = GetComponent<PlayerInput>().actions.FindAction("Walk");
         }
 
+        // dash 코루틴 도중 비활성화되어도 iframe / locomotion lock 이 안 끌리도록 강제 클린업
         private void OnDisable()
         {
             dashing = false;
@@ -191,7 +192,7 @@ namespace Steam111
                 return;
             }
 
-            // 외부 state 전이 (Hurt/Dead/Attacking 진입) 로 cling 빠져나갔으면 cleanup
+            // 외부 state 전환 (Hurt/Dead/Attacking 진입) 로 cling 빠져나갔으면 cleanup
             if (wallSide != 0 && sm.Current != ActionState.WallClinging)
             {
                 CleanupWallCling();
@@ -365,7 +366,7 @@ namespace Steam111
             sm.TrySet(ActionState.None);
         }
 
-        // wallSide 기록 + cooldown 시작 + gravity 복구, 능동 release 와 외부 state 전이 양쪽에서 호출
+        // wallSide 기록 + cooldown 시작 + gravity 복구, 능동 release 와 외부 state 전환 양쪽에서 호출
         private void CleanupWallCling()
         {
             if (wallSide != 0)
