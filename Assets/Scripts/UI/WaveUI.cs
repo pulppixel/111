@@ -65,7 +65,8 @@ namespace Steam111
         {
             hideCount = hideEnemyCount;
             waveLabel.text = $"Wave {idx + 1} / {manager.TotalWaves}";
-            // intermission 라벨 뜨는 동안 카운터 숨김, 첫 스폰 때 다시 표시
+            // intermission 라벨 뜨는 동안 HUD 숨김, 첫 스폰 때 다시 표시
+            waveLabel.gameObject.SetActive(false);
             enemyCountLabel.gameObject.SetActive(false);
             if (intermissionRoutine != null) StopCoroutine(intermissionRoutine);
             intermissionRoutine = StartCoroutine(FlashIntermission(label));
@@ -73,7 +74,8 @@ namespace Steam111
 
         private void HandleCountChanged(int aliveCount, int spawnedTotal, int waveTotal)
         {
-            // 첫 스폰 시점에 카운터 노출, 보스 wave 는 hideCount 로 계속 숨김
+            // 첫 스폰 시점에 HUD 노출, 보스 wave 는 hideCount 로 계속 숨김
+            waveLabel.gameObject.SetActive(!hideCount);
             enemyCountLabel.gameObject.SetActive(!hideCount);
             // remaining = 미스폰 + 살아있는 = waveTotal - 처치된
             int remaining = waveTotal - (spawnedTotal - aliveCount);
