@@ -75,8 +75,7 @@ namespace Steam111
         {
             base.HandleDied();
             // 사망 후 ground 안착 위해 본체 콜라이더 solid 화, 살아있을 때만 Platform 통과
-            var col = GetComponent<Collider2D>();
-            if (col != null) col.isTrigger = false;
+            GetComponent<Collider2D>().isTrigger = false;
         }
 
         // 카이팅 패턴, Recover 후 곧장 Idle 가지 않고 후퇴

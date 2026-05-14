@@ -11,7 +11,7 @@ namespace Steam111
     {
         [Header("References")]
         [SerializeField] private PlayerController player;
-        [SerializeField] private CinemachineCameraOffset cameraOffset;
+        private CinemachineCameraOffset cameraOffset;
 
         [Header("Look Behavior")]
         [SerializeField] private float holdDelay = 0.8f; // 입력 후 카메라 올라갈 때 까지의 시간 (이거 이하면 무시)
@@ -26,19 +26,7 @@ namespace Steam111
 
         private void Awake()
         {
-            if (cameraOffset == null)
-            {
-                cameraOffset = GetComponent<CinemachineCameraOffset>();
-            }
-        }
-
-        private void Start()
-        {
-            if (player == null)
-            {
-                Debug.LogWarning("[CameraLook] PlayerController 미할당 — 인스펙터에서 드래그");
-                enabled = false;
-            }
+            cameraOffset = GetComponent<CinemachineCameraOffset>();
         }
 
         private void Update()

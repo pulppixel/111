@@ -34,45 +34,35 @@ namespace Steam111
 
         private void Awake()
         {
-            if (victoryPanel != null) victoryPanel.SetActive(false);
-            if (gameOverPanel != null) gameOverPanel.SetActive(false);
+            victoryPanel.SetActive(false);
+            gameOverPanel.SetActive(false);
             SetAlpha(intermissionLabel, 0f);
         }
 
         private void OnEnable()
         {
-            if (manager != null)
-            {
-                manager.OnWaveStart += HandleWaveStart;
-                manager.OnAliveCountChanged += HandleCountChanged;
-                manager.OnVictory += HandleVictory;
-            }
-
-            if (playerHealth != null) playerHealth.OnDied += HandleGameOver;
-
-            if (restartButton != null) restartButton.onClick.AddListener(Restart);
-            if (gameOverRestartButton != null) gameOverRestartButton.onClick.AddListener(Restart);
+            manager.OnWaveStart += HandleWaveStart;
+            manager.OnAliveCountChanged += HandleCountChanged;
+            manager.OnVictory += HandleVictory;
+            playerHealth.OnDied += HandleGameOver;
+            restartButton.onClick.AddListener(Restart);
+            gameOverRestartButton.onClick.AddListener(Restart);
         }
 
         private void OnDisable()
         {
-            if (manager != null)
-            {
-                manager.OnWaveStart -= HandleWaveStart;
-                manager.OnAliveCountChanged -= HandleCountChanged;
-                manager.OnVictory -= HandleVictory;
-            }
-
-            if (playerHealth != null) playerHealth.OnDied -= HandleGameOver;
-
-            if (restartButton != null) restartButton.onClick.RemoveListener(Restart);
-            if (gameOverRestartButton != null) gameOverRestartButton.onClick.RemoveListener(Restart);
+            manager.OnWaveStart -= HandleWaveStart;
+            manager.OnAliveCountChanged -= HandleCountChanged;
+            manager.OnVictory -= HandleVictory;
+            playerHealth.OnDied -= HandleGameOver;
+            restartButton.onClick.RemoveListener(Restart);
+            gameOverRestartButton.onClick.RemoveListener(Restart);
         }
 
         private void HandleWaveStart(int idx, string label, bool hideEnemyCount)
         {
-            if (waveLabel != null) waveLabel.text = $"Wave {idx + 1} / {manager.TotalWaves}";
-            if (enemyCountLabel != null) enemyCountLabel.gameObject.SetActive(!hideEnemyCount);
+            waveLabel.text = $"Wave {idx + 1} / {manager.TotalWaves}";
+            enemyCountLabel.gameObject.SetActive(!hideEnemyCount);
             if (intermissionRoutine != null) StopCoroutine(intermissionRoutine);
             intermissionRoutine = StartCoroutine(FlashIntermission(label));
         }
@@ -80,21 +70,18 @@ namespace Steam111
         private void HandleCountChanged(int aliveCount, int spawnedTotal, int waveTotal)
         {
             // remaining = 미스폰 + 살아있는 = waveTotal - 처치된
-            if (enemyCountLabel != null)
-            {
-                int remaining = waveTotal - (spawnedTotal - aliveCount);
-                enemyCountLabel.text = $"Enemies: {remaining} / {waveTotal}";
-            }
+            int remaining = waveTotal - (spawnedTotal - aliveCount);
+            enemyCountLabel.text = $"Enemies: {remaining} / {waveTotal}";
         }
 
         private void HandleVictory()
         {
-            if (victoryPanel != null) victoryPanel.SetActive(true);
+            victoryPanel.SetActive(true);
         }
 
         private void HandleGameOver()
         {
-            if (gameOverPanel != null) gameOverPanel.SetActive(true);
+            gameOverPanel.SetActive(true);
         }
 
         private void Restart()
@@ -104,7 +91,6 @@ namespace Steam111
 
         private IEnumerator FlashIntermission(string label)
         {
-            if (intermissionLabel == null) yield break;
             intermissionLabel.text = label;
 
             float t = 0f;
@@ -133,7 +119,6 @@ namespace Steam111
 
         private static void SetAlpha(TMP_Text text, float a)
         {
-            if (text == null) return;
             Color c = text.color;
             c.a = a;
             text.color = c;

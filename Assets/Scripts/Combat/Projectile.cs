@@ -41,7 +41,7 @@ namespace Steam111
         public void Launch(int facingDir)
         {
             dir = facingDir >= 0 ? 1 : -1;
-            if (sr != null) sr.flipX = dir == -1;
+            sr.flipX = dir == -1;
             rb.linearVelocity = new Vector2(speed * dir, 0f);
             if (flightClip != null) anim.Play(flightClip, restart: true);
         }
@@ -93,7 +93,7 @@ namespace Steam111
             exploded = true;
             rb.linearVelocity = Vector2.zero;
             rb.bodyType = RigidbodyType2D.Kinematic;
-            if (col != null) col.enabled = false;
+            col.enabled = false;
             if (impulseSource != null) impulseSource.GenerateImpulse();
 
             if (explosionClip != null)

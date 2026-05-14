@@ -38,20 +38,13 @@ namespace Steam111
 
         private void Awake()
         {
-            if (canvasGroup != null)
-            {
-                canvasGroup.alpha = 0f;
-                canvasGroup.blocksRaycasts = false;
-                canvasGroup.interactable = false;
-            }
-
-            if (phaseLabel != null) SetAlpha(phaseLabel, 0f);
-            if (nameLabel != null) nameLabel.text = nameText;
-            if (fillImage != null)
-            {
-                fillImage.fillAmount = 1f;
-                fillImage.color = phase1Color;
-            }
+            canvasGroup.alpha = 0f;
+            canvasGroup.blocksRaycasts = false;
+            canvasGroup.interactable = false;
+            SetAlpha(phaseLabel, 0f);
+            nameLabel.text = nameText;
+            fillImage.fillAmount = 1f;
+            fillImage.color = phase1Color;
         }
 
         private void OnDisable()
@@ -62,11 +55,7 @@ namespace Steam111
         private void Update()
         {
             if (!bound) TryBind();
-
-            if (fillImage != null)
-            {
-                fillImage.fillAmount = Mathf.MoveTowards(fillImage.fillAmount, targetFill, fillLerpSpeed * Time.deltaTime);
-            }
+            fillImage.fillAmount = Mathf.MoveTowards(fillImage.fillAmount, targetFill, fillLerpSpeed * Time.deltaTime);
         }
 
         private void TryBind()
@@ -78,53 +67,37 @@ namespace Steam111
 
             bossAI.OnIntroComplete += HandleIntroComplete;
             bossAI.OnPhase2Entered += HandlePhase2Entered;
-            if (bossHealth != null)
-            {
-                bossHealth.OnHurtTaken += HandleHurtTaken;
-                bossHealth.OnDied += HandleDied;
-            }
-
+            bossHealth.OnHurtTaken += HandleHurtTaken;
+            bossHealth.OnDied += HandleDied;
             bound = true;
         }
 
         private void Unbind()
         {
-            if (bossAI != null)
-            {
-                bossAI.OnIntroComplete -= HandleIntroComplete;
-                bossAI.OnPhase2Entered -= HandlePhase2Entered;
-            }
-
-            if (bossHealth != null)
-            {
-                bossHealth.OnHurtTaken -= HandleHurtTaken;
-                bossHealth.OnDied -= HandleDied;
-            }
-
+            bossAI.OnIntroComplete -= HandleIntroComplete;
+            bossAI.OnPhase2Entered -= HandlePhase2Entered;
+            bossHealth.OnHurtTaken -= HandleHurtTaken;
+            bossHealth.OnDied -= HandleDied;
             bound = false;
         }
 
         private void HandleIntroComplete()
         {
-            if (canvasGroup != null) canvasGroup.blocksRaycasts = true;
+            canvasGroup.blocksRaycasts = true;
             targetFill = 1f;
-            if (fillImage != null)
-            {
-                fillImage.fillAmount = 1f;
-                fillImage.color = phase1Color;
-            }
-
+            fillImage.fillAmount = 1f;
+            fillImage.color = phase1Color;
             StartCoroutine(FadeIn());
         }
 
         private void HandleHurtTaken()
         {
-            if (bossHealth != null) targetFill = bossHealth.HpRatio;
+            targetFill = bossHealth.HpRatio;
         }
 
         private void HandlePhase2Entered()
         {
-            if (fillImage != null) fillImage.color = phase2Color;
+            fillImage.color = phase2Color;
             StartCoroutine(FlashPhaseLabel());
         }
 
@@ -136,7 +109,6 @@ namespace Steam111
 
         private IEnumerator FadeIn()
         {
-            if (canvasGroup == null) yield break;
             float t = 0f;
             while (t < fadeInDuration)
             {
@@ -150,7 +122,6 @@ namespace Steam111
 
         private IEnumerator FadeOut()
         {
-            if (canvasGroup == null) yield break;
             float t = 0f;
             float start = canvasGroup.alpha;
             while (t < fadeOutDuration)
@@ -161,13 +132,12 @@ namespace Steam111
             }
 
             canvasGroup.alpha = 0f;
-            if (canvasGroup != null) canvasGroup.blocksRaycasts = false;
+            canvasGroup.blocksRaycasts = false;
         }
 
         // PHASE 2 텍스트 펄스 1회, 슬로모션 cinematic 중에도 보이게 unscaled 시간
         private IEnumerator FlashPhaseLabel()
         {
-            if (phaseLabel == null) yield break;
             phaseLabel.text = phase2Text;
 
             float t = 0f;

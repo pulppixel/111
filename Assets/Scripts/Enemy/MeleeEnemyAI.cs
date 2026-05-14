@@ -34,10 +34,7 @@ namespace Steam111
 
         private void FixedUpdate()
         {
-            if (groundCheck != null)
-            {
-                grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-            }
+            grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         }
 
         private void Update()

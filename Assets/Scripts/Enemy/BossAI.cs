@@ -236,7 +236,6 @@ namespace Steam111
         private void SetPhysicalActive(bool on)
         {
             rb.simulated = on;
-            if (cachedColliders == null) return;
             for (int i = 0; i < cachedColliders.Length; i++)
             {
                 if (cachedColliders[i] != null) cachedColliders[i].enabled = on;
@@ -246,10 +245,7 @@ namespace Steam111
         private void FixedUpdate()
         {
             if (state == State.Intro || state == State.Dead || inPhase2Transition) return;
-            if (groundCheck != null)
-            {
-                grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-            }
+            grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         }
 
         private void Update()

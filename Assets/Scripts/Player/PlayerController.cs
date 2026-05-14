@@ -157,8 +157,7 @@ namespace Steam111
             facing = initialFacing >= 0 ? 1 : -1;
 
             // Walk는 이벤트(OnWalk)가 release를 가끔 흘리는 케이스가 있어 폴링으로 직접 읽음
-            var pi = GetComponent<PlayerInput>();
-            if (pi != null) walkAction = pi.actions.FindAction("Walk");
+            walkAction = GetComponent<PlayerInput>().actions.FindAction("Walk");
         }
 
         private void OnDisable()
@@ -174,10 +173,9 @@ namespace Steam111
             grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
             // 낙사 라인 아래로 떨어지면 낙사 데미지 후 리스폰
-            if (health != null && health.IsAlive && transform.position.y < fallYThreshold)
+            if (health.IsAlive && transform.position.y < fallYThreshold)
             {
-                Vector3 spawn = respawnPoint != null ? respawnPoint.position : Vector3.zero;
-                health.TakeFallDamage(spawn);
+                health.TakeFallDamage(respawnPoint.position);
                 return;
             }
 

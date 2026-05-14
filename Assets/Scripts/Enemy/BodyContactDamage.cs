@@ -15,8 +15,7 @@ namespace Steam111
 
         private void Reset()
         {
-            var c = GetComponent<Collider2D>();
-            if (c != null) c.isTrigger = true;
+            GetComponent<Collider2D>().isTrigger = true;
         }
 
         private void OnTriggerStay2D(Collider2D other)

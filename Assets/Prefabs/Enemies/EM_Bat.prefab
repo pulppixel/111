@@ -62,7 +62,7 @@ MonoBehaviour:
   knockbackResistance: 0
   suppressHurtAnim: 0
   hitParticlePrefab: {fileID: 2491683126497712846, guid: 99a58ddc935f5d4b79f545f37a0395fe, type: 3}
-  hitParticleOffset: {x: 0.5, y: 0.5}
+  hitParticleOffset: {x: 0.3, y: 0.6}
   useSpawnIntro: 1
   spawnPhase1Duration: 0.15
   spawnPhase2Duration: 0.08

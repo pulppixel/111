@@ -58,11 +58,11 @@ PrefabInstance:
       objectReference: {fileID: 2491683126497712846, guid: 16221917af40d3404be9273b63bcb516, type: 3}
     - target: {fileID: 3816197559994457171, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: hitParticleOffset.x
-      value: 0.5
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 3816197559994457171, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: hitParticleOffset.y
-      value: 0.5
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 6415062754025677537, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       propertyPath: m_Sprite
@@ -104,16 +104,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.RangedEnemyAI
   aggroRange: 10
-  shootRange: 5
   deAggroMultiplier: 2.5
+  verticalAttackTolerance: 1.5
   playerMask:
     serializedVersion: 2
     m_Bits: 64
-  groundCheck: {fileID: 6202645789693846706}
-  groundCheckRadius: 0.12
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 264
   idleMinHold: 0.5
   idleMaxHold: 1.5
   wanderSpeed: 1
@@ -121,20 +116,25 @@ MonoBehaviour:
   wanderMaxHold: 2
   wanderRange: 2
   chaseSpeed: 2.5
-  verticalAttackTolerance: 1.5
   telegraphDuration: 0.7
-  activeDuration: 0.2
   recoverDuration: 0.8
-  projectilePrefab: {fileID: 6661182383737777618, guid: 3af129fd297784c1aaa2ca1a7064805a, type: 3}
-  muzzleOffset: {x: 0.2, y: 0.6}
   telegraphScale: 1.1
-  shootDelay: 0.15
   hurtStunDuration: 0.45
   idleClip: {fileID: 11400000, guid: c051c1db7a130ed7fac392b5450006d0, type: 2}
   moveClip: {fileID: 11400000, guid: b1fddb4c21b85d2f38e3464fcdf82a79, type: 2}
   telegraphClip: {fileID: 0}
   attackClip: {fileID: 11400000, guid: e009c353032555e63992bbca711ba7eb, type: 2}
   recoverClip: {fileID: 0}
+  shootRange: 5
+  activeDuration: 0.2
+  projectilePrefab: {fileID: 6661182383737777618, guid: 3af129fd297784c1aaa2ca1a7064805a, type: 3}
+  muzzleOffset: {x: 0.2, y: 0.6}
+  shootDelay: 0.15
+  groundCheck: {fileID: 6202645789693846706}
+  groundCheckRadius: 0.12
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 264
 --- !u!4 &6202645789693846706 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5469322488067103422, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}

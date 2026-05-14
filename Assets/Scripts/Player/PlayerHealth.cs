@@ -135,7 +135,7 @@ namespace Steam111
             controller.TrySetAction(ActionState.Dead);
 
             // 입력 차단, 추가 액션 진입 방지
-            if (playerInput != null) playerInput.enabled = false;
+            playerInput.enabled = false;
 
             if (deathClip != null)
             {
