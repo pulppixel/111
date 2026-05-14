@@ -22,6 +22,8 @@ namespace Steam111
         [SerializeField] private float groundCheckRadius = 0.12f;
         [SerializeField] private LayerMask groundLayer;
         [SerializeField] private float coyoteTime = 0.08f;
+        // 발밑 이 거리 안에 지면 있으면 grounded, 언덕/계단에서 표면이 살짝 내려가도 붙어있게
+        [SerializeField] private float groundProbeDistance = 0.3f;
 
         [Header("One-Way Platform Drop")]
         [SerializeField] private LayerMask platformLayer; // One-way Platform 체크용
@@ -205,9 +207,14 @@ namespace Steam111
 
         private void FixedUpdate()
         {
-            // raw 접촉이 false 여도 coyote 윈도우 안이면 grounded 유지, 언덕 마루 1~2 프레임 놓침 흡수
-            bool rawGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+            // 발 원 접촉 또는 (솟는 중 아닐 때) 발밑 probe 거리 내 지면 = rawGrounded, 언덕/계단 표면 이탈 흡수
+            // probe 를 vy 가드로 막아 점프 직후 지면이 probe 안에 남아 grounded 되살아나는 (더블점프) 것 차단
+            bool touchingGround = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+            bool probeGround = rb.linearVelocity.y <= 0.1f
+                && Physics2D.Raycast(groundCheck.position, Vector2.down, groundProbeDistance, groundLayer).collider != null;
+            bool rawGrounded = touchingGround || probeGround;
             if (rawGrounded) lastGroundedTime = Time.time;
+            // raw 접촉 놓쳐도 coyote 윈도우 안이면 grounded 유지
             grounded = rawGrounded || Time.time < lastGroundedTime + coyoteTime;
 
             // Shift 홀드 폴링, 떼면 latch 해제, 홀드 중 + latch 없음 + 재시작 텀 지났을 때만 run
@@ -498,6 +505,7 @@ namespace Steam111
             {
                 Gizmos.color = grounded ? Color.green : Color.red;
                 Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+                Gizmos.DrawLine(groundCheck.position, groundCheck.position + Vector3.down * groundProbeDistance);
             }
 
             // Wall raycast 시각화 (head/foot, 좌우 각각)
