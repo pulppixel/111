@@ -3698,7 +3698,6 @@ GameObject:
   - component: {fileID: 603479585}
   - component: {fileID: 603479584}
   - component: {fileID: 603479583}
-  - component: {fileID: 603479586}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -3808,19 +3807,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 603479581}
   m_CullTransparentMesh: 1
---- !u!114 &603479586
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 603479581}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7cba8a1569ccc4bc7864d4514a5a22cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Steam111.UiButtonSfx
-  clickSfx: {fileID: 8300000, guid: e587a08c664b54ee6805bdaa6daa666f, type: 3}
 --- !u!1001 &612425332
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13617,7 +13603,6 @@ GameObject:
   - component: {fileID: 1587023393}
   - component: {fileID: 1587023392}
   - component: {fileID: 1587023391}
-  - component: {fileID: 1587023394}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -13727,19 +13712,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1587023389}
   m_CullTransparentMesh: 1
---- !u!114 &1587023394
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1587023389}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7cba8a1569ccc4bc7864d4514a5a22cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Steam111.UiButtonSfx
-  clickSfx: {fileID: 8300000, guid: e587a08c664b54ee6805bdaa6daa666f, type: 3}
 --- !u!1 &1614409603
 GameObject:
   m_ObjectHideFlags: 0
