@@ -70,7 +70,6 @@ namespace Steam111
         private PlayerController cachedPlayer;
         private int currentWaveIndex = -1;
         private int spawnedThisWave;
-        // private bool spawningDone;
 
         public int CurrentWaveIndex => currentWaveIndex;
         public int TotalWaves => waves.Count;
@@ -90,7 +89,6 @@ namespace Steam111
             for (int i = 0; i < waves.Count; i++)
             {
                 currentWaveIndex = i;
-                // spawningDone = false;
                 spawnedThisWave = 0;
                 alive.Clear();
 
@@ -99,7 +97,6 @@ namespace Steam111
                 yield return new WaitForSeconds(waveIntroDuration);
 
                 yield return SpawnWave(waves[i]);
-                // spawningDone = true;
 
                 // 모두 스폰된 뒤 잔존 0이 될 때까지 대기
                 while (alive.Count > 0)
