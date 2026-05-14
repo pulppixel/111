@@ -90,15 +90,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.FlyingEnemyAI
   aggroRange: 7
-  attackRange: 1.4
   deAggroMultiplier: 2.5
   verticalAttackTolerance: 1.5
   playerMask:
     serializedVersion: 2
     m_Bits: 64
-  hoverOffset: 1.2
-  hoverAmplitude: 0.5
-  hoverFrequency: 1.8
   idleMinHold: 0.8
   idleMaxHold: 2
   wanderSpeed: 2
@@ -106,11 +102,22 @@ MonoBehaviour:
   wanderMaxHold: 2.4
   wanderRange: 2.5
   chaseSpeed: 4.5
+  telegraphDuration: 0.35
+  recoverDuration: 0.35
+  telegraphScale: 1
+  hurtStunDuration: 0.35
+  idleClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
+  moveClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
+  telegraphClip: {fileID: 11400000, guid: 45d659b9ab0004abdab7da6d3e7c94db, type: 2}
+  attackClip: {fileID: 11400000, guid: fe18b295afd49b2cd9507ac0a5cd70ea, type: 2}
+  recoverClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
+  hoverOffset: 1.2
+  hoverAmplitude: 0.5
+  hoverFrequency: 1.8
   verticalChaseSpeed: 3.5
   preferredDistance: 0.8
-  telegraphDuration: 0.35
+  attackRange: 1.4
   activeDuration: 0.18
-  recoverDuration: 0.35
   attackDamage: 8
   attackKnockback: {x: 4, y: 2}
   attackHitboxOffset: {x: 0.1, y: -0.2}
@@ -118,17 +125,10 @@ MonoBehaviour:
   playerHitMask:
     serializedVersion: 2
     m_Bits: 64
-  telegraphScale: 1
   lungeSpeed: 6
   retreatDistance: 4
   retreatSpeed: 5.5
   repositionMaxDuration: 1.2
-  hurtStunDuration: 0.35
-  idleClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
-  moveClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
-  telegraphClip: {fileID: 11400000, guid: 45d659b9ab0004abdab7da6d3e7c94db, type: 2}
-  attackClip: {fileID: 11400000, guid: fe18b295afd49b2cd9507ac0a5cd70ea, type: 2}
-  recoverClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
 --- !u!114 &3581429891179134205
 MonoBehaviour:
   m_ObjectHideFlags: 0

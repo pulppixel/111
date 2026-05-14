@@ -103,16 +103,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.MeleeEnemyAI
   aggroRange: 7
-  attackRange: 1.5
   deAggroMultiplier: 2.5
+  verticalAttackTolerance: 1.5
   playerMask:
     serializedVersion: 2
     m_Bits: 64
-  groundCheck: {fileID: 5469322488067103422}
-  groundCheckRadius: 0.12
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 264
   idleMinHold: 0.5
   idleMaxHold: 1.5
   wanderSpeed: 1.5
@@ -120,10 +115,17 @@ MonoBehaviour:
   wanderMaxHold: 2
   wanderRange: 2
   chaseSpeed: 5.5
-  verticalAttackTolerance: 1.5
   telegraphDuration: 0.25
-  activeDuration: 0.1
   recoverDuration: 0.4
+  telegraphScale: 1.15
+  hurtStunDuration: 0.4
+  idleClip: {fileID: 11400000, guid: 26dcfc2ca24e1dab0b9be0f06d02cb6e, type: 2}
+  moveClip: {fileID: 11400000, guid: c0b84e74ecc1772a4a2eb016ad14842a, type: 2}
+  telegraphClip: {fileID: 11400000, guid: 9c9dad6fd5fe4fcf8a444ff311d6c9fb, type: 2}
+  attackClip: {fileID: 11400000, guid: c1e2fa82ba7bcdae5b28e669e4f7a5cd, type: 2}
+  recoverClip: {fileID: 0}
+  attackRange: 1.5
+  activeDuration: 0.1
   attackDamage: 5
   attackKnockback: {x: 2, y: 4}
   attackHitboxOffset: {x: 0.5, y: 0.2}
@@ -131,14 +133,12 @@ MonoBehaviour:
   playerHitMask:
     serializedVersion: 2
     m_Bits: 64
-  telegraphScale: 1.15
   lungeSpeed: 10
-  hurtStunDuration: 0.4
-  idleClip: {fileID: 11400000, guid: 26dcfc2ca24e1dab0b9be0f06d02cb6e, type: 2}
-  moveClip: {fileID: 11400000, guid: c0b84e74ecc1772a4a2eb016ad14842a, type: 2}
-  telegraphClip: {fileID: 11400000, guid: 9c9dad6fd5fe4fcf8a444ff311d6c9fb, type: 2}
-  attackClip: {fileID: 11400000, guid: c1e2fa82ba7bcdae5b28e669e4f7a5cd, type: 2}
-  recoverClip: {fileID: 0}
+  groundCheck: {fileID: 5469322488067103422}
+  groundCheckRadius: 0.12
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 264
 --- !u!212 &6415062754025677537
 SpriteRenderer:
   serializedVersion: 2
@@ -213,7 +213,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 5
+  m_GravityScale: 2
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -223,7 +223,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!70 &6972483631369705987
 CapsuleCollider2D:
