@@ -3207,7 +3207,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 349296378}
-  - component: {fileID: 349296381}
   - component: {fileID: 349296380}
   - component: {fileID: 349296379}
   m_Layer: 5
@@ -3274,19 +3273,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 349296377}
   m_CullTransparentMesh: 1
---- !u!114 &349296381
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 349296377}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7362327d6472fd8fbb867ec98fa532ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Steam111.HpBar
-  target: {fileID: 1686129523}
 --- !u!1 &355627436
 GameObject:
   m_ObjectHideFlags: 0

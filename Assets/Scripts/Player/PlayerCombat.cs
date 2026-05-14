@@ -249,7 +249,7 @@ namespace Steam111
             try
             {
                 anim.Play(clip, restart: true);
-                Sfx.Play(swingSfx, 0.7f, 0.08f);
+                Sfx.Play(swingSfx, 0.6f, 0.08f);
                 swingHits.Clear();
                 int prevFrame = -1;
 
@@ -317,7 +317,7 @@ namespace Steam111
 
                 // Phase 3: End 착지 임팩트, 카메라 임펄스 + End hitFrame 으로 충격파
                 if (impulseSource != null) impulseSource.GenerateImpulse();
-                Sfx.Play(diveSlamSfx, 1f);
+                Sfx.Play(diveSlamSfx, .8f);
                 if (diveEndClip != null)
                 {
                     anim.Play(diveEndClip, restart: true);
@@ -455,7 +455,7 @@ namespace Steam111
 
             // Phase 4 landing, 두꺼운 hit-stop + 얼음 폭발 VFX
             HitStop.Freeze(frostLandingHitStop);
-            Sfx.Play(skill2LandingSfx, 1f);
+            Sfx.Play(skill2LandingSfx, .9f);
             Vector2 landingPos = (Vector2)transform.position + new Vector2(frostLandingVfxOffset.x * facing, frostLandingVfxOffset.y);
             SpawnVfx(frostLandingVfxClip, landingPos, frostLandingVfxScale);
 

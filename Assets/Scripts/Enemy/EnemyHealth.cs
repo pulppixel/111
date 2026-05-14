@@ -66,7 +66,7 @@ namespace Steam111
         // 보스 페이즈 임계 판정 등에 사용
         public float HpRatio => maxHp > 0 ? (float)hp / maxHp : 0f;
 
-        // 페이즈 전환 후 tint 적용용, flash 복원 색까지 같이 갱신
+        // 페이즈 전환 후 tint 적용, flash 복원 색까지 같이 갱신
         public void SetBaseColor(Color color)
         {
             baseColor = color;
@@ -138,13 +138,13 @@ namespace Steam111
             if (reaction != null) StopCoroutine(reaction);
             if (hp <= 0)
             {
-                Sfx.Play(deathSfx, 0.45f);
+                Sfx.Play(deathSfx, 0.65f);
                 OnDied?.Invoke();
                 reaction = StartCoroutine(DieRoutine());
             }
             else
             {
-                Sfx.Play(hitSfx, 0.3f, 0.08f);
+                Sfx.Play(hitSfx, 0.6f, 0.08f);
                 OnHurtTaken?.Invoke();
                 reaction = StartCoroutine(HurtRoutine());
             }
