@@ -161,6 +161,16 @@ namespace Steam111
                 return;
             }
 
+            // 달리기 중 지상 공격 = dash attack 모션 재사용, AttackRoutine 의 TrySetAction 이 run 캔슬
+            if (dashAttackClip != null
+                && controller.IsRunning
+                && controller.CurrentAction == ActionState.None)
+            {
+                StartCoroutine(AttackRoutine(dashAttackClip, isChainStep: false));
+                StartCoroutine(DashAttackLungeBoost());
+                return;
+            }
+
             // 지상: 1->2 체인
             if (attack1Clip == null) return;
 

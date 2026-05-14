@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace Steam111
 {
@@ -9,9 +10,10 @@ namespace Steam111
     public class PlayerController : MonoBehaviour
     {
         [Header("Movement")]
-        [SerializeField] private float moveSpeed = 6f;
+        // 기본 이동 (Shift 안 누름), 차분한 걷기 페이스
+        [SerializeField] private float walkSpeed = 4f;
+        [SerializeField] private float runSpeed = 8f;
         [SerializeField] private float jumpForce = 14f;
-        [SerializeField, Range(0.1f, 1f)] private float walkMultiplier = 0.45f;
         [SerializeField, Range(0f, 1f)] private float attackMoveMultiplier = 0.3f;
 
         [Header("Ground Check")]
@@ -32,10 +34,18 @@ namespace Steam111
         [SerializeField] private SpriteAnimationClip dashClip;
         [SerializeField] private SpriteAnimationClip dashRecoveryClip;
 
-        [Header("Steering")]
+        [Header("Steering (Walk)")]
         [SerializeField] private float accelRate = 50f;
         [SerializeField] private float decelRate = 40f;
         [SerializeField] private float facingCommitSpeed = 1.0f;
+
+        [Header("Steering (Run)")]
+        // 약한 가속, 발 떼는 듯한 부드러움
+        [SerializeField] private float runAccelRate = 25f;
+        // 낮은 감속, 반전 시 더 길게 미끄러져 slide-pivot 가시화
+        [SerializeField] private float runDecelRate = 20f;
+        // 반전 중 facing 잠금 임계 더 높여 미끄러지는 동안 등 보이는 구간 길게
+        [SerializeField] private float runFacingCommitSpeed = 3.5f;
 
         [Header("Wall Cling")]
         [SerializeField] private float wallCheckDistance = 0.4f;
@@ -63,13 +73,15 @@ namespace Steam111
         private Rigidbody2D rb;
         private SpriteAnimator anim;
         private PlayerHealth health;
-        private InputAction walkAction;
+        private InputAction runAction;
         private Vector2 moveInput;
         private int facing;
         private bool grounded;
         private bool dashing;
         private bool iFrameActive;
-        private bool walking;
+        private bool running;
+        // 공격/Hurt/Dodge/WallCling 진입으로 run 캔슬되면 latch on, Shift release 까지 재발진 차단
+        private bool runCancelLatch;
         private int wallSide;
         private float wallClingStartTime;
         private int lastWallSide;
@@ -93,7 +105,7 @@ namespace Steam111
         // 카메라 룩(W=위, S=아래), Platform 발판 내려갈 때 사용
         public float MoveInputY => moveInput.y;
         public bool IsDashing => dashing;
-        public bool IsWalking => walking;
+        public bool IsRunning => running;
         public bool IsWallClinging => sm.Current == ActionState.WallClinging;
         public int WallSide => wallSide;
         public ActionState CurrentAction => sm.Current;
@@ -104,8 +116,20 @@ namespace Steam111
         // 피격 직후 i-frame 윈도우만, 대시 active 는 제외
         public bool IsHurtIFrameActive => Time.time < iFrameUntilTime;
 
-        // 전투/대시/피격 시스템이 상태 진입을 시도하는 단일 진입점
-        public bool TrySetAction(ActionState next) => sm.TrySet(next);
+        // 전투/대시/피격 시스템이 상태 진입을 시도하는 단일 진입점, None 외 진입 시 run 캔슬
+        public bool TrySetAction(ActionState next)
+        {
+            bool ok = sm.TrySet(next);
+            if (ok && next != ActionState.None) CancelRun();
+            return ok;
+        }
+
+        // 외부 또는 내부에서 run 강제 종료, latch 켜서 Shift release 전까진 재시작 막음
+        public void CancelRun()
+        {
+            runCancelLatch = true;
+            running = false;
+        }
 
         // 피격 후 일정 시간 무적, 기존 만료시간보다 짧으면 무시
         public void BeginIFrame(float duration)
@@ -139,13 +163,15 @@ namespace Steam111
             iFrameActive = active;
         }
 
-        // 정지 출발 또는 같은 방향 가속은 accelRate, 그 외(반전/감속/정지) 는 decelRate
+        // 정지 출발 또는 같은 방향 가속은 accel, 그 외(반전/감속/정지) 는 decel, run 모드는 별도 값
         private float SteerRate(float currentVx, float targetVx)
         {
-            if (Mathf.Approximately(targetVx, 0f)) return decelRate;
-            if (Mathf.Approximately(currentVx, 0f)) return accelRate;
-            if (!Mathf.Approximately(Mathf.Sign(currentVx), Mathf.Sign(targetVx))) return decelRate;
-            return Mathf.Abs(targetVx) > Mathf.Abs(currentVx) ? accelRate : decelRate;
+            float accel = running ? runAccelRate : accelRate;
+            float decel = running ? runDecelRate : decelRate;
+            if (Mathf.Approximately(targetVx, 0f)) return decel;
+            if (Mathf.Approximately(currentVx, 0f)) return accel;
+            if (!Mathf.Approximately(Mathf.Sign(currentVx), Mathf.Sign(targetVx))) return decel;
+            return Mathf.Abs(targetVx) > Mathf.Abs(currentVx) ? accel : decel;
         }
 
         private void Awake()
@@ -156,8 +182,8 @@ namespace Steam111
             defaultGravityScale = rb.gravityScale;
             facing = initialFacing >= 0 ? 1 : -1;
 
-            // Walk는 이벤트(OnWalk)가 release를 가끔 흘리는 케이스가 있어 폴링으로 직접 읽음
-            walkAction = GetComponent<PlayerInput>().actions.FindAction("Walk");
+            // Run은 이벤트(OnRun)가 release를 가끔 흘리는 케이스가 있어 폴링으로 직접 읽음
+            runAction = GetComponent<PlayerInput>().actions.FindAction("Run");
         }
 
         // dash 코루틴 도중 비활성화되어도 iframe / locomotion lock 이 안 끌리도록 강제 클린업
@@ -167,11 +193,18 @@ namespace Steam111
             iFrameActive = false;
             IsInDashRecovery = false;
             iFrameUntilTime = -999f;
+            running = false;
+            runCancelLatch = false;
         }
 
         private void FixedUpdate()
         {
             grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
+            // Shift 홀드 폴링, 떼면 latch 해제, 홀드 중 + latch 없을 때만 run
+            bool runHeld = runAction != null && runAction.IsPressed();
+            if (!runHeld) runCancelLatch = false;
+            running = runHeld && !runCancelLatch;
 
             // 낙사 라인 아래로 떨어지면 낙사 데미지 후 리스폰
             if (health.IsAlive && transform.position.y < fallYThreshold)
@@ -234,7 +267,7 @@ namespace Steam111
             {
                 int desiredSide = moveInput.x > 0f ? 1 : -1;
                 bool cooldownDone = !(desiredSide == lastWallSide && Time.time < lastWallReleaseTime + wallReGrabCooldown);
-                if (cooldownDone && CheckWallSide(desiredSide) && sm.TrySet(ActionState.WallClinging))
+                if (cooldownDone && CheckWallSide(desiredSide) && TrySetAction(ActionState.WallClinging))
                 {
                     wallSide = desiredSide;
                     wallClingStartTime = Time.time;
@@ -245,15 +278,12 @@ namespace Steam111
                 }
             }
 
-            // 매 프레임 폴링: Alt 홀드 여부를 현재 입력 상태에서 직접 조회
-            walking = walkAction != null && walkAction.IsPressed();
-
             bool inAttack = sm.Current == ActionState.Attacking;
             bool inHurt = sm.Current == ActionState.Hurt;
             bool facingLocked = inAttack || inHurt;
 
             // 가속도 모델로 좌우 이동, hurt 는 별도 넉백 감쇠 유지 (MoveTowards 로 덮이지 않게)
-            float speed = moveSpeed * (walking ? walkMultiplier : 1f);
+            float speed = running ? runSpeed : walkSpeed;
             if (inAttack) speed *= attackMoveMultiplier;
             Vector2 v = rb.linearVelocity;
             if (inHurt)
@@ -275,7 +305,8 @@ namespace Steam111
             rb.linearVelocity = v;
 
             // |vx| 가 commit 임계 이상일 때만 vx 부호로 flip, 그 전엔 기존 facing 유지로 slide-backward pivot
-            if (!facingLocked && Mathf.Abs(v.x) > facingCommitSpeed)
+            float commitSpeed = running ? runFacingCommitSpeed : facingCommitSpeed;
+            if (!facingLocked && Mathf.Abs(v.x) > commitSpeed)
             {
                 facing = v.x > 0f ? 1 : -1;
             }

@@ -87,9 +87,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cd44e5b7292748bebfc35bf263b8978, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerController
-  moveSpeed: 6
+  walkSpeed: 4
+  runSpeed: 8
   jumpForce: 14
-  walkMultiplier: 0.45
   attackMoveMultiplier: 0.4
   groundCheck: {fileID: 322307814143068176}
   groundCheckRadius: 0.12
@@ -133,6 +133,9 @@ MonoBehaviour:
   accelRate: 40
   decelRate: 50
   facingCommitSpeed: 0.7
+  runAccelRate: 25
+  runDecelRate: 20
+  runFacingCommitSpeed: 3.5
   wallCheckDistance: 0.4
   wallCheckHeadHeight: 1.5
   wallCheckFootHeight: 0.2
@@ -245,7 +248,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerAnimator
   controller: {fileID: 3827261433921439538}
   idle: {fileID: 11400000, guid: 004709aaaecacf9e9934d08728180247, type: 2}
-  run: {fileID: 11400000, guid: 9f5b3b34559d3cb31bad4b9c3b24b2f2, type: 2}
+  walk: {fileID: 11400000, guid: 9f5b3b34559d3cb31bad4b9c3b24b2f2, type: 2}
+  run: {fileID: 11400000, guid: 35c7b7f565cbd427285723cb3901b40f, type: 2}
   jump: {fileID: 11400000, guid: b4debe311e13e976797f02cec1098596, type: 2}
   fall: {fileID: 11400000, guid: bc2ea228aaa20b9c882121853ea524b5, type: 2}
   wallSlide: {fileID: 11400000, guid: 954284f89bd941ac8afb1ab5e2fffbf5, type: 2}

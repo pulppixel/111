@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Steam111
 {
@@ -10,11 +11,11 @@ namespace Steam111
 
         [Header("Locomotion Clips")]
         [SerializeField] private SpriteAnimationClip idle;
+        [SerializeField] private SpriteAnimationClip walk;
         [SerializeField] private SpriteAnimationClip run;
         [SerializeField] private SpriteAnimationClip jump;
         [SerializeField] private SpriteAnimationClip fall;
         [SerializeField] private SpriteAnimationClip wallSlide;
-        // [SerializeField] private SpriteAnimationClip walk;
 
         [Header("I-Frame Blink")]
         [SerializeField] private float blinkRate = 12f;
@@ -67,14 +68,14 @@ namespace Steam111
                 return;
             }
 
-            // 지상: 입력 없으면 idle, 있으면 walk/run 분기 (walk 미지정 시 run으로 폴백)
+            // 지상: 입력 없으면 idle, 있으면 run/walk 분기 (run 미지정 시 walk 로 폴백)
             if (Mathf.Abs(controller.MoveInputX) <= 0.1f)
             {
                 anim.Play(idle);
                 return;
             }
 
-            anim.Play( /*controller.IsWalking && walk != null ? walk :*/ run);
+            anim.Play(controller.IsRunning && run != null ? run : walk);
         }
     }
 }
