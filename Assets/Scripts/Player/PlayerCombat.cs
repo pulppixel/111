@@ -90,6 +90,8 @@ namespace Steam111
         [Header("SFX")]
         // AttackRoutine 을 타는 모든 근접 공격 (지상/공중/대시/벽) 공용 swing
         [SerializeField] private AudioClip swingSfx;
+        // 다이브 하단공격 착지 임팩트
+        [SerializeField] private AudioClip diveSlamSfx;
         [SerializeField] private AudioClip skill1Sfx;
         [SerializeField] private AudioClip skill2CastSfx;
         [SerializeField] private AudioClip skill2LandingSfx;
@@ -315,6 +317,7 @@ namespace Steam111
 
                 // Phase 3: End 착지 임팩트, 카메라 임펄스 + End hitFrame 으로 충격파
                 if (impulseSource != null) impulseSource.GenerateImpulse();
+                Sfx.Play(diveSlamSfx, 1f);
                 if (diveEndClip != null)
                 {
                     anim.Play(diveEndClip, restart: true);
