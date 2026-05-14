@@ -238,27 +238,7 @@ namespace Steam111
                 {
                     // 외부 상태 전이 시 즉시 종료, 잔여 hit frame 차단
                     if (controller.CurrentAction != ActionState.Attacking) yield break;
-
-                    int frame = anim.FrameIndex;
-                    if (frame != prevFrame && clip.IsHitFrame(frame))
-                    {
-                        int facing = controller.Facing;
-                        Vector2 slashPos = (Vector2)transform.position + new Vector2(
-                            (clip.hitBoxOffset.x + clip.slashOffset.x) * facing,
-                            clip.hitBoxOffset.y + clip.slashOffset.y);
-                        SpawnVfx(clip.slashVfx, slashPos, clip.vfxScale);
-                        int hits = Hitbox.Strike(transform, facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage,
-                            clip.knockback, enemyMask, swingHits,
-                            onHit: pos => SpawnVfx(clip.impactVfx,
-                                pos + new Vector2(clip.impactOffset.x * facing, clip.impactOffset.y), clip.vfxScale));
-                        if (hits > 0)
-                        {
-                            HitStop.Freeze(hitStopDuration);
-                            if (impulseSource != null) impulseSource.GenerateImpulse();
-                        }
-                    }
-
-                    prevFrame = frame;
+                    ProcessHitFrame(clip, ref prevFrame);
                     yield return null;
                 }
 
@@ -312,28 +292,7 @@ namespace Steam111
                 {
                     if (controller.CurrentAction != ActionState.Attacking) yield break;
                     controller.SetVelocity(new Vector2(0f, -diveSpeed));
-
-                    int frame = anim.FrameIndex;
-                    if (frame != prevFrame && diveLoopClip.IsHitFrame(frame))
-                    {
-                        int facing = controller.Facing;
-                        Vector2 slashPos = (Vector2)transform.position + new Vector2(
-                            (diveLoopClip.hitBoxOffset.x + diveLoopClip.slashOffset.x) * facing,
-                            diveLoopClip.hitBoxOffset.y + diveLoopClip.slashOffset.y);
-                        SpawnVfx(diveLoopClip.slashVfx, slashPos, diveLoopClip.vfxScale);
-                        int hits = Hitbox.Strike(transform, facing, diveLoopClip.hitBoxOffset, diveLoopClip.hitBoxSize,
-                            diveLoopClip.damage, diveLoopClip.knockback, enemyMask, swingHits,
-                            onHit: pos => SpawnVfx(diveLoopClip.impactVfx,
-                                pos + new Vector2(diveLoopClip.impactOffset.x * facing, diveLoopClip.impactOffset.y),
-                                diveLoopClip.vfxScale));
-                        if (hits > 0)
-                        {
-                            HitStop.Freeze(hitStopDuration);
-                            if (impulseSource != null) impulseSource.GenerateImpulse();
-                        }
-                    }
-
-                    prevFrame = frame;
+                    ProcessHitFrame(diveLoopClip, ref prevFrame);
                     yield return new WaitForFixedUpdate();
                 }
 
@@ -347,26 +306,8 @@ namespace Steam111
                     while (!anim.IsFinished)
                     {
                         if (controller.CurrentAction != ActionState.Attacking) yield break;
-                        int frame = anim.FrameIndex;
-                        if (frame != prevFrame && diveEndClip.IsHitFrame(frame))
-                        {
-                            int facing = controller.Facing;
-                            Vector2 slashPos = (Vector2)transform.position + new Vector2(
-                                (diveEndClip.hitBoxOffset.x + diveEndClip.slashOffset.x) * facing,
-                                diveEndClip.hitBoxOffset.y + diveEndClip.slashOffset.y);
-                            SpawnVfx(diveEndClip.slashVfx, slashPos, diveEndClip.vfxScale);
-                            int hits = Hitbox.Strike(transform, facing, diveEndClip.hitBoxOffset,
-                                diveEndClip.hitBoxSize, diveEndClip.damage, diveEndClip.knockback, enemyMask, swingHits,
-                                onHit: pos => SpawnVfx(diveEndClip.impactVfx,
-                                    pos + new Vector2(diveEndClip.impactOffset.x * facing, diveEndClip.impactOffset.y),
-                                    diveEndClip.vfxScale));
-                            if (hits > 0)
-                            {
-                                HitStop.Freeze(hitStopDuration);
-                            }
-                        }
-
-                        prevFrame = frame;
+                        // Phase 3 진입 시 1회 impulse 따로 발화, hit 마다 추가 impulse 는 X
+                        ProcessHitFrame(diveEndClip, ref prevFrame, useImpulse: false);
                         yield return null;
                     }
                 }
@@ -508,6 +449,35 @@ namespace Steam111
             if (vfxClip == null || vfxPrefab == null) return;
             OneShotVfx vfx = Instantiate(vfxPrefab, worldPos, Quaternion.identity, parent);
             vfx.Play(vfxClip, flipX: controller.Facing == -1, scale: scale);
+        }
+
+        // hit frame 진입 시 slash/impact VFX + Hitbox.Strike, hits>0 면 HitStop + (옵션) impulse
+        // 호출자가 매 frame 호출, prevFrame ref 로 같은 frame 중복 처리 차단
+        private void ProcessHitFrame(SpriteAnimationClip clip, ref int prevFrame, bool useImpulse = true)
+        {
+            int frame = anim.FrameIndex;
+            if (frame == prevFrame || !clip.IsHitFrame(frame))
+            {
+                prevFrame = frame;
+                return;
+            }
+
+            int facing = controller.Facing;
+            Vector2 slashPos = (Vector2)transform.position + new Vector2(
+                (clip.hitBoxOffset.x + clip.slashOffset.x) * facing,
+                clip.hitBoxOffset.y + clip.slashOffset.y);
+            SpawnVfx(clip.slashVfx, slashPos, clip.vfxScale);
+            int hits = Hitbox.Strike(transform, facing, clip.hitBoxOffset, clip.hitBoxSize, clip.damage,
+                clip.knockback, enemyMask, swingHits,
+                onHit: pos => SpawnVfx(clip.impactVfx,
+                    pos + new Vector2(clip.impactOffset.x * facing, clip.impactOffset.y), clip.vfxScale));
+            if (hits > 0)
+            {
+                HitStop.Freeze(hitStopDuration);
+                if (useImpulse && impulseSource != null) impulseSource.GenerateImpulse();
+            }
+
+            prevFrame = frame;
         }
 
         private IEnumerator DashAttackLungeBoost()
