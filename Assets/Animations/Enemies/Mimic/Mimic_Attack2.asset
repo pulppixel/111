@@ -29,9 +29,9 @@ MonoBehaviour:
   loop: 0
   fps: 16
   damage: 10
-  hitFrames: 09000000
+  hitFrames: 090000000a000000
   hitBoxOffset: {x: 1, y: 0.5}
-  hitBoxSize: {x: 1.5, y: 1.2}
+  hitBoxSize: {x: 4, y: 1.5}
   knockback: {x: 15, y: 9}
   slashVfx: {fileID: 0}
   impactVfx: {fileID: 0}

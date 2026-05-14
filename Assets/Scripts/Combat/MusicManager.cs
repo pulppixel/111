@@ -24,6 +24,8 @@ namespace Steam111
         [SerializeField] private float duckedVolume = 0.12f;
         // 볼륨 페이드 길이
         [SerializeField] private float fadeDuration = 0.8f;
+        // 보스 / 승패 트랙 교체 시 무음을 거치는 페이드 길이, 0 이면 즉시 컷
+        [SerializeField] private float swapFadeDuration = 0.3f;
 
         private AudioSource source;
         private WaveManager waveManager;
@@ -113,7 +115,7 @@ namespace Steam111
         {
             if (ended) return;
             bossMode = true;
-            Play(bossBgm);
+            CrossfadeTo(bossBgm);
         }
 
         // 보스 2페이즈, 진행 중인 boss BGM 속도만 살짝 올려 긴장감 상승
@@ -126,32 +128,60 @@ namespace Steam111
         private void HandleVictory()
         {
             ended = true;
-            Play(victoryBgm);
+            CrossfadeTo(victoryBgm);
         }
 
         private void HandleDefeat()
         {
             ended = true;
-            Play(defeatBgm);
+            CrossfadeTo(defeatBgm);
         }
 
-        // 페이드 없이 즉시 전환, 보스 / 승패 트랙 전용 (combat 은 페이드로 따로 관리)
-        private void Play(AudioClip clip)
+        // 현재 트랙을 무음까지 내린 뒤 clip 으로 교체, 다시 fullVolume 으로 올림
+        private void CrossfadeTo(AudioClip clip)
         {
-            if (fadeRoutine != null)
+            if (fadeRoutine != null) StopCoroutine(fadeRoutine);
+            fadeRoutine = StartCoroutine(CrossfadeRoutine(clip));
+        }
+
+        private IEnumerator CrossfadeRoutine(AudioClip clip)
+        {
+            float t = 0f;
+            // 이미 무음이면 (보스 인트로) 페이드 아웃 생략
+            float start = source.volume;
+            if (start > 0.01f)
             {
-                StopCoroutine(fadeRoutine);
-                fadeRoutine = null;
+                while (t < swapFadeDuration)
+                {
+                    t += Time.unscaledDeltaTime;
+                    source.volume = Mathf.Lerp(start, 0f, t / swapFadeDuration);
+                    yield return null;
+                }
             }
+            source.volume = 0f;
+
+            // clip 교체, pitch 복귀
             source.pitch = 1f;
-            source.volume = fullVolume;
             if (clip == null)
             {
                 source.Stop();
-                return;
+                source.volume = fullVolume;
+                fadeRoutine = null;
+                yield break;
             }
             source.clip = clip;
             source.Play();
+
+            // 새 트랙 fullVolume 까지 페이드 인
+            t = 0f;
+            while (t < swapFadeDuration)
+            {
+                t += Time.unscaledDeltaTime;
+                source.volume = Mathf.Lerp(0f, fullVolume, t / swapFadeDuration);
+                yield return null;
+            }
+            source.volume = fullVolume;
+            fadeRoutine = null;
         }
 
         // 현재 볼륨에서 target 으로 페이드, 직전 페이드는 교체

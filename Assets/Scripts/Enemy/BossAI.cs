@@ -388,6 +388,8 @@ namespace Steam111
             int frame = anim.FrameIndex;
             if (frame != prevFrame && currentAttackClip.IsHitFrame(frame))
             {
+                // 임팩트 순간 lunge 정지, 공격 후 player 를 몸으로 밀고 지나가지 않게
+                ClearHorizontalVelocity();
                 Hitbox.Strike(transform, facing, currentAttackClip.hitBoxOffset, currentAttackClip.hitBoxSize,
                               currentAttackClip.damage, currentAttackClip.knockback, playerHitMask);
             }

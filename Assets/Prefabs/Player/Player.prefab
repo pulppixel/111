@@ -40,9 +40,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3758705327743177326}
-  - component: {fileID: 3827261433921439538}
-  - component: {fileID: 8067427367785938560}
   - component: {fileID: 6188487447102254919}
+  - component: {fileID: 8067427367785938560}
+  - component: {fileID: 3827261433921439538}
   - component: {fileID: 8082738856265377802}
   - component: {fileID: 2797527928098139056}
   - component: {fileID: 6644138462833767984}
@@ -75,6 +75,96 @@ Transform:
   - {fileID: 322307814143068176}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6188487447102254919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2515964255945604889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c2ea281dc48fc55fa86870f726231ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerHealth
+  maxHp: 200
+  fallDamage: 20
+  hurtIFrameDuration: 0.8
+  hurtClip: {fileID: 11400000, guid: 939acab1757f1b9dea8b7c587c007278, type: 2}
+  deathReloadDelay: 1
+  deathClip: {fileID: 11400000, guid: 9c6ad697a80908bf0af99c848547224c, type: 2}
+  impulseSource: {fileID: 6644138462833767984}
+  hurtSfx: {fileID: 8300000, guid: ec5b17d29eeae4d7fbddee3488fdad0f, type: 3}
+  deathSfx: {fileID: 8300000, guid: 355ac4f1099b145abb6fa454bb7fa3fe, type: 3}
+--- !u!114 &8067427367785938560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2515964255945604889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a7b5da5e869ec08a0f9aa0674979ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerCombat
+  controller: {fileID: 3827261433921439538}
+  anim: {fileID: 2797527928098139056}
+  attack1Clip: {fileID: 11400000, guid: b490a423214beadbe9750e1e33c3fa17, type: 2}
+  attack2Clip: {fileID: 11400000, guid: 56b85cdf8cf709920b62b7fb530efa2e, type: 2}
+  attack3Clip: {fileID: 11400000, guid: f28fe2cc1e2ce3a23bf1376793218d8f, type: 2}
+  enemyMask:
+    serializedVersion: 2
+    m_Bits: 128
+  attackCooldown: 0.25
+  airAttackForwardClip: {fileID: 11400000, guid: aaf434f7721505e5badf9c776d4d840b, type: 2}
+  airAttackUpClip: {fileID: 11400000, guid: c757b8b84da3839ebb4ccb2ded0e5eb4, type: 2}
+  diveReadyClip: {fileID: 11400000, guid: ead69afcdc1daf296b7eb0a8c2832411, type: 2}
+  diveLoopClip: {fileID: 11400000, guid: 4bbe63a4b24816a53b844f64d3ead861, type: 2}
+  diveEndClip: {fileID: 11400000, guid: 78be96148408b5e069516e81ea0604b7, type: 2}
+  diveSpeed: 25
+  wallAttackPushAway: 6
+  knifeCastClip: {fileID: 11400000, guid: bd1a4327e30a8617cafe1c6ac91a82f3, type: 2}
+  knifeRedrawClip: {fileID: 11400000, guid: 6a3593c54e7353cd9835464c535df34a, type: 2}
+  knifeProjectilePrefab: {fileID: 4524126804616676059, guid: 2a748b02c4864414688f5ba50ac7e6d7, type: 3}
+  knifeMuzzleOffset: {x: 0.6, y: 0.5}
+  skill1Cooldown: 2.5
+  frostCastClip: {fileID: 11400000, guid: bd1a4327e30a8617cafe1c6ac91a82f3, type: 2}
+  frostCastLoopClip: {fileID: 11400000, guid: 9d83b251a18769e5799ce0b937ce8201, type: 2}
+  frostHopSpeed: 14
+  frostSlamSpeed: 22
+  frostSpireGroundMask:
+    serializedVersion: 2
+    m_Bits: 264
+  frostRdyVfxClip: {fileID: 11400000, guid: aadaf84de9fc8009e9cc670317b71712, type: 2}
+  frostRdyVfxOffset: {x: 0.2, y: 0.5}
+  frostRdyVfxScale: 1.2
+  frostSlamVfxClip: {fileID: 11400000, guid: 8006a388eaa389e5f991a08dc9b5a027, type: 2}
+  frostSlamVfxOffset: {x: 0.2, y: 0.5}
+  frostSlamVfxScale: 1.2
+  frostSpirePrefab: {fileID: 3033089106535041878, guid: 9913502121f1bc543acb02027fba4d62, type: 3}
+  frostSpireMuzzleOffset: {x: 0.2, y: 0.1}
+  skill2Cooldown: 4
+  frostSlamDamage: 22
+  frostSlamKnockback: {x: 5, y: 11}
+  frostSlamHitBoxOffset: {x: 0.5, y: 1}
+  frostSlamHitBoxSize: {x: 2.5, y: 2}
+  frostLandingHitStop: 0.18
+  frostLandingVfxClip: {fileID: 11400000, guid: 54930572f8aa3524d89cae38ba5839ee, type: 2}
+  frostLandingVfxOffset: {x: 2, y: 0.2}
+  frostLandingVfxScale: 1.2
+  dashAttackClip: {fileID: 11400000, guid: acacde05859c492497b275b1df6792cf, type: 2}
+  dashAttackWindow: 0.4
+  dashAttackLunge: 12
+  dashAttackLungeDuration: 0.1
+  impulseSource: {fileID: 6644138462833767984}
+  hitStopDuration: 0.08
+  vfxPrefab: {fileID: 224791095234652524, guid: 676bf08803f16805a94f37028a9f710f, type: 3}
+  swingSfx: {fileID: 8300000, guid: 7bc49362650c74422ae95cdba8f7d42d, type: 3}
+  diveSlamSfx: {fileID: 8300000, guid: d2192239c737f493fa39fd6430832a8e, type: 3}
+  skill1Sfx: {fileID: 8300000, guid: 96c914f36d3a74119a3ec2e14c425d3f, type: 3}
+  skill2CastSfx: {fileID: 8300000, guid: 06b42305cdc4749eaafec1f4bd5c3628, type: 3}
+  skill2LandingSfx: {fileID: 8300000, guid: bd91c9fdc877841c59536dc378758d91, type: 3}
 --- !u!114 &3827261433921439538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,96 +248,6 @@ MonoBehaviour:
   dashSfx: {fileID: 8300000, guid: 25632a5c41cdb40ceadf994393b40942, type: 3}
   landSfx: {fileID: 8300000, guid: b59a811a66362403e88ea1518176ca34, type: 3}
   wallClingSfx: {fileID: 8300000, guid: 6038fe0dc30f3430481d6fd0f20228a8, type: 3}
---- !u!114 &8067427367785938560
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2515964255945604889}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a7b5da5e869ec08a0f9aa0674979ed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerCombat
-  controller: {fileID: 3827261433921439538}
-  anim: {fileID: 2797527928098139056}
-  attack1Clip: {fileID: 11400000, guid: b490a423214beadbe9750e1e33c3fa17, type: 2}
-  attack2Clip: {fileID: 11400000, guid: 56b85cdf8cf709920b62b7fb530efa2e, type: 2}
-  attack3Clip: {fileID: 11400000, guid: f28fe2cc1e2ce3a23bf1376793218d8f, type: 2}
-  enemyMask:
-    serializedVersion: 2
-    m_Bits: 128
-  attackCooldown: 0.25
-  airAttackForwardClip: {fileID: 11400000, guid: aaf434f7721505e5badf9c776d4d840b, type: 2}
-  airAttackUpClip: {fileID: 11400000, guid: c757b8b84da3839ebb4ccb2ded0e5eb4, type: 2}
-  diveReadyClip: {fileID: 11400000, guid: ead69afcdc1daf296b7eb0a8c2832411, type: 2}
-  diveLoopClip: {fileID: 11400000, guid: 4bbe63a4b24816a53b844f64d3ead861, type: 2}
-  diveEndClip: {fileID: 11400000, guid: 78be96148408b5e069516e81ea0604b7, type: 2}
-  diveSpeed: 25
-  wallAttackPushAway: 6
-  knifeCastClip: {fileID: 11400000, guid: bd1a4327e30a8617cafe1c6ac91a82f3, type: 2}
-  knifeRedrawClip: {fileID: 11400000, guid: 6a3593c54e7353cd9835464c535df34a, type: 2}
-  knifeProjectilePrefab: {fileID: 4524126804616676059, guid: 2a748b02c4864414688f5ba50ac7e6d7, type: 3}
-  knifeMuzzleOffset: {x: 0.6, y: 0.5}
-  skill1Cooldown: 2.5
-  frostCastClip: {fileID: 11400000, guid: bd1a4327e30a8617cafe1c6ac91a82f3, type: 2}
-  frostCastLoopClip: {fileID: 11400000, guid: 9d83b251a18769e5799ce0b937ce8201, type: 2}
-  frostHopSpeed: 14
-  frostSlamSpeed: 22
-  frostSpireGroundMask:
-    serializedVersion: 2
-    m_Bits: 264
-  frostRdyVfxClip: {fileID: 11400000, guid: aadaf84de9fc8009e9cc670317b71712, type: 2}
-  frostRdyVfxOffset: {x: 0.2, y: 0.5}
-  frostRdyVfxScale: 1.2
-  frostSlamVfxClip: {fileID: 11400000, guid: 8006a388eaa389e5f991a08dc9b5a027, type: 2}
-  frostSlamVfxOffset: {x: 0.2, y: 0.5}
-  frostSlamVfxScale: 1.2
-  frostSpirePrefab: {fileID: 3033089106535041878, guid: 9913502121f1bc543acb02027fba4d62, type: 3}
-  frostSpireMuzzleOffset: {x: 0.2, y: 0.1}
-  skill2Cooldown: 4
-  frostSlamDamage: 22
-  frostSlamKnockback: {x: 5, y: 11}
-  frostSlamHitBoxOffset: {x: 0.5, y: 1}
-  frostSlamHitBoxSize: {x: 2.5, y: 2}
-  frostLandingHitStop: 0.18
-  frostLandingVfxClip: {fileID: 11400000, guid: 54930572f8aa3524d89cae38ba5839ee, type: 2}
-  frostLandingVfxOffset: {x: 2, y: 0.2}
-  frostLandingVfxScale: 1.2
-  dashAttackClip: {fileID: 11400000, guid: acacde05859c492497b275b1df6792cf, type: 2}
-  dashAttackWindow: 0.4
-  dashAttackLunge: 12
-  dashAttackLungeDuration: 0.1
-  impulseSource: {fileID: 6644138462833767984}
-  hitStopDuration: 0.08
-  vfxPrefab: {fileID: 224791095234652524, guid: 676bf08803f16805a94f37028a9f710f, type: 3}
-  swingSfx: {fileID: 8300000, guid: 7bc49362650c74422ae95cdba8f7d42d, type: 3}
-  diveSlamSfx: {fileID: 8300000, guid: d2192239c737f493fa39fd6430832a8e, type: 3}
-  skill1Sfx: {fileID: 8300000, guid: 96c914f36d3a74119a3ec2e14c425d3f, type: 3}
-  skill2CastSfx: {fileID: 8300000, guid: 06b42305cdc4749eaafec1f4bd5c3628, type: 3}
-  skill2LandingSfx: {fileID: 8300000, guid: bd91c9fdc877841c59536dc378758d91, type: 3}
---- !u!114 &6188487447102254919
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2515964255945604889}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c2ea281dc48fc55fa86870f726231ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerHealth
-  maxHp: 100
-  fallDamage: 20
-  hurtIFrameDuration: 0.8
-  hurtClip: {fileID: 11400000, guid: 939acab1757f1b9dea8b7c587c007278, type: 2}
-  deathReloadDelay: 1
-  deathClip: {fileID: 11400000, guid: 9c6ad697a80908bf0af99c848547224c, type: 2}
-  impulseSource: {fileID: 6644138462833767984}
-  hurtSfx: {fileID: 8300000, guid: ec5b17d29eeae4d7fbddee3488fdad0f, type: 3}
-  deathSfx: {fileID: 8300000, guid: 355ac4f1099b145abb6fa454bb7fa3fe, type: 3}
 --- !u!114 &8082738856265377802
 MonoBehaviour:
   m_ObjectHideFlags: 0

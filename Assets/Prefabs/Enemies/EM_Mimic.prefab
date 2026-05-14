@@ -59,7 +59,7 @@ MonoBehaviour:
   deathClip: {fileID: 11400000, guid: 95842449a474599359359d800dddb590, type: 2}
   flashColor: {r: 0.8679245, g: 0, b: 0, a: 1}
   flashDuration: 0.05
-  knockbackResistance: 0.95
+  knockbackResistance: 0.85
   suppressHurtAnim: 0
   hitParticlePrefab: {fileID: 2491683126497712846, guid: 00b667694bf103aed8e696a47bde5cb7, type: 3}
   hitParticleOffset: {x: 0.3, y: 0.6}
@@ -104,7 +104,7 @@ MonoBehaviour:
   attack2Clip: {fileID: 11400000, guid: cb460917e51f2e7759233faf236dcd0d, type: 2}
   recoverClip: {fileID: 11400000, guid: 0220d83084007e698b3c09c631235376, type: 2}
   aggroRange: 8
-  attackRange: 1.6
+  attackRange: 2.8
   verticalAttackTolerance: 1.5
   groundCheck: {fileID: 5469322488067103422}
   groundCheckRadius: 0.15
@@ -113,10 +113,10 @@ MonoBehaviour:
     m_Bits: 8
   idleMinHold: 0.4
   idleMaxHold: 0.9
-  chaseSpeed: 2.6
+  chaseSpeed: 3
   slowChaseSpeed: 1.4
   recoverDuration: 0.7
-  lungeSpeed: 3
+  lungeSpeed: 1.8
   attack2Weight: 0.65
   attack2LungeSpeed: 0
   playerHitMask:
@@ -346,8 +346,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 269fce227c5f60a7fac817920e7284d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.BodyContactDamage
-  damage: 15
-  cooldown: 0.8
+  damage: 8
+  cooldown: 1.3
   knockback: {x: 10, y: 5}
 --- !u!61 &6660823585886442555
 BoxCollider2D:
@@ -383,7 +383,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.06, y: 0.32}
+  m_Offset: {x: 0.1, y: 0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -393,7 +393,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.72, y: 0.64}
+  m_Size: {x: 0.6, y: 0.6}
   m_EdgeRadius: 0
 --- !u!1 &6367134756899795122
 GameObject:
