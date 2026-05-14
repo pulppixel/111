@@ -48,6 +48,8 @@ namespace Steam111
         [SerializeField] private float startDelay = 1f;
         [SerializeField] private float waveIntroDuration = 2.5f;
         [SerializeField] private float intermissionDelay = 2f;
+        // teleportPlayer wave 진입 시 맵 스왑 / 텔레포트를 가리는 검은 페이드 길이
+        [SerializeField] private float transitionFadeDuration = 0.4f;
 
         [Header("Spawn Distance")]
         // 플레이어와 이 거리 이하인 spawn point 는 후보 제외, 머리 위 스폰 방지
@@ -93,6 +95,8 @@ namespace Steam111
                 alive.Clear();
 
                 ApplyPlayerReset(waves[i]);
+                // teleportPlayer wave 는 검은 화면에서 위치 잡고 fade-in
+                if (waves[i].teleportPlayer) ScreenFader.FadeIn(transitionFadeDuration);
                 OnWaveStart?.Invoke(i, waves[i].label, waves[i].hideEnemyCount);
                 yield return new WaitForSeconds(waveIntroDuration);
 
@@ -109,6 +113,12 @@ namespace Steam111
                 OnWaveCleared?.Invoke(i);
                 if (i < waves.Count - 1)
                 {
+                    // 다음 wave 가 player 를 옮기면 맵 스왑 + 텔레포트를 검은 화면 뒤에서 처리
+                    if (waves[i + 1].teleportPlayer)
+                    {
+                        ScreenFader.FadeOut(transitionFadeDuration);
+                        yield return new WaitForSecondsRealtime(transitionFadeDuration);
+                    }
                     // 다음 wave 의 환경 변경을 라벨 표시 전에 미리 반영, intermission + impactPunch 슬로모션 동안 처리
                     ApplyArenaToggle(waves[i + 1]);
                     yield return new WaitForSeconds(intermissionDelay);

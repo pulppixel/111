@@ -606,6 +606,9 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       spawnAtSeconds: 3
       pool: 0
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      spawnAtSeconds: 4.5
+      pool: 0
     disableOnStart:
     - {fileID: 0}
     enableOnStart:
@@ -625,6 +628,9 @@ MonoBehaviour:
       pool: 0
     - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
       spawnAtSeconds: 3.6
+      pool: 0
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
+      spawnAtSeconds: 4.8
       pool: 0
     disableOnStart: []
     enableOnStart: []
@@ -647,6 +653,12 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
       spawnAtSeconds: 5
       pool: 0
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
+      spawnAtSeconds: 6.5
+      pool: 0
+    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
+      spawnAtSeconds: 8
+      pool: 0
     disableOnStart: []
     enableOnStart: []
     hideEnemyCount: 0
@@ -668,6 +680,12 @@ MonoBehaviour:
     - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
       spawnAtSeconds: 5
       pool: 0
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 75b739a23c7d4aa79a278a6764879301, type: 3}
+      spawnAtSeconds: 6
+      pool: 0
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 2be742865e3ce4918b3e06fc5613da7c, type: 3}
+      spawnAtSeconds: 7.5
+      pool: 1
     disableOnStart: []
     enableOnStart: []
     hideEnemyCount: 0
@@ -694,6 +712,12 @@ MonoBehaviour:
       pool: 0
     - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
       spawnAtSeconds: 7
+      pool: 0
+    - enemyPrefab: {fileID: 3452284109664719393, guid: 93d8496b48c3a2eeeab2ede22bede90d, type: 3}
+      spawnAtSeconds: 8.5
+      pool: 0
+    - enemyPrefab: {fileID: 3610247202783833133, guid: 31fa9483e19e145dba787cfdb56b1718, type: 3}
+      spawnAtSeconds: 10
       pool: 0
     disableOnStart: []
     enableOnStart: []

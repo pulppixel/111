@@ -31,6 +31,8 @@ namespace Steam111
         [SerializeField] private Button gameOverRestartButton;
 
         private Coroutine intermissionRoutine;
+        // 보스 wave 등 enemyCount 영구 숨김 플래그, HandleCountChanged 에서 참조
+        private bool hideCount;
 
         private void Awake()
         {
@@ -61,17 +63,21 @@ namespace Steam111
 
         private void HandleWaveStart(int idx, string label, bool hideEnemyCount)
         {
+            hideCount = hideEnemyCount;
             waveLabel.text = $"Wave {idx + 1} / {manager.TotalWaves}";
-            enemyCountLabel.gameObject.SetActive(!hideEnemyCount);
+            // intermission 라벨 뜨는 동안 카운터 숨김, 첫 스폰 때 다시 표시
+            enemyCountLabel.gameObject.SetActive(false);
             if (intermissionRoutine != null) StopCoroutine(intermissionRoutine);
             intermissionRoutine = StartCoroutine(FlashIntermission(label));
         }
 
         private void HandleCountChanged(int aliveCount, int spawnedTotal, int waveTotal)
         {
+            // 첫 스폰 시점에 카운터 노출, 보스 wave 는 hideCount 로 계속 숨김
+            enemyCountLabel.gameObject.SetActive(!hideCount);
             // remaining = 미스폰 + 살아있는 = waveTotal - 처치된
             int remaining = waveTotal - (spawnedTotal - aliveCount);
-            enemyCountLabel.text = $"Enemies: {remaining} / {waveTotal}";
+            enemyCountLabel.text = $"Enemies Left: {remaining}";
         }
 
         private void HandleVictory()
