@@ -223,6 +223,7 @@ MonoBehaviour:
   hitStopDuration: 0.08
   vfxPrefab: {fileID: 224791095234652524, guid: 676bf08803f16805a94f37028a9f710f, type: 3}
   swingSfx: {fileID: 8300000, guid: 7bc49362650c74422ae95cdba8f7d42d, type: 3}
+  diveSlamSfx: {fileID: 8300000, guid: d2192239c737f493fa39fd6430832a8e, type: 3}
   skill1Sfx: {fileID: 8300000, guid: 96c914f36d3a74119a3ec2e14c425d3f, type: 3}
   skill2CastSfx: {fileID: 8300000, guid: 06b42305cdc4749eaafec1f4bd5c3628, type: 3}
   skill2LandingSfx: {fileID: 8300000, guid: bd91c9fdc877841c59536dc378758d91, type: 3}
