@@ -40,19 +40,19 @@
 
 ## 에셋 출처
 
-| 분류 | 에셋 | 출처 | 라이선스 |
-|---|---|---|---|
-| 타일셋 | Sidescroller Fantasy — 16x16 Forest Sprites | [Anokolisa](https://anokolisa.itch.io/sidescroller-pixelart-sprites-asset-pack-forest-16x16) | Free for commercial use |
-| 배경 | Hero's Journey — Moon Graveyard | [Anokolisa](https://anokolisa.itch.io/moon-graveyard) | Free for commercial use |
-| 플레이어 | Animated Pixel Adventurer | [rvros](https://rvros.itch.io/animated-pixel-hero) | Free for commercial use |
-| 적 | Monsters Creatures Fantasy 2 | [LuizMelo](https://luizmelo.itch.io/monsters-creatures-fantasy-2) | CC0 |
-| VFX | Pixel Art VFX - Warrior | [Frostwindz](https://frostwindz.itch.io/pixel-art-skill-animations-warrior) | Free for commercial use |
-| VFX | Pixel Art VFX - Frost Knight | [Frostwindz](https://frostwindz.itch.io/pixel-art-vfx-frost-knight-free-version) | Free for commercial use |
-| VFX | Pixel Art VFX - Impacts | [Frostwindz](https://frostwindz.itch.io/pixel-art-vfx-impacts-free-version) | Free for commercial use |
-| SFX | Free Fantasy SFX Pack | [TomMusic](https://tommusic.itch.io/free-fantasy-200-sfx-pack) | Royalty-free |
-| SFX | 400 Sounds Pack | [Chequered Ink](https://ci.itch.io/400-sounds-pack) | Royalty-free |
-| BGM (일반 전투) | Dramatic Orchestral Combat Music Loop | [Cyberwave-Orchestra](https://pixabay.com/music/adventure-dramatic-orchestral-combat-music-loop-382814/) | Pixabay License |
-| BGM (보스) | Risk | [StudioKolomna](https://pixabay.com/music/main-title-risk-136788/) | Pixabay License |
-| BGM (승리) | Documentary Loop | [leberch](https://pixabay.com/music/ambient-documentary-loop-254398/) | Pixabay License |
-| BGM (패배) | Dark Action | [AtlasAudio](https://pixabay.com/music/horror-scene-dark-action-519594/) | Pixabay License |
-| 폰트 | BoldPixels | [Yūki](https://yukipixels.itch.io/boldpixels) | Free for commercial use |
+| 분류 | 에셋                                          | 출처 | 라이선스 |
+|---|---------------------------------------------|---|---|
+| 타일셋 | Sidescroller Fantasy - 16x16 Forest Sprites | [Anokolisa](https://anokolisa.itch.io/sidescroller-pixelart-sprites-asset-pack-forest-16x16) | Free for commercial use |
+| 배경 | Hero's Journey - Moon Graveyard             | [Anokolisa](https://anokolisa.itch.io/moon-graveyard) | Free for commercial use |
+| 플레이어 | Animated Pixel Adventurer                   | [rvros](https://rvros.itch.io/animated-pixel-hero) | Free for commercial use |
+| 적 | Monsters Creatures Fantasy 2                | [LuizMelo](https://luizmelo.itch.io/monsters-creatures-fantasy-2) | CC0 |
+| VFX | Pixel Art VFX - Warrior                     | [Frostwindz](https://frostwindz.itch.io/pixel-art-skill-animations-warrior) | Free for commercial use |
+| VFX | Pixel Art VFX - Frost Knight                | [Frostwindz](https://frostwindz.itch.io/pixel-art-vfx-frost-knight-free-version) | Free for commercial use |
+| VFX | Pixel Art VFX - Impacts                     | [Frostwindz](https://frostwindz.itch.io/pixel-art-vfx-impacts-free-version) | Free for commercial use |
+| SFX | Free Fantasy SFX Pack                       | [TomMusic](https://tommusic.itch.io/free-fantasy-200-sfx-pack) | Royalty-free |
+| SFX | 400 Sounds Pack                             | [Chequered Ink](https://ci.itch.io/400-sounds-pack) | Royalty-free |
+| BGM (일반 전투) | Dramatic Orchestral Combat Music Loop       | [Cyberwave-Orchestra](https://pixabay.com/music/adventure-dramatic-orchestral-combat-music-loop-382814/) | Pixabay License |
+| BGM (보스) | Risk                                        | [StudioKolomna](https://pixabay.com/music/main-title-risk-136788/) | Pixabay License |
+| BGM (승리) | Documentary Loop                            | [leberch](https://pixabay.com/music/ambient-documentary-loop-254398/) | Pixabay License |
+| BGM (패배) | Dark Action                                 | [AtlasAudio](https://pixabay.com/music/horror-scene-dark-action-519594/) | Pixabay License |
+| 폰트 | BoldPixels                                  | [Yūki](https://yukipixels.itch.io/boldpixels) | Free for commercial use |
