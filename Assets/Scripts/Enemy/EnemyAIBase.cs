@@ -39,6 +39,12 @@ namespace Steam111
         [Header("Stun")]
         [SerializeField] protected float hurtStunDuration = 0.3f;
 
+        [Header("Ground Check")]
+        // 자식이 필요할 때 UpdateGrounded() 호출, Flying 처럼 안 쓰는 자식은 그냥 무시
+        [SerializeField] protected Transform groundCheck;
+        [SerializeField] protected float groundCheckRadius = 0.12f;
+        [SerializeField] protected LayerMask groundLayer;
+
         [Header("Clips")]
         [SerializeField] protected SpriteAnimationClip idleClip;
         [SerializeField] protected SpriteAnimationClip moveClip;
@@ -58,6 +64,13 @@ namespace Steam111
         protected int facing = 1;
         protected Vector3 baseScale;
         protected int prevFrame;
+        protected bool grounded;
+
+        // 지면 접촉 갱신, 자식이 FixedUpdate 에서 1회 호출
+        protected void UpdateGrounded()
+        {
+            grounded = groundCheck != null && Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        }
 
         protected virtual void Awake()
         {

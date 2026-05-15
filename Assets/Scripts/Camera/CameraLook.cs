@@ -13,11 +13,11 @@ namespace Steam111
         private CinemachineCameraOffset cameraOffset;
 
         [Header("Look Behavior")]
-        [SerializeField] private float holdDelay = 0.8f; // 입력 후 카메라 올라갈 때 까지의 시간 (이거 이하면 무시)
-        [SerializeField] private float lookUpOffset = 3f; // W 홀드 후, 얼마나 올릴 지 Offset
-        [SerializeField] private float lookDownOffset = 3f; // S홀드 후, 얼마나 내릴 지
-        [SerializeField] private float smoothTime = 0.4f; // 보간 속도 (작을 수록 빠르다)
-        [SerializeField] private bool groundedOnly = true; // 공중에선 무조건 무시
+        [SerializeField] private float holdDelay = 0.8f;
+        [SerializeField] private float lookUpOffset = 3f;
+        [SerializeField] private float lookDownOffset = 3f;
+        [SerializeField] private float smoothTime = 0.4f;
+        [SerializeField] private bool groundedOnly = true;
 
         private float currentYOffset;
         private float yVelocity;

@@ -80,7 +80,6 @@ namespace Steam111
         [Header("Phase 2")]
         // HP 가 이 비율 이하로 떨어진 첫 피격에서 1회 트리거
         [Range(0f, 1f)] [SerializeField] private float phase2HpThreshold = 0.5f;
-        // 페이즈 전환 중 transformClip 한 번 더 재생, 그 동안 무적
         [SerializeField] private float phase2ChaseSpeedMultiplier = 1.4f;
         [SerializeField] private float phase2RecoverMultiplier = 0.6f;
         [SerializeField] private float phase2IdleHoldMultiplier = 0.6f;

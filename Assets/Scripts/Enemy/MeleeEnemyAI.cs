@@ -17,13 +17,7 @@ namespace Steam111
         // Active 진입 시 facing 방향 돌진 속도, 0이면 제자리 공격
         [SerializeField] private float lungeSpeed = 4f;
 
-        [Header("Ground Check")]
-        [SerializeField] private Transform groundCheck;
-        [SerializeField] private float groundCheckRadius = 0.12f;
-        [SerializeField] private LayerMask groundLayer;
-
         private EnemySeparation separation;
-        private bool grounded;
         private bool hitFired;
 
         protected override void Awake()
@@ -34,7 +28,7 @@ namespace Steam111
 
         private void FixedUpdate()
         {
-            grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+            UpdateGrounded();
         }
 
         private void Update()

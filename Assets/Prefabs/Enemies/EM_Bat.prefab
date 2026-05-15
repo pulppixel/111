@@ -108,6 +108,11 @@ MonoBehaviour:
   recoverDuration: 0.35
   telegraphScale: 1
   hurtStunDuration: 0.35
+  groundCheck: {fileID: 5469322488067103422}
+  groundCheckRadius: 0.12
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 264
   idleClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
   moveClip: {fileID: 11400000, guid: 39c7c00e5f5a354949baaf8adbb2bc7c, type: 2}
   telegraphClip: {fileID: 11400000, guid: 45d659b9ab0004abdab7da6d3e7c94db, type: 2}
@@ -279,7 +284,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63decc7a1dc46e95ea8a52e0d063a34e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SortByY
-  multiplier2: 10
+  multiplier: 10
   offset: 0
 --- !u!114 &2421947356667174330
 MonoBehaviour:

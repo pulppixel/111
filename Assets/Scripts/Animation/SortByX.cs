@@ -6,7 +6,7 @@ namespace Steam111
     [RequireComponent(typeof(SpriteRenderer))]
     public class SortByX : MonoBehaviour
     {
-        [SerializeField] private float multiplier2 = 10f;
+        [SerializeField] private float multiplier = 10f;
         [SerializeField] private int offset = 0;
 
         private SpriteRenderer sr;
@@ -21,7 +21,7 @@ namespace Steam111
         private void LateUpdate()
         {
             float relX = transform.position.x - camTr.position.x;
-            sr.sortingOrder = offset - Mathf.RoundToInt(relX * multiplier2);
+            sr.sortingOrder = offset - Mathf.RoundToInt(relX * multiplier);
         }
     }
 }

@@ -441,7 +441,7 @@ namespace Steam111
                 spire.Launch(facing);
             }
 
-            // 망치 single Strike, 셰이크는 사용 안 함
+            // 망치 single Strike, 임팩트 hit-stop 은 landing 단계에서 처리
             Hitbox.Strike(transform, facing, frostSlamHitBoxOffset, frostSlamHitBoxSize,
                 frostSlamDamage, frostSlamKnockback, enemyMask);
 

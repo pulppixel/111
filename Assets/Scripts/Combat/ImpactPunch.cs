@@ -49,8 +49,7 @@ namespace Steam111
             while (t < fadeIn)
             {
                 t += Time.unscaledDeltaTime;
-                float k = Mathf.Clamp01(t / fadeIn);
-                Time.timeScale = Mathf.Lerp(1f, scale, Smoothstep(k));
+                Time.timeScale = Mathf.SmoothStep(1f, scale, t / fadeIn);
                 yield return null;
             }
             Time.timeScale = scale;
@@ -67,17 +66,10 @@ namespace Steam111
             while (t < fadeOut)
             {
                 t += Time.unscaledDeltaTime;
-                float k = Mathf.Clamp01(t / fadeOut);
-                Time.timeScale = Mathf.Lerp(scale, 1f, Smoothstep(k));
+                Time.timeScale = Mathf.SmoothStep(scale, 1f, t / fadeOut);
                 yield return null;
             }
             Time.timeScale = 1f;
-        }
-
-        // smoothstep, 0/1 끝에서 도함수 0 이라 가속/감속 부드러움
-        private static float Smoothstep(float k)
-        {
-            return k * k * (3f - 2f * k);
         }
     }
 }

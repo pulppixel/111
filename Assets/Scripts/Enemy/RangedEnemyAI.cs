@@ -14,18 +14,12 @@ namespace Steam111
         // attackClip이 없거나 hitFrames가 비어있을 때 Active 진입 후 이 시간이 지나야 발사
         [SerializeField] private float shootDelay = 0f;
 
-        [Header("Ground Check")]
-        [SerializeField] private Transform groundCheck;
-        [SerializeField] private float groundCheckRadius = 0.12f;
-        [SerializeField] private LayerMask groundLayer;
-
-        private bool grounded;
         private bool projectileFired;
         private float activeStartTime;
 
         private void FixedUpdate()
         {
-            grounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+            UpdateGrounded();
         }
 
         private void Update()

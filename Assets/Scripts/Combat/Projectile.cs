@@ -78,7 +78,7 @@ namespace Steam111
 
             if ((targetMask.value & layerBit) != 0)
             {
-                if (TryFindDamageable(other, out var d))
+                if (Hitbox.TryFindDamageable(other, out var d))
                 {
                     Vector2 kb = new Vector2(knockback.x * dir, knockback.y);
                     // i-frame 일 때는 투사체 통과
@@ -114,13 +114,6 @@ namespace Steam111
             yield return null;
             while (!anim.IsFinished) yield return null;
             Destroy(gameObject);
-        }
-
-        private static bool TryFindDamageable(Collider2D c, out IDamageable d)
-        {
-            if (c.TryGetComponent(out d)) return true;
-            var rb = c.attachedRigidbody;
-            return rb != null && rb.TryGetComponent(out d);
         }
     }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Steam111
 {
@@ -230,7 +231,7 @@ namespace Steam111
         private Transform PickSpawnPoint(Transform[] pool)
         {
             if (cachedPlayer == null) cachedPlayer = FindAnyObjectByType<PlayerController>();
-            if (cachedPlayer == null) return pool[UnityEngine.Random.Range(0, pool.Length)];
+            if (cachedPlayer == null) return pool[Random.Range(0, pool.Length)];
 
             Vector2 pp = cachedPlayer.transform.position;
             candidateBuffer.Clear();
@@ -243,7 +244,7 @@ namespace Steam111
                 candidateBuffer.Add(pool[i]);
             }
 
-            if (candidateBuffer.Count > 0) return candidateBuffer[UnityEngine.Random.Range(0, candidateBuffer.Count)];
+            if (candidateBuffer.Count > 0) return candidateBuffer[Random.Range(0, candidateBuffer.Count)];
 
             Transform farthest = pool[0];
             float maxD = -1f;

@@ -6,7 +6,7 @@ namespace Steam111
     // facing 방향 박스로 OverlapBox, 맞은 IDamageable에 데미지/넉백 적용
     public static class Hitbox
     {
-        // 재사용 버퍼, GC 회피용, 한 번에 16타겟 이상 검출되지 않는다.
+        // 재사용 버퍼, GC 회피용, 한 swing 당 최대 16타겟까지만 채움
         private static readonly Collider2D[] buffer = new Collider2D[16];
 
         // alreadyHit 넘기면 같은 스윙 내 중복 히트 차단 (null이면 매 호출 독립)
@@ -35,8 +35,9 @@ namespace Steam111
             return applied;
         }
 
-        // trigger collider 자체 또는 attached Rigidbody2D 의 GO 에서 IDamageable 검색, 자식 hurtbox + 본체 양쪽 hookup
-        private static bool TryFindDamageable(Collider2D c, out IDamageable d)
+        // trigger collider 자체 또는 attached Rigidbody2D 의 GO 에서 IDamageable 검색
+        // 자식 hurtbox + 본체 양쪽 hookup
+        public static bool TryFindDamageable(Collider2D c, out IDamageable d)
         {
             if (c.TryGetComponent(out d)) return true;
             var rb = c.attachedRigidbody;

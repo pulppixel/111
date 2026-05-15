@@ -23,7 +23,7 @@ namespace Steam111
 
         [Header("Hurt Anim")]
         // true 면 피격 시 hurtClip 재생 skip, 보스 hyperArmor 와 짝, 진행 중인 attack 클립이 안 끊김
-        [SerializeField] private bool suppressHurtAnim = false;
+        [SerializeField] private bool suppressHurtAnim;
 
         [Header("Hit Particle")]
         // 피격 시 본체 중심에서 1회 burst, prefab 은 Stop Action=Destroy 로 자가 정리
@@ -36,7 +36,7 @@ namespace Steam111
         [SerializeField] private AudioClip deathSfx;
 
         [Header("Spawn Intro (optional)")]
-        [SerializeField] private bool useSpawnIntro = false;
+        [SerializeField] private bool useSpawnIntro;
         [SerializeField] private float spawnPhase1Duration = 0.15f;
         [SerializeField] private float spawnPhase2Duration = 0.08f;
         [Min(1f)] [SerializeField] private float spawnOvershoot = 1.1f;
@@ -49,7 +49,7 @@ namespace Steam111
 
         [Header("Fall on Death (optional)")]
         // 사망 시 추락 시퀀스, 공중 적 (박쥐 등) 용
-        [SerializeField] private bool useFallSequence = false;
+        [SerializeField] private bool useFallSequence;
         // fly-to-fall (단발 전환) -> fall (낙하 루프) -> 지면 도달 시 deathClip 으로 폭사
         [SerializeField] private SpriteAnimationClip flyToFallClip;
         [SerializeField] private SpriteAnimationClip fallClip;

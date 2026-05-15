@@ -504,8 +504,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63decc7a1dc46e95ea8a52e0d063a34e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.SortByY
-  multiplier2: 10
-  offset: 0
+  multiplier: 10
+  offset: 1
 --- !u!1 &7817733967741457966
 GameObject:
   m_ObjectHideFlags: 0
