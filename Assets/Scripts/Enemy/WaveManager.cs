@@ -79,6 +79,9 @@ namespace Steam111
         public int TotalWaves => waves.Count;
         public int AliveCount => alive.Count;
 
+        // GameOver 에서 Restart 시 시작 wave 지정용, scene reload 후 RunWaves 가 1회 소비 후 0 으로 리셋
+        public static int restartFromWave = 0;
+
         private void Start()
         {
             StartCoroutine(RunWaves());
@@ -86,11 +89,18 @@ namespace Steam111
 
         private IEnumerator RunWaves()
         {
-            yield return new WaitForSeconds(startDelay);
-            // 첫 wave 는 시작 전 미리 적용, 이후 wave 는 이전 wave 클리어 직후 (슬로모션 중) 적용
-            if (waves.Count > 0) ApplyArenaToggle(waves[0]);
+            int startIndex = Mathf.Clamp(restartFromWave, 0, Mathf.Max(0, waves.Count - 1));
+            restartFromWave = 0;
 
-            for (int i = 0; i < waves.Count; i++)
+            // 텔레포트 wave 에서 restart 시 검은 화면에서 arena 스왑, wave 진입 시 자동 fade-in
+            bool needsBlackoutEntry = startIndex > 0 && startIndex < waves.Count && waves[startIndex].teleportPlayer;
+            if (needsBlackoutEntry) ScreenFader.FadeOut(0f);
+
+            yield return new WaitForSeconds(startDelay);
+            // 시작 wave 의 환경 토글 미리 적용, 이후 wave 는 이전 wave 클리어 직후 (슬로모션 중) 적용
+            if (waves.Count > 0) ApplyArenaToggle(waves[startIndex]);
+
+            for (int i = startIndex; i < waves.Count; i++)
             {
                 currentWaveIndex = i;
                 spawnedThisWave = 0;
@@ -111,7 +121,9 @@ namespace Steam111
                     yield return null;
                 }
 
-                ImpactPunch.Punch();
+                // 보스 wave 클리어는 더 진한 슬로 (cinematic finish), 그 외 wave 는 기본
+                if (i == waves.Count - 1) ImpactPunch.Punch(0.05f, 0.15f, 1.2f, 1.0f);
+                else ImpactPunch.Punch();
                 OnWaveCleared?.Invoke(i);
                 if (i < waves.Count - 1)
                 {
@@ -120,6 +132,8 @@ namespace Steam111
                         // 맵 스왑 + 텔레포트를 짧은 black hold 안에서 처리, intermissionDelay 는 건너뜀
                         ScreenFader.FadeOut(transitionFadeDuration);
                         yield return new WaitForSecondsRealtime(transitionFadeDuration);
+                        // OnDied 시점에 alive 에서 빠지지만 DieRoutine 의 사망 애니가 진행 중일 수 있음, 검은 화면 뒤에서 일괄 정리
+                        DestroyLingeringTransients();
                         ApplyArenaToggle(waves[i + 1]);
                         yield return new WaitForSecondsRealtime(bossTransitionHold);
                     }
@@ -271,6 +285,31 @@ namespace Steam111
             for (int i = alive.Count - 1; i >= 0; i--)
             {
                 if (alive[i] == null) alive.RemoveAt(i);
+            }
+        }
+
+        // 사망 애니 / 슬래시 VFX / 투사체 / FrostSpire 등 잔존 트랜션트 일괄 제거, 보스 텔레포트 검은 화면 뒤에서 호출
+        private void DestroyLingeringTransients()
+        {
+            EnemyHealth[] enemies = FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None);
+            for (int i = 0; i < enemies.Length; i++)
+            {
+                if (enemies[i] != null) Destroy(enemies[i].gameObject);
+            }
+            OneShotVfx[] vfx = FindObjectsByType<OneShotVfx>(FindObjectsSortMode.None);
+            for (int i = 0; i < vfx.Length; i++)
+            {
+                if (vfx[i] != null) Destroy(vfx[i].gameObject);
+            }
+            Projectile[] projectiles = FindObjectsByType<Projectile>(FindObjectsSortMode.None);
+            for (int i = 0; i < projectiles.Length; i++)
+            {
+                if (projectiles[i] != null) Destroy(projectiles[i].gameObject);
+            }
+            FrostSpire[] spires = FindObjectsByType<FrostSpire>(FindObjectsSortMode.None);
+            for (int i = 0; i < spires.Length; i++)
+            {
+                if (spires[i] != null) Destroy(spires[i].gameObject);
             }
         }
     }

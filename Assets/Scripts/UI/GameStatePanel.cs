@@ -148,6 +148,16 @@ namespace Steam111
         private void Restart()
         {
             Time.timeScale = 1f;
+            // GameOver 면 죽은 wave 부터 재시작, Pause/Victory 는 wave 1 부터
+            if (CurrentMode == PanelMode.GameOver)
+            {
+                WaveManager wm = FindAnyObjectByType<WaveManager>();
+                WaveManager.restartFromWave = wm != null ? wm.CurrentWaveIndex : 0;
+            }
+            else
+            {
+                WaveManager.restartFromWave = 0;
+            }
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 

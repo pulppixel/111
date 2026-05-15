@@ -17,7 +17,13 @@ namespace Steam111
 
         public static void Punch()
         {
-            if (Instance != null) Instance.Trigger();
+            if (Instance != null) Instance.Trigger(Instance.slowMoScale, Instance.fadeInDuration, Instance.holdDuration, Instance.fadeOutDuration);
+        }
+
+        // 보스 처치 등 강한 슬로우 호출용, 인스펙터 기본값을 인자로 덮어씀
+        public static void Punch(float scale, float fadeIn, float hold, float fadeOut)
+        {
+            if (Instance != null) Instance.Trigger(scale, fadeIn, hold, fadeOut);
         }
 
         private void Awake()
@@ -30,39 +36,39 @@ namespace Steam111
             if (Instance == this) Instance = null;
         }
 
-        private void Trigger()
+        private void Trigger(float scale, float fadeIn, float hold, float fadeOut)
         {
             if (slowCo != null) StopCoroutine(slowCo);
-            slowCo = StartCoroutine(SlowMoRoutine());
+            slowCo = StartCoroutine(SlowMoRoutine(scale, fadeIn, hold, fadeOut));
         }
 
         // 진입/복귀 smoothstep tweening, 매 frame 직접 셋해 HitStop 의 덮어쓰기 무력화
-        private IEnumerator SlowMoRoutine()
+        private IEnumerator SlowMoRoutine(float scale, float fadeIn, float hold, float fadeOut)
         {
             float t = 0f;
-            while (t < fadeInDuration)
+            while (t < fadeIn)
             {
                 t += Time.unscaledDeltaTime;
-                float k = Mathf.Clamp01(t / fadeInDuration);
-                Time.timeScale = Mathf.Lerp(1f, slowMoScale, Smoothstep(k));
+                float k = Mathf.Clamp01(t / fadeIn);
+                Time.timeScale = Mathf.Lerp(1f, scale, Smoothstep(k));
                 yield return null;
             }
-            Time.timeScale = slowMoScale;
+            Time.timeScale = scale;
 
             t = 0f;
-            while (t < holdDuration)
+            while (t < hold)
             {
-                Time.timeScale = slowMoScale;
+                Time.timeScale = scale;
                 t += Time.unscaledDeltaTime;
                 yield return null;
             }
 
             t = 0f;
-            while (t < fadeOutDuration)
+            while (t < fadeOut)
             {
                 t += Time.unscaledDeltaTime;
-                float k = Mathf.Clamp01(t / fadeOutDuration);
-                Time.timeScale = Mathf.Lerp(slowMoScale, 1f, Smoothstep(k));
+                float k = Mathf.Clamp01(t / fadeOut);
+                Time.timeScale = Mathf.Lerp(scale, 1f, Smoothstep(k));
                 yield return null;
             }
             Time.timeScale = 1f;

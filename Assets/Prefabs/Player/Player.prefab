@@ -87,7 +87,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c2ea281dc48fc55fa86870f726231ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Steam111.PlayerHealth
-  maxHp: 150
+  maxHp: 50
   fallDamage: 20
   hurtIFrameDuration: 0.8
   hurtClip: {fileID: 11400000, guid: 939acab1757f1b9dea8b7c587c007278, type: 2}
