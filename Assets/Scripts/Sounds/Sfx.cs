@@ -6,7 +6,7 @@ namespace Steam111
     [RequireComponent(typeof(AudioSource))]
     public class Sfx : MonoBehaviour
     {
-        public static Sfx Instance { get; private set; }
+        private static Sfx Instance { get; set; }
 
         private AudioSource source;
 

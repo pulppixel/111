@@ -402,6 +402,13 @@ namespace Steam111
             StartCoroutine(DashRoutine());
         }
 
+        // Send Messages 라 같은 GO 의 PlayerInput 에서 받아 PauseMenu 로 위임
+        private void OnPause(InputValue value)
+        {
+            if (!value.isPressed) return;
+            GameStatePanel.Instance.TogglePause();
+        }
+
         // 발 밑 노멀로 슬로프 접선 방향 체크, 공중이면 false (호출 측이 Y를 중력에 맡김)
         private bool TryGetSlopeDir(int dir, out Vector2 tangent)
         {

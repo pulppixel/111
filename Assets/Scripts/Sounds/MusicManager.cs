@@ -44,6 +44,13 @@ namespace Steam111
             source.loop = true;
         }
 
+        public void SetPaused(bool paused)
+        {
+            if (source == null) return;
+            if (paused) source.Pause();
+            else source.UnPause();
+        }
+
         private void Start()
         {
             waveManager = FindAnyObjectByType<WaveManager>();
@@ -58,7 +65,7 @@ namespace Steam111
             if (playerHealth != null) playerHealth.OnDied += HandleDefeat;
         }
 
-        // 보스는 런타임 스폰, BossUI 와 동일하게 한 번 폴링해 OnIntroComplete / OnPhase2Entered 바인딩
+        // 보스는 런타임 스폰
         private void Update()
         {
             if (boss != null || ended) return;
@@ -84,7 +91,7 @@ namespace Steam111
             }
         }
 
-        // wave 시작: combat 을 fullVolume 으로 페이드 업, 보스 wave 는 페이드 아웃 (인트로 연출 무음)
+        // wave 시작: combat 을 fullVolume 으로 페이드 업
         private void HandleWaveStart(int idx, string label, bool hideEnemyCount)
         {
             if (ended || bossMode) return;
@@ -93,7 +100,7 @@ namespace Steam111
                 FadeTo(0f);
                 return;
             }
-            // combat 클립이 아직 안 깔렸으면 볼륨 0 에서 시작, 페이드가 끌어올림
+            // combat 클립이 아직 안 깔렸으면 볼륨 0 에서 시작
             if (source.clip != combatBgm || !source.isPlaying)
             {
                 source.pitch = 1f;
@@ -104,7 +111,7 @@ namespace Steam111
             FadeTo(fullVolume);
         }
 
-        // wave 클리어: 정지 대신 볼륨만 매우 낮춤, 인터미션 동안 combat 이 깔린 채 유지
+        // wave 클리어: 정지 대신 볼륨만 매우 낮춤
         private void HandleWaveCleared(int idx)
         {
             if (ended || bossMode) return;

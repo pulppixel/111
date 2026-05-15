@@ -21,14 +21,8 @@ namespace Steam111
         [SerializeField] private float hold = 1.4f;
         [SerializeField] private float fadeOut = 0.5f;
 
-        [Header("Victory")]
-        [SerializeField] private GameObject victoryPanel;
-        [SerializeField] private Button restartButton;
-
         [Header("Game Over")]
         [SerializeField] private PlayerHealth playerHealth;
-        [SerializeField] private GameObject gameOverPanel;
-        [SerializeField] private Button gameOverRestartButton;
 
         private Coroutine intermissionRoutine;
         // 보스 wave 등 enemyCount 영구 숨김 플래그, HandleCountChanged 에서 참조
@@ -36,8 +30,6 @@ namespace Steam111
 
         private void Awake()
         {
-            victoryPanel.SetActive(false);
-            gameOverPanel.SetActive(false);
             SetAlpha(intermissionLabel, 0f);
         }
 
@@ -47,8 +39,6 @@ namespace Steam111
             manager.OnAliveCountChanged += HandleCountChanged;
             manager.OnVictory += HandleVictory;
             playerHealth.OnDied += HandleGameOver;
-            restartButton.onClick.AddListener(Restart);
-            gameOverRestartButton.onClick.AddListener(Restart);
         }
 
         private void OnDisable()
@@ -57,8 +47,6 @@ namespace Steam111
             manager.OnAliveCountChanged -= HandleCountChanged;
             manager.OnVictory -= HandleVictory;
             playerHealth.OnDied -= HandleGameOver;
-            restartButton.onClick.RemoveListener(Restart);
-            gameOverRestartButton.onClick.RemoveListener(Restart);
         }
 
         private void HandleWaveStart(int idx, string label, bool hideEnemyCount)
@@ -82,19 +70,14 @@ namespace Steam111
             enemyCountLabel.text = $"Enemies Left: {remaining}";
         }
 
-        private void HandleVictory()
+        private static void HandleVictory()
         {
-            victoryPanel.SetActive(true);
+            GameStatePanel.Instance.Show(PanelMode.Victory);
         }
 
-        private void HandleGameOver()
+        private static void HandleGameOver()
         {
-            gameOverPanel.SetActive(true);
-        }
-
-        private void Restart()
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            GameStatePanel.Instance.Show(PanelMode.GameOver);
         }
 
         private IEnumerator FlashIntermission(string label)
