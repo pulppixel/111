@@ -52,6 +52,7 @@ namespace Steam111
                 Time.timeScale = Mathf.SmoothStep(1f, scale, t / fadeIn);
                 yield return null;
             }
+
             Time.timeScale = scale;
 
             t = 0f;
@@ -69,6 +70,7 @@ namespace Steam111
                 Time.timeScale = Mathf.SmoothStep(scale, 1f, t / fadeOut);
                 yield return null;
             }
+
             Time.timeScale = 1f;
         }
     }

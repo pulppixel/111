@@ -16,9 +16,11 @@ namespace Steam111
 
         [Header("Damage")]
         [SerializeField] private int damage = 15;
+
         // x는 진행 방향 부호로 결정, y는 살짝 띄움
         [SerializeField] private Vector2 knockback = new(4f, 5f);
         [SerializeField] private LayerMask targetMask;
+
         // spire 본체 기준, x는 facing 부호 적용
         [SerializeField] private Vector2 hitBoxOffset = new(0f, 0.5f);
         [SerializeField] private Vector2 hitBoxSize = new(1.2f, 1.4f);
@@ -26,7 +28,9 @@ namespace Steam111
         private SpriteAnimator anim;
         private SpriteRenderer sr;
         private int dir = 1;
+
         private float spawnTime;
+
         // 진행 중 같은 적 중복 히트 차단, 한 적당 1회
         private readonly HashSet<IDamageable> hits = new();
 

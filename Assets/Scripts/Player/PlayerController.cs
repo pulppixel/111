@@ -269,6 +269,7 @@ namespace Steam111
                     ReleaseWallCling();
                     return;
                 }
+
                 // 입력이 벽 방향 아니면 (떼거나 반대 누르면) 자발적 release, 그대로 자연 fall
                 bool inputTowardsWall = (wallSide == 1 && moveInput.x > 0.1f) || (wallSide == -1 && moveInput.x < -0.1f);
                 if (!inputTowardsWall)
@@ -276,6 +277,7 @@ namespace Steam111
                     ReleaseWallCling();
                     return;
                 }
+
                 Vector2 vc = rb.linearVelocity;
                 vc.x = wallSide * wallStickSpeed;
                 float clingElapsed = Time.time - wallClingStartTime;
@@ -288,6 +290,7 @@ namespace Steam111
                     float ramp = Mathf.Clamp01((clingElapsed - wallStaticDuration) / wallSlideRampDuration);
                     vc.y = -wallSlideMaxSpeed * ramp;
                 }
+
                 rb.linearVelocity = vc;
                 return;
             }
